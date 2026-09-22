@@ -43,27 +43,27 @@ website:
       - section: "Phases"
         contents:
           - href: notes/01_scientific_python/index.qmd
-            text: "Phase 1: Scientific Python"
+            text: "1 - Scientific Python"
           - href: notes/02_convex_optimization/index.qmd
-            text: "Phase 2: Convex Optimisation"
+            text: "2 - Convex Optimisation"
           - href: notes/03_statistical_learning/index.qmd
-            text: "Phase 3: Statistical Learning"
+            text: "3 - Statistical Learning"
           - href: notes/04_bayesian_modelling/index.qmd
-            text: "Phase 4: Bayesian Modelling"
+            text: "4 - Bayesian Modelling"
           - href: notes/05_deep_learning/index.qmd
-            text: "Phase 5: Deep Learning"
+            text: "5 - Deep Learning"
           - href: notes/06_probabilistic_inverse_problems/index.qmd
-            text: "Phase 6: Inverse Problems"
+            text: "6 - Inverse Problems"
           - href: notes/07_consolidation/index.qmd
-            text: "Phase 7: Consolidation"
+            text: "7 - Consolidation"
           - href: notes/08_pytorch/index.qmd
-            text: "Phase 8: PyTorch in Depth"
+            text: "8 - PyTorch in Depth"
           - href: notes/09_jax/index.qmd
-            text: "Phase 9: JAX & SciML"
+            text: "9 - JAX & SciML"
           - href: notes/10_capstone_project/index.qmd
-            text: "Phase 10: Capstone Project"
+            text: "10 - Capstone Project"
           - href: notes/11_synthesis/index.qmd
-            text: "Phase 11: Synthesis"
+            text: "11 - Synthesis"
       - section: "Reference"
         contents:
           - href: notes/meta/references.qmd

@@ -1014,7 +1014,7 @@
     "text": "Phase 10 — Substantial Scientific-ML / Inverse-Problems Project\nPhase 10 is dedicated to designing, implementing, and reporting on one substantial classical-versus-learned inverse problems or scientific-ML project.\nSee project specification and requirements in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 10: Capstone Project"
+      "10 - Capstone Project"
     ]
   },
   {
@@ -1025,7 +1025,7 @@
     "text": "Phase 8 — PyTorch in Depth\nPhase 8 deepens engineering and research competence in PyTorch: custom architectures, training pipelines, diagnostics, and scientific-ML experiments.\nSee detailed reading lists and milestones in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 8: PyTorch in Depth"
+      "8 - PyTorch in Depth"
     ]
   },
   {
@@ -1036,7 +1036,7 @@
     "text": "Phase 6 — Probabilistic Prediction & Inverse Problems\nPhase 6 connects optimisation, Bayesian modelling, Gaussian processes, and machine learning to inverse problems.\n\nKey Units\n\nWeek 22: Gaussian processes and Bayesian regression\nWeek 23: Inverse problems \\(\\times\\) machine learning\nOptional Unit 24: Generative-modelling survey (VAEs, flows, diffusion, flow matching)\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 6: Inverse Problems"
+      "6 - Inverse Problems"
     ]
   },
   {
@@ -1047,7 +1047,7 @@
     "text": "Phase 4 — Bayesian Modelling, Statistical Depth & Unsupervised Learning\nPhase 4 bridges classical statistical learning into Bayesian data analysis, learning theory, and latent-variable models.\n\nKey Units\n\nWeek 14: Bayesian modelling, priors and posterior predictive checking\nWeek 15: Statistical learning theory orientation\nWeek 16: PCA, dimensionality reduction and clustering\nWeek 17: Latent-variable models and Expectation-Maximisation (EM)\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 4: Bayesian Modelling"
+      "4 - Bayesian Modelling"
     ]
   },
   {
@@ -1058,7 +1058,7 @@
     "text": "Phase 2 — Convex and Structured Optimisation\nPhase 2 focuses on convex analysis, duality, KKT conditions, and non-smooth / proximal optimisation methods.\n\nKey Units\n\nWeek 5: Convex sets, convex functions, duality and KKT conditions\nWeek 6: Proximal and stochastic optimisation (proximal gradient, subgradient, SGD)\nWeek 7: Statistical inference and uncertainty\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 2: Convex Optimisation"
+      "2 - Convex Optimisation"
     ]
   },
   {
@@ -1079,7 +1079,7 @@
     "text": "Phase 1 — Scientific Python, Data & Numerical Optimisation\nPhase 1 establishes fluent numerical computing in Python, exploratory data analysis, and numerical optimisation from first principles.\n\nKey Units\n\nWeek 1: Python for scientific computing & NumPy\nWeek 2: pandas, exploratory data analysis and SQL\nWeek 3: Optimisation from scratch (gradient descent, line search)\nWeek 4: Quasi-Newton methods and practical numerical optimisation (BFGS, Gauss-Newton)\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 1: Scientific Python"
+      "1 - Scientific Python"
     ]
   },
   {
@@ -1090,7 +1090,7 @@
     "text": "Phase 3 — Statistical Learning Core\nPhase 3 covers core statistical learning methodology: regression, classification, regularisation, model evaluation, and tree ensembles.\n\nKey Units\n\nWeek 8: Linear regression, bias–variance, and statistical foundations\nWeek 9: Classification, GLMs and generative versus discriminative models\nWeek 10: Validation, regularisation, calibration and leakage\nWeek 11: Support vector machines and kernels\nWeek 12: Trees, ensembles and boosting\nWeek 13: Integrated tabular data science and interpretation\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 3: Statistical Learning"
+      "3 - Statistical Learning"
     ]
   },
   {
@@ -1101,7 +1101,7 @@
     "text": "Phase 5 — Deep Learning\nPhase 5 develops foundational deep learning: multi-layer perceptrons, backpropagation, network optimisation, CNNs, and attention mechanisms.\n\nKey Units\n\nWeek 18: Neural networks from first principles and PyTorch foundations\nWeek 19: Optimising neural networks and generalisation\nWeek 20: Representation learning and convolutional networks\nWeek 21: Embeddings and attention: essential orientation\n\nSee detailed reading lists and problems in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 5: Deep Learning"
+      "5 - Deep Learning"
     ]
   },
   {
@@ -1112,7 +1112,7 @@
     "text": "Phase 7 — Applied-Mathematics-to-ML Consolidation\nPhase 7 consolidates mathematical theory into tested numerical and ML software modules, creating a reusable implementation bank.\nSee detailed reading lists and milestones in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 7: Consolidation"
+      "7 - Consolidation"
     ]
   },
   {
@@ -1123,7 +1123,7 @@
     "text": "Phase 9 — JAX and Differentiable Scientific Computing\nPhase 9 covers automatic differentiation, vectorisation (vmap), JIT compilation (jit), and differentiable scientific computing using JAX.\nSee detailed reading lists and milestones in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 9: JAX & SciML"
+      "9 - JAX & SciML"
     ]
   },
   {
@@ -1134,7 +1134,7 @@
     "text": "Phase 11 — Synthesis and Continuation\nPhase 11 synthesises the entire curriculum, conducts a programme retrospective, and plans active research or technical pathways beyond the programme.\nSee retrospective criteria in the Study Plan.",
     "crumbs": [
       "Phases",
-      "Phase 11: Synthesis"
+      "11 - Synthesis"
     ]
   },
   {
