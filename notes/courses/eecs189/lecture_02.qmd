@@ -1,20 +1,116 @@
 # EECS 189: Introduction to Machine Learning
 
-## Lecture 2
+## Lecture 2: Data Tools
 
 **Course Reference:** [UC Berkeley EECS 189 (Spring 2026)](https://eecs189.org/sp26/)  
-**Video Lecture:** [YouTube — EECS 189 Lecture 2](https://www.youtube.com/watch?v=IzfaWKuxThw&list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE)
+**Slides:** [Google Drive PDF](https://drive.google.com/file/d/1ShsOM4DwEE1xkML4Zu5JlJFJjibu55xP/view?usp=sharing)  
+**Video Lecture:** [YouTube — Lecture 2 (Data Tools)](https://www.youtube.com/watch?v=IzfaWKuxThw&list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE)
 
-### Video Notes
+***
 
-*Write your notes from Lecture 2 here...*
+## 1. Mathematical Representation of Data
 
-- 
+In statistical machine learning, tabular datasets are represented algebraically through matrices and vectors:
 
-### Key Concepts & Derivations
+- **Design Matrix $X \in \mathbb{R}^{n \times d}$**: A collection of $n$ samples (observations) each characterized by $d$ features:
+  $$
+  X = \begin{bmatrix}
+  x_{1}^T \\
+  x_{2}^T \\
+  \vdots \\
+  x_{n}^T
+  \end{bmatrix}
+  = \begin{bmatrix}
+  x_{11} & x_{12} & \cdots & x_{1d} \\
+  x_{21} & x_{22} & \cdots & x_{2d} \\
+  \vdots & \vdots & \ddots & \vdots \\
+  x_{n1} & x_{n2} & \cdots & x_{nd}
+  \end{bmatrix}
+  $$
+  - **Rows** $x_i \in \mathbb{R}^d$: Individual data observations.
+  - **Columns** $X_{*, j} \in \mathbb{R}^n$: Feature values across the entire dataset.
 
-- 
+- **Target / Label Vector $y \in \mathbb{R}^n$**:
+  - Continuous for **regression**: $y_i \in \mathbb{R}$.
+  - Discrete for **classification**: $y_i \in \{0, 1\}$ or $y_i \in \{1, \dots, K\}$.
 
-### Key Takeaways
+***
 
-- 
+## 2. Core Python Toolstack for ML
+
+Machine learning computation relies on a layered software stack:
+
+### NumPy (`ndarray`)
+- **Contiguous Memory**: NumPy arrays store homogeneous data types in contiguous memory blocks (C/Fortran order), enabling CPU hardware cache optimization.
+- **Vectorization**: Replaces interpreted Python `for`-loops with pre-compiled C/BLAS routines exploiting CPU SIMD instructions.
+- **Broadcasting Rules**: Automatically aligns dimensions when operating on arrays with differing shapes:
+  1. If arrays differ in rank, prepend $1$s to the smaller shape until ranks match.
+  2. Dimensions of size $1$ are stretched to match the other array along that axis.
+
+### pandas (`DataFrame`)
+- Built on top of NumPy for heterogeneous tabular data.
+- Key operations:
+  - Boolean masking and conditional filtering.
+  - Missing data detection and handling (`isna()`, `fillna()`, `dropna()`).
+  - Aggregations and split-apply-combine via `groupby()`.
+
+### Visualization (`matplotlib` / `seaborn`)
+- Essential for exploratory data analysis (EDA):
+  - Distribution inspection (histograms, KDE plots).
+  - Feature interactions (scatter plots, pair plots, correlation matrices).
+  - Outlier detection (box plots).
+
+***
+
+## 3. Feature Engineering & Preprocessing
+
+Raw data rarely enters an ML model directly; it must first undergo geometric transformations:
+
+### Standardization (Z-Score Normalization)
+Transforms features to have zero mean and unit variance:
+$$
+z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}, \quad \text{where } \mu_j = \frac{1}{n} \sum_{i=1}^n x_{ij}, \quad \sigma_j^2 = \frac{1}{n} \sum_{i=1}^n (x_{ij} - \mu_j)^2
+$$
+*Why:* Essential for algorithms sensitive to feature magnitudes (e.g. gradient descent, ridge regression, SVMs, PCA, KNN).
+
+### Min-Max Scaling
+Compresses feature ranges into a fixed interval (typically $[0, 1]$):
+$$
+\tilde{x}_{ij} = \frac{x_{ij} - \min(X_{*,j})}{\max(X_{*,j}) - \min(X_{*,j})}
+$$
+
+### One-Hot Encoding
+Converts nominal categorical variables without an intrinsic ordering into binary vectors:
+$$
+\text{Category } k \in \{1, \dots, K\} \implies e_k = [0, \dots, 0, 1, 0, \dots, 0]^T \in \mathbb{R}^K
+$$
+*Why:* Prevents the model from incorrectly assuming an arbitrary ordinal ranking (e.g. Red = 1, Green = 2, Blue = 3).
+
+***
+
+## 4. Train, Validation, Test Splits & Preventing Leakage
+
+### Dataset Partitioning
+- **Training Set (60–80%)**: Used to fit model parameters ($w, b$).
+- **Validation Set (10–20%)**: Used for hyperparameter tuning, model architecture selection, and early stopping.
+- **Test Set (10–20%)**: Held out completely until the end to evaluate unbiased generalization error.
+
+::: {.callout-important}
+### Golden Rule: Prevent Data Leakage
+All preprocessing parameters (such as mean $\mu_j$, standard deviation $\sigma_j$, min/max bounds, and imputation values) **must be calculated strictly on the training set**.
+
+They are then applied to transform the validation and test sets:
+$$
+x_{\text{test}, j}^{\text{scaled}} = \frac{x_{\text{test}, j} - \mu_{j, \text{train}}}{\sigma_{j, \text{train}}}
+$$
+Fitting scalers or imputation models on the full dataset before splitting leaks information about the test distribution into the training pipeline.
+:::
+
+***
+
+## 5. Key Takeaways
+
+1. **Think in matrices**: Structure all models as operations on the design matrix $X$ and target vector $y$.
+2. **Vectorize everything**: Avoid Python loops when computing loss functions, gradients, or feature transformations.
+3. **Scale your features**: Ensure features are standardized to ensure well-conditioned optimization landscapes.
+4. **Never touch the test set**: Isolate test data completely from the preprocessing and feature-engineering pipeline.

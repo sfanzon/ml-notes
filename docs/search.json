@@ -954,7 +954,7 @@
     "href": "notes/meta/license.html",
     "title": "License",
     "section": "",
-    "text": "This work is licensed under a CC-BY-NC-ND 4.0 (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License).\n\n\n\n\n\n\n\nFor attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Study Notes.\nhttps://github.com/sfanzon/study-ml\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Study Notes},\n  url    = {https://github.com/sfanzon/study-ml},\n  year   = {2026}\n}",
+    "text": "This work is licensed under a CC-BY-NC-ND 4.0\n\n\n\n\n\n\n\nFor attribution, please cite this work as:\n\nFanzon, Silvio and Fry, John (2025). Lecture Slides on Statistical Models.\nhttps://www.silviofanzon.com/2025-Statistical-Models-Slides/\n\nBibTex citation:\n@electronic{Fanzon-Fry-Statistical-Models-2025,\n    author = {Fanzon, Silvio and Fry, John},\n    title = {Lecture Slides on Statistical Models},\n    url = {https://www.silviofanzon.com/2025-Statistical-Models-Slides/},\n    year = {2025}}",
     "crumbs": [
       "Reference",
       "License"
@@ -965,7 +965,7 @@
     "href": "notes/meta/license.html#reuse",
     "title": "License",
     "section": "",
-    "text": "This work is licensed under a CC-BY-NC-ND 4.0 (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License).",
+    "text": "This work is licensed under a CC-BY-NC-ND 4.0",
     "crumbs": [
       "Reference",
       "License"
@@ -976,7 +976,7 @@
     "href": "notes/meta/license.html#citation",
     "title": "License",
     "section": "",
-    "text": "For attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Study Notes.\nhttps://github.com/sfanzon/study-ml\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Study Notes},\n  url    = {https://github.com/sfanzon/study-ml},\n  year   = {2026}\n}",
+    "text": "For attribution, please cite this work as:\n\nFanzon, Silvio and Fry, John (2025). Lecture Slides on Statistical Models.\nhttps://www.silviofanzon.com/2025-Statistical-Models-Slides/\n\nBibTex citation:\n@electronic{Fanzon-Fry-Statistical-Models-2025,\n    author = {Fanzon, Silvio and Fry, John},\n    title = {Lecture Slides on Statistical Models},\n    url = {https://www.silviofanzon.com/2025-Statistical-Models-Slides/},\n    year = {2025}}",
     "crumbs": [
       "Reference",
       "License"
@@ -1142,7 +1142,7 @@
     "href": "notes/courses/eecs189/lecture_02.html",
     "title": "EECS 189: Introduction to Machine Learning",
     "section": "",
-    "text": "Course Reference: UC Berkeley EECS 189 (Spring 2026)\nVideo Lecture: YouTube — EECS 189 Lecture 2\n\n\nWrite your notes from Lecture 2 here…",
+    "text": "Course Reference: UC Berkeley EECS 189 (Spring 2026)\nSlides: Google Drive PDF\nVideo Lecture: YouTube — Lecture 2 (Data Tools)\n\n\n\n\nIn statistical machine learning, tabular datasets are represented algebraically through matrices and vectors:\n\nDesign Matrix \\(X \\in \\mathbb{R}^{n \\times d}\\): A collection of \\(n\\) samples (observations) each characterized by \\(d\\) features: \\[\nX = \\begin{bmatrix}\nx_{1}^T \\\\\nx_{2}^T \\\\\n\\vdots \\\\\nx_{n}^T\n\\end{bmatrix}\n= \\begin{bmatrix}\nx_{11} & x_{12} & \\cdots & x_{1d} \\\\\nx_{21} & x_{22} & \\cdots & x_{2d} \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\nx_{n1} & x_{n2} & \\cdots & x_{nd}\n\\end{bmatrix}\n\\]\n\nRows \\(x_i \\in \\mathbb{R}^d\\): Individual data observations.\nColumns \\(X_{*, j} \\in \\mathbb{R}^n\\): Feature values across the entire dataset.\n\nTarget / Label Vector \\(y \\in \\mathbb{R}^n\\):\n\nContinuous for regression: \\(y_i \\in \\mathbb{R}\\).\nDiscrete for classification: \\(y_i \\in \\{0, 1\\}\\) or \\(y_i \\in \\{1, \\dots, K\\}\\).\n\n\n\n\n\n\nMachine learning computation relies on a layered software stack:\n\n\n\nContiguous Memory: NumPy arrays store homogeneous data types in contiguous memory blocks (C/Fortran order), enabling CPU hardware cache optimization.\nVectorization: Replaces interpreted Python for-loops with pre-compiled C/BLAS routines exploiting CPU SIMD instructions.\nBroadcasting Rules: Automatically aligns dimensions when operating on arrays with differing shapes:\n\nIf arrays differ in rank, prepend \\(1\\)s to the smaller shape until ranks match.\nDimensions of size \\(1\\) are stretched to match the other array along that axis.\n\n\n\n\n\n\nBuilt on top of NumPy for heterogeneous tabular data.\nKey operations:\n\nBoolean masking and conditional filtering.\nMissing data detection and handling (isna(), fillna(), dropna()).\nAggregations and split-apply-combine via groupby().\n\n\n\n\n\n\nEssential for exploratory data analysis (EDA):\n\nDistribution inspection (histograms, KDE plots).\nFeature interactions (scatter plots, pair plots, correlation matrices).\nOutlier detection (box plots).\n\n\n\n\n\n\n\nRaw data rarely enters an ML model directly; it must first undergo geometric transformations:\n\n\nTransforms features to have zero mean and unit variance: \\[\nz_{ij} = \\frac{x_{ij} - \\mu_j}{\\sigma_j}, \\quad \\text{where } \\mu_j = \\frac{1}{n} \\sum_{i=1}^n x_{ij}, \\quad \\sigma_j^2 = \\frac{1}{n} \\sum_{i=1}^n (x_{ij} - \\mu_j)^2\n\\] Why: Essential for algorithms sensitive to feature magnitudes (e.g. gradient descent, ridge regression, SVMs, PCA, KNN).\n\n\n\nCompresses feature ranges into a fixed interval (typically \\([0, 1]\\)): \\[\n\\tilde{x}_{ij} = \\frac{x_{ij} - \\min(X_{*,j})}{\\max(X_{*,j}) - \\min(X_{*,j})}\n\\]\n\n\n\nConverts nominal categorical variables without an intrinsic ordering into binary vectors: \\[\n\\text{Category } k \\in \\{1, \\dots, K\\} \\implies e_k = [0, \\dots, 0, 1, 0, \\dots, 0]^T \\in \\mathbb{R}^K\n\\] Why: Prevents the model from incorrectly assuming an arbitrary ordinal ranking (e.g. Red = 1, Green = 2, Blue = 3).\n\n\n\n\n\n\n\n\nTraining Set (60–80%): Used to fit model parameters (\\(w, b\\)).\nValidation Set (10–20%): Used for hyperparameter tuning, model architecture selection, and early stopping.\nTest Set (10–20%): Held out completely until the end to evaluate unbiased generalization error.\n\n\n\n\n\n\n\nImportantGolden Rule: Prevent Data Leakage\n\n\n\nAll preprocessing parameters (such as mean \\(\\mu_j\\), standard deviation \\(\\sigma_j\\), min/max bounds, and imputation values) must be calculated strictly on the training set.\nThey are then applied to transform the validation and test sets: \\[\nx_{\\text{test}, j}^{\\text{scaled}} = \\frac{x_{\\text{test}, j} - \\mu_{j, \\text{train}}}{\\sigma_{j, \\text{train}}}\n\\] Fitting scalers or imputation models on the full dataset before splitting leaks information about the test distribution into the training pipeline.\n\n\n\n\n\n\n\n\nThink in matrices: Structure all models as operations on the design matrix \\(X\\) and target vector \\(y\\).\nVectorize everything: Avoid Python loops when computing loss functions, gradients, or feature transformations.\nScale your features: Ensure features are standardized to ensure well-conditioned optimization landscapes.\nNever touch the test set: Isolate test data completely from the preprocessing and feature-engineering pipeline.",
     "crumbs": [
       "Courses",
       "UC Berkeley EECS 189",
@@ -1150,11 +1150,71 @@
     ]
   },
   {
-    "objectID": "notes/courses/eecs189/lecture_02.html#lecture-2",
-    "href": "notes/courses/eecs189/lecture_02.html#lecture-2",
+    "objectID": "notes/courses/eecs189/lecture_02.html#lecture-2-data-tools",
+    "href": "notes/courses/eecs189/lecture_02.html#lecture-2-data-tools",
     "title": "EECS 189: Introduction to Machine Learning",
     "section": "",
-    "text": "Course Reference: UC Berkeley EECS 189 (Spring 2026)\nVideo Lecture: YouTube — EECS 189 Lecture 2\n\n\nWrite your notes from Lecture 2 here…",
+    "text": "Course Reference: UC Berkeley EECS 189 (Spring 2026)\nSlides: Google Drive PDF\nVideo Lecture: YouTube — Lecture 2 (Data Tools)",
+    "crumbs": [
+      "Courses",
+      "UC Berkeley EECS 189",
+      "Lecture 2"
+    ]
+  },
+  {
+    "objectID": "notes/courses/eecs189/lecture_02.html#mathematical-representation-of-data",
+    "href": "notes/courses/eecs189/lecture_02.html#mathematical-representation-of-data",
+    "title": "EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "In statistical machine learning, tabular datasets are represented algebraically through matrices and vectors:\n\nDesign Matrix \\(X \\in \\mathbb{R}^{n \\times d}\\): A collection of \\(n\\) samples (observations) each characterized by \\(d\\) features: \\[\nX = \\begin{bmatrix}\nx_{1}^T \\\\\nx_{2}^T \\\\\n\\vdots \\\\\nx_{n}^T\n\\end{bmatrix}\n= \\begin{bmatrix}\nx_{11} & x_{12} & \\cdots & x_{1d} \\\\\nx_{21} & x_{22} & \\cdots & x_{2d} \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\nx_{n1} & x_{n2} & \\cdots & x_{nd}\n\\end{bmatrix}\n\\]\n\nRows \\(x_i \\in \\mathbb{R}^d\\): Individual data observations.\nColumns \\(X_{*, j} \\in \\mathbb{R}^n\\): Feature values across the entire dataset.\n\nTarget / Label Vector \\(y \\in \\mathbb{R}^n\\):\n\nContinuous for regression: \\(y_i \\in \\mathbb{R}\\).\nDiscrete for classification: \\(y_i \\in \\{0, 1\\}\\) or \\(y_i \\in \\{1, \\dots, K\\}\\).",
+    "crumbs": [
+      "Courses",
+      "UC Berkeley EECS 189",
+      "Lecture 2"
+    ]
+  },
+  {
+    "objectID": "notes/courses/eecs189/lecture_02.html#core-python-toolstack-for-ml",
+    "href": "notes/courses/eecs189/lecture_02.html#core-python-toolstack-for-ml",
+    "title": "EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "Machine learning computation relies on a layered software stack:\n\n\n\nContiguous Memory: NumPy arrays store homogeneous data types in contiguous memory blocks (C/Fortran order), enabling CPU hardware cache optimization.\nVectorization: Replaces interpreted Python for-loops with pre-compiled C/BLAS routines exploiting CPU SIMD instructions.\nBroadcasting Rules: Automatically aligns dimensions when operating on arrays with differing shapes:\n\nIf arrays differ in rank, prepend \\(1\\)s to the smaller shape until ranks match.\nDimensions of size \\(1\\) are stretched to match the other array along that axis.\n\n\n\n\n\n\nBuilt on top of NumPy for heterogeneous tabular data.\nKey operations:\n\nBoolean masking and conditional filtering.\nMissing data detection and handling (isna(), fillna(), dropna()).\nAggregations and split-apply-combine via groupby().\n\n\n\n\n\n\nEssential for exploratory data analysis (EDA):\n\nDistribution inspection (histograms, KDE plots).\nFeature interactions (scatter plots, pair plots, correlation matrices).\nOutlier detection (box plots).",
+    "crumbs": [
+      "Courses",
+      "UC Berkeley EECS 189",
+      "Lecture 2"
+    ]
+  },
+  {
+    "objectID": "notes/courses/eecs189/lecture_02.html#feature-engineering-preprocessing",
+    "href": "notes/courses/eecs189/lecture_02.html#feature-engineering-preprocessing",
+    "title": "EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "Raw data rarely enters an ML model directly; it must first undergo geometric transformations:\n\n\nTransforms features to have zero mean and unit variance: \\[\nz_{ij} = \\frac{x_{ij} - \\mu_j}{\\sigma_j}, \\quad \\text{where } \\mu_j = \\frac{1}{n} \\sum_{i=1}^n x_{ij}, \\quad \\sigma_j^2 = \\frac{1}{n} \\sum_{i=1}^n (x_{ij} - \\mu_j)^2\n\\] Why: Essential for algorithms sensitive to feature magnitudes (e.g. gradient descent, ridge regression, SVMs, PCA, KNN).\n\n\n\nCompresses feature ranges into a fixed interval (typically \\([0, 1]\\)): \\[\n\\tilde{x}_{ij} = \\frac{x_{ij} - \\min(X_{*,j})}{\\max(X_{*,j}) - \\min(X_{*,j})}\n\\]\n\n\n\nConverts nominal categorical variables without an intrinsic ordering into binary vectors: \\[\n\\text{Category } k \\in \\{1, \\dots, K\\} \\implies e_k = [0, \\dots, 0, 1, 0, \\dots, 0]^T \\in \\mathbb{R}^K\n\\] Why: Prevents the model from incorrectly assuming an arbitrary ordinal ranking (e.g. Red = 1, Green = 2, Blue = 3).",
+    "crumbs": [
+      "Courses",
+      "UC Berkeley EECS 189",
+      "Lecture 2"
+    ]
+  },
+  {
+    "objectID": "notes/courses/eecs189/lecture_02.html#train-validation-test-splits-preventing-leakage",
+    "href": "notes/courses/eecs189/lecture_02.html#train-validation-test-splits-preventing-leakage",
+    "title": "EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "Training Set (60–80%): Used to fit model parameters (\\(w, b\\)).\nValidation Set (10–20%): Used for hyperparameter tuning, model architecture selection, and early stopping.\nTest Set (10–20%): Held out completely until the end to evaluate unbiased generalization error.\n\n\n\n\n\n\n\nImportantGolden Rule: Prevent Data Leakage\n\n\n\nAll preprocessing parameters (such as mean \\(\\mu_j\\), standard deviation \\(\\sigma_j\\), min/max bounds, and imputation values) must be calculated strictly on the training set.\nThey are then applied to transform the validation and test sets: \\[\nx_{\\text{test}, j}^{\\text{scaled}} = \\frac{x_{\\text{test}, j} - \\mu_{j, \\text{train}}}{\\sigma_{j, \\text{train}}}\n\\] Fitting scalers or imputation models on the full dataset before splitting leaks information about the test distribution into the training pipeline.",
+    "crumbs": [
+      "Courses",
+      "UC Berkeley EECS 189",
+      "Lecture 2"
+    ]
+  },
+  {
+    "objectID": "notes/courses/eecs189/lecture_02.html#key-takeaways",
+    "href": "notes/courses/eecs189/lecture_02.html#key-takeaways",
+    "title": "EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "Think in matrices: Structure all models as operations on the design matrix \\(X\\) and target vector \\(y\\).\nVectorize everything: Avoid Python loops when computing loss functions, gradients, or feature transformations.\nScale your features: Ensure features are standardized to ensure well-conditioned optimization landscapes.\nNever touch the test set: Isolate test data completely from the preprocessing and feature-engineering pipeline.",
     "crumbs": [
       "Courses",
       "UC Berkeley EECS 189",

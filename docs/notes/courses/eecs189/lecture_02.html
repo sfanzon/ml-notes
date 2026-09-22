@@ -82,9 +82,53 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
+.Important {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Conjecture {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Corollary {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Assumption {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proposition {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 .Problem {
   --color1: #f4cce0;
@@ -98,60 +142,45 @@ ul.task-list li input[type="checkbox"] {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.Proposition {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
-}
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
 .Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.Question {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Assumption {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
 }
 </style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -509,12 +538,25 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#eecs-189-introduction-to-machine-learning" id="toc-eecs-189-introduction-to-machine-learning" class="nav-link active" data-scroll-target="#eecs-189-introduction-to-machine-learning">EECS 189: Introduction to Machine Learning</a>
   <ul class="collapse">
-  <li><a href="#lecture-2" id="toc-lecture-2" class="nav-link" data-scroll-target="#lecture-2">Lecture 2</a>
+  <li><a href="#lecture-2-data-tools" id="toc-lecture-2-data-tools" class="nav-link" data-scroll-target="#lecture-2-data-tools">Lecture 2: Data Tools</a></li>
+  <li><a href="#mathematical-representation-of-data" id="toc-mathematical-representation-of-data" class="nav-link" data-scroll-target="#mathematical-representation-of-data">1. Mathematical Representation of Data</a></li>
+  <li><a href="#core-python-toolstack-for-ml" id="toc-core-python-toolstack-for-ml" class="nav-link" data-scroll-target="#core-python-toolstack-for-ml">2. Core Python Toolstack for ML</a>
   <ul class="collapse">
-  <li><a href="#video-notes" id="toc-video-notes" class="nav-link" data-scroll-target="#video-notes">Video Notes</a></li>
-  <li><a href="#key-concepts-derivations" id="toc-key-concepts-derivations" class="nav-link" data-scroll-target="#key-concepts-derivations">Key Concepts &amp; Derivations</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key Takeaways</a></li>
+  <li><a href="#numpy-ndarray" id="toc-numpy-ndarray" class="nav-link" data-scroll-target="#numpy-ndarray">NumPy (<code>ndarray</code>)</a></li>
+  <li><a href="#pandas-dataframe" id="toc-pandas-dataframe" class="nav-link" data-scroll-target="#pandas-dataframe">pandas (<code>DataFrame</code>)</a></li>
+  <li><a href="#visualization-matplotlib-seaborn" id="toc-visualization-matplotlib-seaborn" class="nav-link" data-scroll-target="#visualization-matplotlib-seaborn">Visualization (<code>matplotlib</code> / <code>seaborn</code>)</a></li>
   </ul></li>
+  <li><a href="#feature-engineering-preprocessing" id="toc-feature-engineering-preprocessing" class="nav-link" data-scroll-target="#feature-engineering-preprocessing">3. Feature Engineering &amp; Preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#standardization-z-score-normalization" id="toc-standardization-z-score-normalization" class="nav-link" data-scroll-target="#standardization-z-score-normalization">Standardization (Z-Score Normalization)</a></li>
+  <li><a href="#min-max-scaling" id="toc-min-max-scaling" class="nav-link" data-scroll-target="#min-max-scaling">Min-Max Scaling</a></li>
+  <li><a href="#one-hot-encoding" id="toc-one-hot-encoding" class="nav-link" data-scroll-target="#one-hot-encoding">One-Hot Encoding</a></li>
+  </ul></li>
+  <li><a href="#train-validation-test-splits-preventing-leakage" id="toc-train-validation-test-splits-preventing-leakage" class="nav-link" data-scroll-target="#train-validation-test-splits-preventing-leakage">4. Train, Validation, Test Splits &amp; Preventing Leakage</a>
+  <ul class="collapse">
+  <li><a href="#dataset-partitioning" id="toc-dataset-partitioning" class="nav-link" data-scroll-target="#dataset-partitioning">Dataset Partitioning</a></li>
+  </ul></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">5. Key Takeaways</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -555,31 +597,144 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="eecs-189-introduction-to-machine-learning" class="level1">
 <h1>EECS 189: Introduction to Machine Learning</h1>
-<section id="lecture-2" class="level2">
-<h2 class="anchored" data-anchor-id="lecture-2">Lecture 2</h2>
+<section id="lecture-2-data-tools" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-2-data-tools">Lecture 2: Data Tools</h2>
 <p><strong>Course Reference:</strong> <a href="https://eecs189.org/sp26/">UC Berkeley EECS 189 (Spring 2026)</a><br>
-<strong>Video Lecture:</strong> <a href="https://www.youtube.com/watch?v=IzfaWKuxThw&amp;list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE">YouTube — EECS 189 Lecture 2</a></p>
-<section id="video-notes" class="level3">
-<h3 class="anchored" data-anchor-id="video-notes">Video Notes</h3>
-<p><em>Write your notes from Lecture 2 here…</em></p>
+<strong>Slides:</strong> <a href="https://drive.google.com/file/d/1ShsOM4DwEE1xkML4Zu5JlJFJjibu55xP/view?usp=sharing">Google Drive PDF</a><br>
+<strong>Video Lecture:</strong> <a href="https://www.youtube.com/watch?v=IzfaWKuxThw&amp;list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE">YouTube — Lecture 2 (Data Tools)</a></p>
+<hr>
+</section>
+<section id="mathematical-representation-of-data" class="level2">
+<h2 class="anchored" data-anchor-id="mathematical-representation-of-data">1. Mathematical Representation of Data</h2>
+<p>In statistical machine learning, tabular datasets are represented algebraically through matrices and vectors:</p>
 <ul>
-<li></li>
+<li><strong>Design Matrix <span class="math inline">\(X \in \mathbb{R}^{n \times d}\)</span></strong>: A collection of <span class="math inline">\(n\)</span> samples (observations) each characterized by <span class="math inline">\(d\)</span> features: <span class="math display">\[
+X = \begin{bmatrix}
+x_{1}^T \\
+x_{2}^T \\
+\vdots \\
+x_{n}^T
+\end{bmatrix}
+= \begin{bmatrix}
+x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1d} \\
+x_{21} &amp; x_{22} &amp; \cdots &amp; x_{2d} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{nd}
+\end{bmatrix}
+\]</span>
+<ul>
+<li><strong>Rows</strong> <span class="math inline">\(x_i \in \mathbb{R}^d\)</span>: Individual data observations.</li>
+<li><strong>Columns</strong> <span class="math inline">\(X_{*, j} \in \mathbb{R}^n\)</span>: Feature values across the entire dataset.</li>
+</ul></li>
+<li><strong>Target / Label Vector <span class="math inline">\(y \in \mathbb{R}^n\)</span></strong>:
+<ul>
+<li>Continuous for <strong>regression</strong>: <span class="math inline">\(y_i \in \mathbb{R}\)</span>.</li>
+<li>Discrete for <strong>classification</strong>: <span class="math inline">\(y_i \in \{0, 1\}\)</span> or <span class="math inline">\(y_i \in \{1, \dots, K\}\)</span>.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="core-python-toolstack-for-ml" class="level2">
+<h2 class="anchored" data-anchor-id="core-python-toolstack-for-ml">2. Core Python Toolstack for ML</h2>
+<p>Machine learning computation relies on a layered software stack:</p>
+<section id="numpy-ndarray" class="level3">
+<h3 class="anchored" data-anchor-id="numpy-ndarray">NumPy (<code>ndarray</code>)</h3>
+<ul>
+<li><strong>Contiguous Memory</strong>: NumPy arrays store homogeneous data types in contiguous memory blocks (C/Fortran order), enabling CPU hardware cache optimization.</li>
+<li><strong>Vectorization</strong>: Replaces interpreted Python <code>for</code>-loops with pre-compiled C/BLAS routines exploiting CPU SIMD instructions.</li>
+<li><strong>Broadcasting Rules</strong>: Automatically aligns dimensions when operating on arrays with differing shapes:
+<ol type="1">
+<li>If arrays differ in rank, prepend <span class="math inline">\(1\)</span>s to the smaller shape until ranks match.</li>
+<li>Dimensions of size <span class="math inline">\(1\)</span> are stretched to match the other array along that axis.</li>
+</ol></li>
 </ul>
 </section>
-<section id="key-concepts-derivations" class="level3">
-<h3 class="anchored" data-anchor-id="key-concepts-derivations">Key Concepts &amp; Derivations</h3>
+<section id="pandas-dataframe" class="level3">
+<h3 class="anchored" data-anchor-id="pandas-dataframe">pandas (<code>DataFrame</code>)</h3>
 <ul>
-<li></li>
+<li>Built on top of NumPy for heterogeneous tabular data.</li>
+<li>Key operations:
+<ul>
+<li>Boolean masking and conditional filtering.</li>
+<li>Missing data detection and handling (<code>isna()</code>, <code>fillna()</code>, <code>dropna()</code>).</li>
+<li>Aggregations and split-apply-combine via <code>groupby()</code>.</li>
+</ul></li>
 </ul>
 </section>
-<section id="key-takeaways" class="level3">
-<h3 class="anchored" data-anchor-id="key-takeaways">Key Takeaways</h3>
+<section id="visualization-matplotlib-seaborn" class="level3">
+<h3 class="anchored" data-anchor-id="visualization-matplotlib-seaborn">Visualization (<code>matplotlib</code> / <code>seaborn</code>)</h3>
 <ul>
-<li></li>
+<li>Essential for exploratory data analysis (EDA):
+<ul>
+<li>Distribution inspection (histograms, KDE plots).</li>
+<li>Feature interactions (scatter plots, pair plots, correlation matrices).</li>
+<li>Outlier detection (box plots).</li>
+</ul></li>
 </ul>
+<hr>
+</section>
+</section>
+<section id="feature-engineering-preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="feature-engineering-preprocessing">3. Feature Engineering &amp; Preprocessing</h2>
+<p>Raw data rarely enters an ML model directly; it must first undergo geometric transformations:</p>
+<section id="standardization-z-score-normalization" class="level3">
+<h3 class="anchored" data-anchor-id="standardization-z-score-normalization">Standardization (Z-Score Normalization)</h3>
+<p>Transforms features to have zero mean and unit variance: <span class="math display">\[
+z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}, \quad \text{where } \mu_j = \frac{1}{n} \sum_{i=1}^n x_{ij}, \quad \sigma_j^2 = \frac{1}{n} \sum_{i=1}^n (x_{ij} - \mu_j)^2
+\]</span> <em>Why:</em> Essential for algorithms sensitive to feature magnitudes (e.g.&nbsp;gradient descent, ridge regression, SVMs, PCA, KNN).</p>
+</section>
+<section id="min-max-scaling" class="level3">
+<h3 class="anchored" data-anchor-id="min-max-scaling">Min-Max Scaling</h3>
+<p>Compresses feature ranges into a fixed interval (typically <span class="math inline">\([0, 1]\)</span>): <span class="math display">\[
+\tilde{x}_{ij} = \frac{x_{ij} - \min(X_{*,j})}{\max(X_{*,j}) - \min(X_{*,j})}
+\]</span></p>
+</section>
+<section id="one-hot-encoding" class="level3">
+<h3 class="anchored" data-anchor-id="one-hot-encoding">One-Hot Encoding</h3>
+<p>Converts nominal categorical variables without an intrinsic ordering into binary vectors: <span class="math display">\[
+\text{Category } k \in \{1, \dots, K\} \implies e_k = [0, \dots, 0, 1, 0, \dots, 0]^T \in \mathbb{R}^K
+\]</span> <em>Why:</em> Prevents the model from incorrectly assuming an arbitrary ordinal ranking (e.g.&nbsp;Red = 1, Green = 2, Blue = 3).</p>
+<hr>
+</section>
+</section>
+<section id="train-validation-test-splits-preventing-leakage" class="level2">
+<h2 class="anchored" data-anchor-id="train-validation-test-splits-preventing-leakage">4. Train, Validation, Test Splits &amp; Preventing Leakage</h2>
+<section id="dataset-partitioning" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-partitioning">Dataset Partitioning</h3>
+<ul>
+<li><strong>Training Set (60–80%)</strong>: Used to fit model parameters (<span class="math inline">\(w, b\)</span>).</li>
+<li><strong>Validation Set (10–20%)</strong>: Used for hyperparameter tuning, model architecture selection, and early stopping.</li>
+<li><strong>Test Set (10–20%)</strong>: Held out completely until the end to evaluate unbiased generalization error.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Golden Rule: Prevent Data Leakage
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>All preprocessing parameters (such as mean <span class="math inline">\(\mu_j\)</span>, standard deviation <span class="math inline">\(\sigma_j\)</span>, min/max bounds, and imputation values) <strong>must be calculated strictly on the training set</strong>.</p>
+<p>They are then applied to transform the validation and test sets: <span class="math display">\[
+x_{\text{test}, j}^{\text{scaled}} = \frac{x_{\text{test}, j} - \mu_{j, \text{train}}}{\sigma_{j, \text{train}}}
+\]</span> Fitting scalers or imputation models on the full dataset before splitting leaks information about the test distribution into the training pipeline.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">5. Key Takeaways</h2>
+<ol type="1">
+<li><strong>Think in matrices</strong>: Structure all models as operations on the design matrix <span class="math inline">\(X\)</span> and target vector <span class="math inline">\(y\)</span>.</li>
+<li><strong>Vectorize everything</strong>: Avoid Python loops when computing loss functions, gradients, or feature transformations.</li>
+<li><strong>Scale your features</strong>: Ensure features are standardized to ensure well-conditioned optimization landscapes.</li>
+<li><strong>Never touch the test set</strong>: Isolate test data completely from the preprocessing and feature-engineering pipeline.</li>
+</ol>
 
 
-</section>
 </section>
 </section>
 
