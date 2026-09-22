@@ -1,19 +1,9 @@
 project:
-  type: book
+  type: website
   output-dir: docs
 
-
-
-book:
+website:
   title: "Machine Learning Study Notes"
-  subtitle: "Personal Notes"
-  author: 
-    - name: "Silvio Fanzon"
-  date: today 
-  # To enter today's date replace by today
-  # Enter date formatted as dd MM yyyy
-  date-format: "D MMM YYYY"
-  downloads: pdf
   favicon: images/favicon.png
   search:
     location: navbar
@@ -28,19 +18,21 @@ book:
     background: black
     foreground: "#E8E8E8"
   sidebar:
+    style: "floating"
     search: false
-
-
-
-    
-  chapters:
-    - index.qmd
-    - part: "UC Berkeley EECS 189"
-      chapters:
-        - sections/eecs189_lec1.qmd
-    - sections/license.qmd
-    - sections/references.qmd
-
+    contents:
+      - href: index.qmd
+        text: Study Plan
+      - section: "UC Berkeley EECS 189"
+        contents:
+          - href: sections/eecs189_lec1.qmd
+            text: Lecture 1
+      - section: "Reference"
+        contents:
+          - href: sections/references.qmd
+            text: References
+          - href: sections/license.qmd
+            text: License
 
 bibliography: references.bib
 
