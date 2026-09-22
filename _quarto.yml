@@ -62,7 +62,7 @@ format:
       dark: [darkly, theme-custom-dark.scss]
     fig-align: center
     fig-cap-location: bottom
-    link-external-icon: true
+    link-external-icon: false
 
   
   pdf:
@@ -83,7 +83,7 @@ format:
       - headheight=14pt
       - footskip=13pt
     link-citations: true
-    link-external-icon: true
+    link-external-icon: false
     linkcolor: magenta
     urlcolor: magenta
     citecolor: magenta
