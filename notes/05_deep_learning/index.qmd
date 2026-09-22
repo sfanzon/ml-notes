@@ -1,0 +1,11 @@
+# Phase 5 — Deep Learning
+
+Phase 5 develops foundational deep learning: multi-layer perceptrons, backpropagation, network optimisation, CNNs, and attention mechanisms.
+
+### Key Units
+- **Week 18**: Neural networks from first principles and PyTorch foundations
+- **Week 19**: Optimising neural networks and generalisation
+- **Week 20**: Representation learning and convolutional networks
+- **Week 21**: Embeddings and attention: essential orientation
+
+See detailed reading lists and problems in the [Study Plan](../study_plan.qmd).

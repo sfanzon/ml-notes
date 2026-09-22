@@ -1,0 +1,5 @@
+# Phase 8 — PyTorch in Depth
+
+Phase 8 deepens engineering and research competence in PyTorch: custom architectures, training pipelines, diagnostics, and scientific-ML experiments.
+
+See detailed reading lists and milestones in the [Study Plan](../study_plan.qmd).

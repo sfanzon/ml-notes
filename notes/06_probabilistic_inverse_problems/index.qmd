@@ -1,0 +1,10 @@
+# Phase 6 — Probabilistic Prediction & Inverse Problems
+
+Phase 6 connects optimisation, Bayesian modelling, Gaussian processes, and machine learning to inverse problems.
+
+### Key Units
+- **Week 22**: Gaussian processes and Bayesian regression
+- **Week 23**: Inverse problems $\times$ machine learning
+- **Optional Unit 24**: Generative-modelling survey (VAEs, flows, diffusion, flow matching)
+
+See detailed reading lists and problems in the [Study Plan](../study_plan.qmd).

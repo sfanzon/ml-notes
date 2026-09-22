@@ -1007,13 +1007,134 @@
     ]
   },
   {
+    "objectID": "notes/10_capstone_project/index.html",
+    "href": "notes/10_capstone_project/index.html",
+    "title": "Phase 10 — Substantial Scientific-ML / Inverse-Problems Project",
+    "section": "",
+    "text": "Phase 10 — Substantial Scientific-ML / Inverse-Problems Project\nPhase 10 is dedicated to designing, implementing, and reporting on one substantial classical-versus-learned inverse problems or scientific-ML project.\nSee project specification and requirements in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 10: Capstone Project"
+    ]
+  },
+  {
+    "objectID": "notes/08_pytorch/index.html",
+    "href": "notes/08_pytorch/index.html",
+    "title": "Phase 8 — PyTorch in Depth",
+    "section": "",
+    "text": "Phase 8 — PyTorch in Depth\nPhase 8 deepens engineering and research competence in PyTorch: custom architectures, training pipelines, diagnostics, and scientific-ML experiments.\nSee detailed reading lists and milestones in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 8: PyTorch in Depth"
+    ]
+  },
+  {
+    "objectID": "notes/06_probabilistic_inverse_problems/index.html",
+    "href": "notes/06_probabilistic_inverse_problems/index.html",
+    "title": "Phase 6 — Probabilistic Prediction & Inverse Problems",
+    "section": "",
+    "text": "Phase 6 — Probabilistic Prediction & Inverse Problems\nPhase 6 connects optimisation, Bayesian modelling, Gaussian processes, and machine learning to inverse problems.\n\nKey Units\n\nWeek 22: Gaussian processes and Bayesian regression\nWeek 23: Inverse problems \\(\\times\\) machine learning\nOptional Unit 24: Generative-modelling survey (VAEs, flows, diffusion, flow matching)\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 6: Inverse Problems"
+    ]
+  },
+  {
+    "objectID": "notes/04_bayesian_modelling/index.html",
+    "href": "notes/04_bayesian_modelling/index.html",
+    "title": "Phase 4 — Bayesian Modelling, Statistical Depth & Unsupervised Learning",
+    "section": "",
+    "text": "Phase 4 — Bayesian Modelling, Statistical Depth & Unsupervised Learning\nPhase 4 bridges classical statistical learning into Bayesian data analysis, learning theory, and latent-variable models.\n\nKey Units\n\nWeek 14: Bayesian modelling, priors and posterior predictive checking\nWeek 15: Statistical learning theory orientation\nWeek 16: PCA, dimensionality reduction and clustering\nWeek 17: Latent-variable models and Expectation-Maximisation (EM)\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 4: Bayesian Modelling"
+    ]
+  },
+  {
+    "objectID": "notes/02_convex_optimization/index.html",
+    "href": "notes/02_convex_optimization/index.html",
+    "title": "Phase 2 — Convex and Structured Optimisation",
+    "section": "",
+    "text": "Phase 2 — Convex and Structured Optimisation\nPhase 2 focuses on convex analysis, duality, KKT conditions, and non-smooth / proximal optimisation methods.\n\nKey Units\n\nWeek 5: Convex sets, convex functions, duality and KKT conditions\nWeek 6: Proximal and stochastic optimisation (proximal gradient, subgradient, SGD)\nWeek 7: Statistical inference and uncertainty\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 2: Convex Optimisation"
+    ]
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Machine Learning Study Notes",
     "section": "",
-    "text": "Welcome\nThese are my personal study notes covering Machine Learning, Data Science, Optimisation & Scientific ML. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.\n\n\nNavigation\nQuick access to the main sections of this site:\n\n\n\nSection\nDescription\n\n\n\n\nStudy Plan\nComprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML\n\n\nUC Berkeley EECS 189\nCourse notes for Introduction to Machine Learning (Spring 2026)\n\n\nReferences\nConsolidated bibliography and literature index\n\n\nLicense\nCreative Commons Attribution-NonCommercial-NoDerivatives terms\n\n\n\n\n\nProgramme Overview\nThe curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the Study Plan.\n\n\n\n\n\n\n\n\nPhase\nTopics\nStatus\n\n\n\n\nPhase 1\nScientific Python, Data & Numerical Optimisation\nIn progress\n\n\nPhase 2\nConvex & Structured Optimisation\nUpcoming\n\n\nPhase 3\nStatistical Learning Core\nUpcoming\n\n\nPhase 4\nBayesian Modelling, Statistical Depth & Unsupervised Learning\nUpcoming\n\n\nPhase 5\nDeep Learning Core\nUpcoming\n\n\nPhase 6\nProbabilistic Prediction & Inverse Problems\nUpcoming\n\n\nPhase 7\nApplied-Mathematics-to-ML Consolidation\nUpcoming\n\n\nPhase 8\nPyTorch in Depth\nUpcoming\n\n\nPhase 9\nJAX & Differentiable Scientific Computing\nUpcoming\n\n\nPhase 10\nSubstantial Scientific-ML / Inverse-Problems Project\nUpcoming\n\n\nPhase 11\nSynthesis & Continuation\nUpcoming\n\n\n\n\n\nReferences\nMain Textbooks: These study notes are largely guided by the following core references:\n\nStatistical Learning (ISLP): James, Witten, Hastie, Tibshirani, and Taylor [1]\nStatistical Modelling & Inference: Gelman, Hill, and Vehtari [2]\nNumerical Optimisation: Nocedal and Wright [3]\nConvex Optimisation: Boyd and Vandenberghe [4]\nDeep Learning (UDL): Prince [5]\nProbabilistic Machine Learning: Murphy [6]\nInverse Problems: Mueller and Siltanen [7]\n\n\n\n\n\n\nReferences\n\n[1] G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An introduction to statistical learning: With applications in python, Springer, 2023. https://doi.org/10.1007/978-3-031-38747-0.\n\n\n[2] A. Gelman, J. Hill, A. Vehtari, Regression and other stories, Cambridge University Press, 2020. https://doi.org/10.1017/9781139161879.\n\n\n[3] J. Nocedal, S.J. Wright, Numerical optimization, Second, Springer, 2006. https://doi.org/10.1007/978-0-387-40065-5.\n\n\n[4] S. Boyd, L. Vandenberghe, Convex optimization, Cambridge University Press, 2004. https://doi.org/10.1017/CBO9780511804441.\n\n\n[5] S.J.D. Prince, Understanding deep learning, MIT Press, 2023.\n\n\n[6] K.P. Murphy, Probabilistic machine learning: An introduction, MIT Press, 2022.\n\n\n[7] J.L. Mueller, S. Siltanen, Linear and nonlinear inverse problems with practical applications, SIAM, 2012.",
+    "text": "Welcome\nThese are my personal study notes covering Machine Learning, Data Science, Optimisation & Scientific ML. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.\n\n\nNavigation\nQuick access to the main sections of this site:\n\n\n\nSection\nDescription\n\n\n\n\nStudy Plan\nComprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML\n\n\nUC Berkeley EECS 189\nCourse notes for Introduction to Machine Learning (Spring 2026)\n\n\nReferences\nConsolidated bibliography and literature index\n\n\nLicense\nCreative Commons Attribution-NonCommercial-NoDerivatives terms\n\n\n\n\n\nProgramme Overview\nThe curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the Study Plan.\n\n\n\nPhase\nTopics\nStatus\n\n\n\n\nPhase 1\nScientific Python, Data & Numerical Optimisation\nIn progress\n\n\nPhase 2\nConvex & Structured Optimisation\nUpcoming\n\n\nPhase 3\nStatistical Learning Core\nUpcoming\n\n\nPhase 4\nBayesian Modelling, Statistical Depth & Unsupervised Learning\nUpcoming\n\n\nPhase 5\nDeep Learning Core\nUpcoming\n\n\nPhase 6\nProbabilistic Prediction & Inverse Problems\nUpcoming\n\n\nPhase 7\nApplied-Mathematics-to-ML Consolidation\nUpcoming\n\n\nPhase 8\nPyTorch in Depth\nUpcoming\n\n\nPhase 9\nJAX & Differentiable Scientific Computing\nUpcoming\n\n\nPhase 10\nSubstantial Scientific-ML / Inverse-Problems Project\nUpcoming\n\n\nPhase 11\nSynthesis & Continuation\nUpcoming\n\n\n\n\n\nReferences\nMain Textbooks: These study notes are largely guided by the following core references:\n\nStatistical Learning (ISLP): James, Witten, Hastie, Tibshirani, and Taylor [1]\nStatistical Modelling & Inference: Gelman, Hill, and Vehtari [2]\nNumerical Optimisation: Nocedal and Wright [3]\nConvex Optimisation: Boyd and Vandenberghe [4]\nDeep Learning (UDL): Prince [5]\nProbabilistic Machine Learning: Murphy [6]\nInverse Problems: Mueller and Siltanen [7]\n\n\n\n\n\n\nReferences\n\n[1] G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An introduction to statistical learning: With applications in python, Springer, 2023. https://doi.org/10.1007/978-3-031-38747-0.\n\n\n[2] A. Gelman, J. Hill, A. Vehtari, Regression and other stories, Cambridge University Press, 2020. https://doi.org/10.1017/9781139161879.\n\n\n[3] J. Nocedal, S.J. Wright, Numerical optimization, Second, Springer, 2006. https://doi.org/10.1007/978-0-387-40065-5.\n\n\n[4] S. Boyd, L. Vandenberghe, Convex optimization, Cambridge University Press, 2004. https://doi.org/10.1017/CBO9780511804441.\n\n\n[5] S.J.D. Prince, Understanding deep learning, MIT Press, 2023.\n\n\n[6] K.P. Murphy, Probabilistic machine learning: An introduction, MIT Press, 2022.\n\n\n[7] J.L. Mueller, S. Siltanen, Linear and nonlinear inverse problems with practical applications, SIAM, 2012.",
     "crumbs": [
       "Homepage"
+    ]
+  },
+  {
+    "objectID": "notes/01_scientific_python/index.html",
+    "href": "notes/01_scientific_python/index.html",
+    "title": "Phase 1 — Scientific Python, Data & Numerical Optimisation",
+    "section": "",
+    "text": "Phase 1 — Scientific Python, Data & Numerical Optimisation\nPhase 1 establishes fluent numerical computing in Python, exploratory data analysis, and numerical optimisation from first principles.\n\nKey Units\n\nWeek 1: Python for scientific computing & NumPy\nWeek 2: pandas, exploratory data analysis and SQL\nWeek 3: Optimisation from scratch (gradient descent, line search)\nWeek 4: Quasi-Newton methods and practical numerical optimisation (BFGS, Gauss-Newton)\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 1: Scientific Python"
+    ]
+  },
+  {
+    "objectID": "notes/03_statistical_learning/index.html",
+    "href": "notes/03_statistical_learning/index.html",
+    "title": "Phase 3 — Statistical Learning Core",
+    "section": "",
+    "text": "Phase 3 — Statistical Learning Core\nPhase 3 covers core statistical learning methodology: regression, classification, regularisation, model evaluation, and tree ensembles.\n\nKey Units\n\nWeek 8: Linear regression, bias–variance, and statistical foundations\nWeek 9: Classification, GLMs and generative versus discriminative models\nWeek 10: Validation, regularisation, calibration and leakage\nWeek 11: Support vector machines and kernels\nWeek 12: Trees, ensembles and boosting\nWeek 13: Integrated tabular data science and interpretation\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 3: Statistical Learning"
+    ]
+  },
+  {
+    "objectID": "notes/05_deep_learning/index.html",
+    "href": "notes/05_deep_learning/index.html",
+    "title": "Phase 5 — Deep Learning",
+    "section": "",
+    "text": "Phase 5 — Deep Learning\nPhase 5 develops foundational deep learning: multi-layer perceptrons, backpropagation, network optimisation, CNNs, and attention mechanisms.\n\nKey Units\n\nWeek 18: Neural networks from first principles and PyTorch foundations\nWeek 19: Optimising neural networks and generalisation\nWeek 20: Representation learning and convolutional networks\nWeek 21: Embeddings and attention: essential orientation\n\nSee detailed reading lists and problems in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 5: Deep Learning"
+    ]
+  },
+  {
+    "objectID": "notes/07_consolidation/index.html",
+    "href": "notes/07_consolidation/index.html",
+    "title": "Phase 7 — Applied-Mathematics-to-ML Consolidation",
+    "section": "",
+    "text": "Phase 7 — Applied-Mathematics-to-ML Consolidation\nPhase 7 consolidates mathematical theory into tested numerical and ML software modules, creating a reusable implementation bank.\nSee detailed reading lists and milestones in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 7: Consolidation"
+    ]
+  },
+  {
+    "objectID": "notes/09_jax/index.html",
+    "href": "notes/09_jax/index.html",
+    "title": "Phase 9 — JAX and Differentiable Scientific Computing",
+    "section": "",
+    "text": "Phase 9 — JAX and Differentiable Scientific Computing\nPhase 9 covers automatic differentiation, vectorisation (vmap), JIT compilation (jit), and differentiable scientific computing using JAX.\nSee detailed reading lists and milestones in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 9: JAX & SciML"
+    ]
+  },
+  {
+    "objectID": "notes/11_synthesis/index.html",
+    "href": "notes/11_synthesis/index.html",
+    "title": "Phase 11 — Synthesis and Continuation",
+    "section": "",
+    "text": "Phase 11 — Synthesis and Continuation\nPhase 11 synthesises the entire curriculum, conducts a programme retrospective, and plans active research or technical pathways beyond the programme.\nSee retrospective criteria in the Study Plan.",
+    "crumbs": [
+      "Phases",
+      "Phase 11: Synthesis"
     ]
   },
   {

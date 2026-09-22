@@ -97,23 +97,23 @@ div.csl-indent {
   }
 }</script>
 <style>
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
 .Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
 .TODO {
   --color1: #e7b1b4;
   --color2: #8c3236;
 }
-.Goal {
+.Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -121,15 +121,7 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.Assumption {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -137,15 +129,19 @@ div.csl-indent {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
-}
 .Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Important {
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Warning {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -153,21 +149,25 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
+.Goal {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
 .Conjecture {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proposition {
+.Lemma {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
-}
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.Assumption {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 </style>
 
@@ -419,12 +419,89 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
+ <span class="menu-text">Phases</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/01_scientific_python/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 1: Scientific Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/02_convex_optimization/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 2: Convex Optimisation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/03_statistical_learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 3: Statistical Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/04_bayesian_modelling/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 4: Bayesian Modelling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/05_deep_learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 5: Deep Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/06_probabilistic_inverse_problems/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 6: Inverse Problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/07_consolidation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 7: Consolidation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/08_pytorch/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 8: PyTorch in Depth</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/09_jax/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 9: JAX &amp; SciML</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/10_capstone_project/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 10: Capstone Project</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/11_synthesis/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phase 11: Synthesis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notes/meta/references.html" class="sidebar-item-text sidebar-link active">

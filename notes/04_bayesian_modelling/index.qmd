@@ -1,0 +1,11 @@
+# Phase 4 — Bayesian Modelling, Statistical Depth & Unsupervised Learning
+
+Phase 4 bridges classical statistical learning into Bayesian data analysis, learning theory, and latent-variable models.
+
+### Key Units
+- **Week 14**: Bayesian modelling, priors and posterior predictive checking
+- **Week 15**: Statistical learning theory orientation
+- **Week 16**: PCA, dimensionality reduction and clustering
+- **Week 17**: Latent-variable models and Expectation-Maximisation (EM)
+
+See detailed reading lists and problems in the [Study Plan](../study_plan.qmd).

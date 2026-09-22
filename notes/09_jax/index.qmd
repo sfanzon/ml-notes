@@ -1,0 +1,5 @@
+# Phase 9 — JAX and Differentiable Scientific Computing
+
+Phase 9 covers automatic differentiation, vectorisation (`vmap`), JIT compilation (`jit`), and differentiable scientific computing using JAX.
+
+See detailed reading lists and milestones in the [Study Plan](../study_plan.qmd).

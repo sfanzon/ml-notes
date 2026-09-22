@@ -1,0 +1,5 @@
+# Phase 11 — Synthesis and Continuation
+
+Phase 11 synthesises the entire curriculum, conducts a programme retrospective, and plans active research or technical pathways beyond the programme.
+
+See retrospective criteria in the [Study Plan](../study_plan.qmd).

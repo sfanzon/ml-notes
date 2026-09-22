@@ -34,17 +34,17 @@ The curriculum is structured into 11 progressive phases. Detailed week-by-week u
 
 | Phase | Topics | Status |
 |:---|:---|:---|
-| **Phase 1** | Scientific Python, Data & Numerical Optimisation | In progress |
-| **Phase 2** | Convex & Structured Optimisation | Upcoming |
-| **Phase 3** | Statistical Learning Core | Upcoming |
-| **Phase 4** | Bayesian Modelling, Statistical Depth & Unsupervised Learning | Upcoming |
-| **Phase 5** | Deep Learning Core | Upcoming |
-| **Phase 6** | Probabilistic Prediction & Inverse Problems | Upcoming |
-| **Phase 7** | Applied-Mathematics-to-ML Consolidation | Upcoming |
-| **Phase 8** | PyTorch in Depth | Upcoming |
-| **Phase 9** | JAX & Differentiable Scientific Computing | Upcoming |
-| **Phase 10** | Substantial Scientific-ML / Inverse-Problems Project | Upcoming |
-| **Phase 11** | Synthesis & Continuation | Upcoming |
+| [**Phase 1**](notes/01_scientific_python/index.qmd) | Scientific Python, Data & Numerical Optimisation | In progress |
+| [**Phase 2**](notes/02_convex_optimization/index.qmd) | Convex & Structured Optimisation | Upcoming |
+| [**Phase 3**](notes/03_statistical_learning/index.qmd) | Statistical Learning Core | Upcoming |
+| [**Phase 4**](notes/04_bayesian_modelling/index.qmd) | Bayesian Modelling, Statistical Depth & Unsupervised Learning | Upcoming |
+| [**Phase 5**](notes/05_deep_learning/index.qmd) | Deep Learning Core | Upcoming |
+| [**Phase 6**](notes/06_probabilistic_inverse_problems/index.qmd) | Probabilistic Prediction & Inverse Problems | Upcoming |
+| [**Phase 7**](notes/07_consolidation/index.qmd) | Applied-Mathematics-to-ML Consolidation | Upcoming |
+| [**Phase 8**](notes/08_pytorch/index.qmd) | PyTorch in Depth | Upcoming |
+| [**Phase 9**](notes/09_jax/index.qmd) | JAX & Differentiable Scientific Computing | Upcoming |
+| [**Phase 10**](notes/10_capstone_project/index.qmd) | Substantial Scientific-ML / Inverse-Problems Project | Upcoming |
+| [**Phase 11**](notes/11_synthesis/index.qmd) | Synthesis & Continuation | Upcoming |
 
 : {.hover .striped}
 
