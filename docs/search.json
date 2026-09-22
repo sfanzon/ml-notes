@@ -1,0 +1,952 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Machine Learning Study Notes",
+    "section": "",
+    "text": "Study Plan",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#goal",
+    "href": "index.html#goal",
+    "title": "Machine Learning Study Notes",
+    "section": "Goal",
+    "text": "Goal\nOver roughly a year or longer, become able to:\n\nanalyse real datasets confidently in Python;\nuse NumPy, pandas, matplotlib, SQL and scikit-learn fluently;\nunderstand the mathematical foundations of statistical and machine learning;\ndevelop statistical modelling judgement: choosing likelihoods, checking assumptions, diagnosing misspecification, and distinguishing prediction, description and explanation;\nbuild and evaluate regression and classification models correctly;\nuse cross-validation, calibration, uncertainty estimates and leakage-safe pipelines;\nunderstand and implement core numerical and convex optimisation methods;\nunderstand kernels, SVMs, learning theory and probabilistic ML;\nunderstand neural networks and use PyTorch competently;\nunderstand CNNs and embeddings, plus enough attention/transformer vocabulary to follow current ML discussions;\nunderstand Gaussian processes; treat modern generative models as an optional orientation unless they become relevant;\nconnect optimisation, Bayesian modelling and machine learning to inverse problems;\nread ML papers without being lost in the terminology;\nwrite clean, reproducible research/data-science code;\ntranslate applied mathematics into working numerical and ML software without treating libraries as black boxes;\nuse PyTorch confidently for model construction, training, diagnostics and scientific-ML experiments;\nuse JAX for automatic differentiation, vectorisation, compilation and differentiable scientific computing;\ncomplete and communicate one substantial classical-versus-learned inverse-problems/scientific-ML project;\nparticipate regularly in the ML/scientific-ML community rather than postponing interaction until I feel ready;\nbe technically credible for applied data-science / ML / optimisation roles and well prepared to begin research in an ML area close to my mathematical background.\n\nThe objective is depth in the core, not encyclopaedic coverage.\nThis programme is not intended to reproduce an entire MSc or several Stanford courses. It is a graduate-level bridge from an existing applied-mathematics background to practical ML, optimisation and scientific ML. Units 1–24 preserve the original core; the later units turn that foundation into sustained coding practice, deeper PyTorch/JAX competence, community participation and a substantial project.\nThe numbering gives the programme an order, not a deadline. A nominal “week” is a study unit: a familiar unit may take one calendar week, a difficult unit may take two or three, and a project unit may remain open until its evidence is credible. At 10–12 hours/week, a realistic duration is approximately 12–18 months, with no penalty for taking longer. Progress when the output and test for a unit are met, not because the calendar has moved on.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#scientific-python-and-purposeful-coding",
+    "href": "index.html#scientific-python-and-purposeful-coding",
+    "title": "Machine Learning Study Notes",
+    "section": "Scientific Python and purposeful coding",
+    "text": "Scientific Python and purposeful coding\nScientific Python Lectures\nUse in Weeks 1–6 and revisit as needed for NumPy, SciPy, matplotlib, numerical linear algebra, optimisation, debugging and performance. This is the principal bridge into Python: learn the language through numerical problems rather than through a generic programming syllabus.\nInria scikit-learn MOOC\nUse selected notebooks and exercises alongside Weeks 8–13. Prefer sections that reinforce preprocessing, model selection, evaluation and leakage-safe pipelines. It complements ISLP with executable practice; it does not replace the statistical reasoning in ISLP.\nThe recurring coding sequence is:\n\nwrite the mathematical method in plain NumPy where educationally useful;\ntest it on synthetic data where the answer or behaviour is known;\ncompare with SciPy, scikit-learn or CVXPY;\nreproduce the key calculation in PyTorch once tensors and autograd are introduced;\nturn mature exercises into small tested modules rather than leaving everything in notebooks.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#statistical-learning",
+    "href": "index.html#statistical-learning",
+    "title": "Machine Learning Study Notes",
+    "section": "Statistical learning",
+    "text": "Statistical learning\nJames, Witten, Hastie, Tibshirani & Taylor — An Introduction to Statistical Learning with Applications in Python (ISLP)\nMain statistical-learning spine.\nUse for:\n\nstatistical learning;\nregression;\nclassification;\nresampling;\nregularisation;\ntrees and ensembles;\nPCA and clustering.\n\nUse the scikit-learn User Guide continuously alongside it.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#statistical-modelling-and-inference",
+    "href": "index.html#statistical-modelling-and-inference",
+    "title": "Machine Learning Study Notes",
+    "section": "Statistical modelling and inference",
+    "text": "Statistical modelling and inference\nGelman, Hill & Vehtari — Regression and Other Stories\nUse selectively alongside Weeks 8–10 and 14.\nUse it for:\n\nthinking in terms of a data-generating process;\nregression assumptions and diagnostics;\ntransformations and interactions;\nprediction versus explanation;\nchoosing likelihoods and links;\nmodel checking;\npartial pooling and hierarchical structure.\n\nDavid Spiegelhalter — The Art of Statistics\nUse selectively, especially around Week 7, as a conceptual companion for:\n\nsampling and uncertainty;\nestimation;\ntesting;\nprediction;\ncommunicating uncertainty.\n\nIt is not a technical spine and should be read for statistical judgement rather than formulas.\nBruce, Bruce & Gedeck — Practical Statistics for Data Scientists\nUse selected material in Week 7 for bootstrap, resampling, permutation tests, effect sizes and practical uncertainty.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#bayesian-modelling",
+    "href": "index.html#bayesian-modelling",
+    "title": "Machine Learning Study Notes",
+    "section": "Bayesian modelling",
+    "text": "Bayesian modelling\nRichard McElreath — Statistical Rethinking\nMain intuition-first Bayesian companion.\nUse selectively in Weeks 8, 9, 14 and 22 for:\n\npriors, likelihoods and posteriors;\ngenerative modelling;\nprior and posterior predictive simulation;\nhierarchical models and partial pooling;\nposterior predictive checking.\n\nDo not turn the programme into a separate Bayesian-statistics course.\nKevin Murphy — Probabilistic Machine Learning: An Introduction\nUse selectively for probabilistic ML, latent-variable models, mixture models, EM, Bayesian linear regression and Gaussian processes.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optimisation-and-the-applied-mathematics-bridge",
+    "href": "index.html#optimisation-and-the-applied-mathematics-bridge",
+    "title": "Machine Learning Study Notes",
+    "section": "Optimisation and the applied-mathematics bridge",
+    "text": "Optimisation and the applied-mathematics bridge\nSteven L. Brunton — Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control\nMain optimisation spine.\nUse it as the default first reference because it connects the optimisation directly to the later ML, Bayesian and inverse-problem material.\nUse especially:\n\nCh. 1–2 — optimisation bootcamp and gradient methods;\nCh. 4 — least-squares regression;\nCh. 5 — nonsmooth optimisation;\nCh. 6 — constraints and duality;\nCh. 7 — Bayesian modelling and estimation;\nCh. 8 — inverse problems;\nCh. 10 — machine learning, automatic differentiation and neural-network optimisation.\n\nBrunton & Kutz — Data-Driven Science and Engineering, 2nd ed.\nRecurring applied-mathematics / ML companion rather than a book to read sequentially.\nUse selectively for:\n\nSVD and low-rank modelling;\nsparsity and compressed sensing;\nregression and model selection;\nclustering and classification;\nneural networks;\ndata-driven dynamical systems;\nreduced-order modelling and physics-informed ML.\n\n\nDeeper optimisation references\nNocedal & Wright — Numerical Optimization\nUse when a deeper treatment of line search, Newton/quasi-Newton methods, convergence or numerical optimisation is useful.\nBoyd & Vandenberghe — Convex Optimization\nUse when a deeper treatment of convexity, duality, KKT conditions or constrained convex optimisation is useful.\nThese are references, not the main weekly spine.\nUse the SciPy optimisation documentation and CVXPY documentation throughout.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#practical-machine-learning-implementation",
+    "href": "index.html#practical-machine-learning-implementation",
+    "title": "Machine Learning Study Notes",
+    "section": "Practical machine-learning implementation",
+    "text": "Practical machine-learning implementation\nPrimary implementation references:\n\nNumPy documentation;\npandas documentation;\nmatplotlib documentation;\nscikit-learn documentation;\nSciPy documentation;\nPyTorch documentation.\n\nBegin small PyTorch comparisons in Weeks 3–4; do not wait until the dedicated deep-learning phase. Weeks 18–21 introduce the main concepts, and Units 29–36 develop PyTorch fluency more deeply.\nOptional companion: Raschka, Liu & Mirjalili — Machine Learning with PyTorch and Scikit-Learn.\nUse it only when a fuller worked implementation would help.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#deep-learning",
+    "href": "index.html#deep-learning",
+    "title": "Machine Learning Study Notes",
+    "section": "Deep learning",
+    "text": "Deep learning\nSimon Prince — Understanding Deep Learning\nMain conceptual deep-learning text.\nUse the official PyTorch tutorials as the main implementation resource.\nPyTorch is the first deep-learning framework. JAX comes later, after training loops, autograd and evaluation are no longer novel.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#course-and-lecture-companions",
+    "href": "index.html#course-and-lecture-companions",
+    "title": "Machine Learning Study Notes",
+    "section": "Course and lecture companions",
+    "text": "Course and lecture companions\nThese are selective companions, not additional courses to complete in full.\nUC Berkeley CS 189/289A, Spring 2026 — primary recorded ML course\nUse the public Spring 2026 schedule as the main coherent course through the essential ML core. Follow Lectures 2–20, the corresponding discussion worksheets/walkthroughs and Homework 1–3 where accessible. This covers data tools, probability, Gaussian models, regression, classification, optimisation, neural networks, backpropagation and CNNs. Stop before the transformer/LLM/agent block unless it becomes relevant.\nThe course does not replace the scientific-Python foundation, deeper statistical modelling, inverse-problems work, JAX or the capstone. There is also no external grading/autograder, and some linked coding environments may require an account. When a Berkeley exercise is inaccessible or lacks a usable solution, substitute a matching public CS229 problem or an implementation-bank exercise.\nStanford CS229 — Andrew Ng / Anand Avati; theory and exercise fallback\nUse its public notes and selected archived problem sets for regression, classification, kernels, learning theory, clustering, EM and PCA when they add mathematical depth or replace an inaccessible Berkeley exercise. Do not try to follow CS189 and CS229 in parallel.\nCornell CS4780 — Kilian Weinberger\nUse selectively when a second explanation or a different set of exercises is useful, especially for regularised linear models, kernels, boosting, online learning and deep networks. Do not duplicate CS229 systematically.\nGilbert Strang — MIT 18.065 / Linear Algebra and Learning from Data\nUse selectively for SVD, low-rank approximation, least squares, covariance/PCA and the linear-algebra structure behind optimisation and neural networks. This is a targeted refresher, not introductory linear algebra.\nBrunton & Kutz — Data-Driven Science and Engineering remains the main applied-mathematics-to-ML bridge. Use its lectures, exercises, data and code to connect mathematical objects to computation.\nThe other names discussed are deliberately not separate core strands: Patrick Winston is mainly useful for classical-AI perspective, Bing Brunton for a computational-neuroscience direction, and Rich Radke for image/signal-processing depth. Use Radke selectively if the capstone becomes an imaging inverse problem; otherwise these resources would broaden the programme without advancing its central goal.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#recorded-lectures-selective-route",
+    "href": "index.html#recorded-lectures-selective-route",
+    "title": "Machine Learning Study Notes",
+    "section": "Recorded lectures — selective route",
+    "text": "Recorded lectures — selective route\nThe recordings are companions to the coding work, not additional courses to watch from beginning to end. Normally watch at most one or two relevant lectures in a study unit, then derive or code the idea.\n\nCore recordings\n\nInria scikit-learn MOOC: official video playlist, paired with the executable course. Use selected videos in Weeks 8–13.\nUC Berkeley CS 189/289A, Spring 2026: official schedule with public lecture videos, discussions and assignments. This is the default recorded ML spine. Follow Lectures 2–20 and the matching essential exercises; stop before the transformer/LLM/agent block.\nStanford CS229 fallback: if a Berkeley topic or assignment is inaccessible, use Anand Avati’s Summer 2019 recordings, Andrew Ng’s Autumn 2018 recordings, or the public Summer 2020 notes and problem sets. Do not duplicate the full courses.\nGilbert Strang, MIT 18.065: complete MIT OpenCourseWare video gallery. Prioritise SVD/low rank, least squares, optimisation and backpropagation lectures when they match Weeks 1–6, 16, 18–19 or Unit 25.\nBrunton & Kutz, Data-Driven Science and Engineering: chapter-organised lecture site. Use only the SVD, sparsity, regression, neural-network and dynamical-systems recordings required by the corresponding units.\nOfficial PyTorch beginner series: videos with matching runnable tutorials. Use in Weeks 18–20 and Units 29–33.\n\n\n\nOptional recordings\n\nKilian Weinberger, Cornell CS4780: Fall 2018 playlist with lecture notes. Use only when CS229’s explanation or exercises are insufficient.\nPatrick Winston, MIT 6.034: MIT OpenCourseWare lecture videos. This is intellectual enrichment in classical AI, not part of the essential ML path.\n\nThe Scientific Python Lectures are primarily written, executable teaching material rather than a recording series. Use them at the keyboard; do not replace them with passive video consumption.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#learning-theory",
+    "href": "index.html#learning-theory",
+    "title": "Machine Learning Study Notes",
+    "section": "Learning theory",
+    "text": "Learning theory\nUse selected CS229 learning-theory notes or selected parts of:\nShalev-Shwartz & Ben-David — Understanding Machine Learning\nOnly the core ideas are required. Week 15 is an orientation week, not a proof-heavy learning-theory course.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#sql",
+    "href": "index.html#sql",
+    "title": "Machine Learning Study Notes",
+    "section": "SQL",
+    "text": "SQL\nUse one short interactive resource such as SQLBolt.\nLearn only:\n\nSELECT / WHERE;\nGROUP BY;\nJOIN;\nsubqueries;\nwindow functions.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optional-conceptual-reading",
+    "href": "index.html#optional-conceptual-reading",
+    "title": "Machine Learning Study Notes",
+    "section": "Optional conceptual reading",
+    "text": "Optional conceptual reading\nThese are not scheduled requirements. Read them when I want something lighter that improves the conceptual map:\n\nEfron & Hastie — Computer Age Statistical Inference;\nAnanthaswamy — Why Machines Learn;\nHow to Talk to AI and other current, accessible books in the same spirit;\nFleuret — The Little Book of Deep Learning;\nNarayanan & Kapoor — AI Snake Oil;\nHuyen — AI Engineering, selectively for the current systems landscape;\nPearl & Mackenzie — The Book of Why.\n\nKeep this as a light, current-AI strand: roughly 20–30 minutes once or twice a week, or an occasional weekend chapter. Its purpose is intellectual orientation and motivation. Do not let it displace coding, derivations or experiments, and do not turn it into another syllabus.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#essential-path-rule",
+    "href": "index.html#essential-path-rule",
+    "title": "Machine Learning Study Notes",
+    "section": "Essential-path rule",
+    "text": "Essential-path rule\nThe core is deliberately narrow:\n\nscientific Python and reproducible numerical work;\nnumerical linear algebra and optimisation;\nstatistical modelling, uncertainty and evaluation;\nclassical supervised and unsupervised ML;\nPyTorch, autodiff, training loops, MLPs and CNNs;\ninverse problems and the classical-to-learned bridge;\nlater, a small amount of JAX for differentiable scientific computing;\none substantial scientific-ML/inverse-problems project.\n\nEverything else is subordinate to that path. Attention/transformers require only enough familiarity to understand current ML vocabulary. Generative models, neural operators, physics-informed methods and advanced learned priors are optional orientations unless the capstone or a concrete research/job requirement needs them. Optional units do not block progression and should not be studied merely because they are fashionable.\nFour strands run throughout the programme.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#purposeful-python-practice",
+    "href": "index.html#purposeful-python-practice",
+    "title": "Machine Learning Study Notes",
+    "section": "1. Purposeful Python practice",
+    "text": "1. Purposeful Python practice\nAim for several coding sessions each week, not one large monthly burst. Maintain an implementation ladder:\nlinear algebra and simulation\n→ optimisation algorithms\n→ statistical estimators\n→ scikit-learn pipelines\n→ PyTorch models and training loops\n→ differentiable scientific computing in JAX\n→ substantial scientific-ML project\nMaintain a small implementation bank containing tested versions of the core methods. Revisit and improve old code when later concepts expose weaknesses; do not repeatedly start unrelated toy repositories.\n\nPython sufficiency gates\nThere is enough Python only if the plan produces independent coding ability. Before beginning the capstone, I should be able to:\n\nstart a clean repository and environment without a tutorial;\ntranslate an objective, gradient or numerical iteration into array code;\nuse NumPy broadcasting and linear algebra confidently;\ndiagnose shapes, dtypes, conditioning and numerical instability;\nwrite functions/modules and basic pytest tests rather than relying only on notebook state;\nimplement and compare linear/logistic regression, gradient methods, proximal methods, PCA, clustering and a small neural network;\nbuild a leakage-safe scikit-learn pipeline;\nwrite a PyTorch Dataset, model and training/validation loop from a blank file;\nvalidate gradients and compare my implementation with trusted libraries;\nprofile a bottleneck, vectorise sensible code and reproduce an experiment from a clean run.\n\nIf these are not yet routine, pause the content sequence and repeat purposeful exercises. Do not solve a Python-fluency problem by adding more reading.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#applied-mathematics-ml-bridge",
+    "href": "index.html#applied-mathematics-ml-bridge",
+    "title": "Machine Learning Study Notes",
+    "section": "2. Applied mathematics → ML bridge",
+    "text": "2. Applied mathematics → ML bridge\nFor each major method, explicitly record:\n\nthe mathematical object and assumptions;\nthe finite-dimensional representation and data structures;\nthe objective or likelihood;\nthe numerical algorithm;\nthe library implementation;\nthe failure mode revealed by an experiment.\n\nThe recurring bridge topics are SVD/low rank, regularisation, sparse recovery, inverse problems, dynamical systems, automatic differentiation, optimisation dynamics and uncertainty.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#research-and-community-interaction",
+    "href": "index.html#research-and-community-interaction",
+    "title": "Machine Learning Study Notes",
+    "section": "3. Research and community interaction",
+    "text": "3. Research and community interaction\nDo not wait until the end of the programme to join the community.\n\nAttend roughly one seminar, meetup, reading group or research talk every two weeks when practical.\nAsk or write down one serious question after each event.\nHave roughly one research/practitioner conversation per month with someone working in ML, scientific ML, optimisation, inverse problems or an adjacent area.\nFrom Month 4 onward, show work in progress occasionally: a notebook, short write-up, result, question or repository—not a generic request for advice.\nIn the project phase, seek at least two rounds of external feedback before declaring the project finished.\n\nRecord only the useful outcome and next action in the learning log. Networking activity is not a substitute for technical work.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#light-current-ai-reading",
+    "href": "index.html#light-current-ai-reading",
+    "title": "Machine Learning Study Notes",
+    "section": "4. Light current-AI reading",
+    "text": "4. Light current-AI reading\nKeep one accessible book in progress alongside the technical programme—for example Why Machines Learn, How to Talk to AI, The Little Book of Deep Learning, AI Snake Oil or selected parts of AI Engineering. Write a short reflection only when an idea changes the technical roadmap or raises a worthwhile question.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-1-numpy-scientific-python-and-basic-project-hygiene",
+    "href": "index.html#week-1-numpy-scientific-python-and-basic-project-hygiene",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 1 — NumPy, scientific Python and basic project hygiene",
+    "text": "Week 1 — NumPy, scientific Python and basic project hygiene\n\nRead\n\nScientific Python Lectures: introductory Python, NumPy and plotting sections;\nNumPy Quickstart;\nmatplotlib introductory material;\nPython packaging/environment material only as needed.\n\n\n\nLearn\n\narrays and shapes;\nindexing and slicing;\nbroadcasting;\nvectorisation;\nrandom sampling;\nbasic linear algebra;\nnumerical precision;\nplotting;\nfunctions and modules.\n\nAlso make sure I can:\n\ncreate and activate a Python environment;\ninstall packages;\nuse Git for commit / branch / push;\nwrite a very small pytest test.\n\nDo not spend substantial time on Python language features unrelated to scientific computation.\n\n\nCode\nImplement:\n\nsample mean and covariance;\nGaussian simulation;\nMonte Carlo integration;\nleast-squares regression;\nsimple numerical experiments.\n\nFor example,\n\\[\n\\hat\\beta\n=\n\\arg\\min_\\beta \\|X\\beta-y\\|_2^2.\n\\]\n\n\nProblems\n\nExplain broadcasting for several array shapes.\nExplain why vectorised code is usually preferable to Python loops.\nDerive the normal equations for least squares.\nCheck numerically what happens when the design matrix is poorly conditioned.\n\n\n\nOutput\nOne notebook containing simulations, calculations and plots.\nAlso save at least two reusable functions in a small module and test them. The purpose is to begin moving from notebook-only work toward maintainable scientific code.\n\n\nTest\nBy the end of the week I should be able to manipulate numerical data without constantly searching for basic Python syntax.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-2-pandas-exploratory-data-analysis-and-sql",
+    "href": "index.html#week-2-pandas-exploratory-data-analysis-and-sql",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 2 — pandas, exploratory data analysis and SQL",
+    "text": "Week 2 — pandas, exploratory data analysis and SQL\n\nRead\n\npandas Getting Started;\nISLP Ch. 2 selectively.\n\n\n\nLearn\n\nloading CSV / tabular data;\nindexing and filtering;\nmissing values;\ngrouping;\njoins / merges;\ncategorical variables;\ndescriptive statistics;\nplotting distributions;\ncorrelations;\noutliers;\nbasic exploratory data analysis.\n\n\n\nCode\nChoose one real dataset.\nPerform:\n\\[\n\\text{load}\n\\rightarrow\n\\text{clean}\n\\rightarrow\n\\text{explore}\n\\rightarrow\n\\text{visualise}\n\\rightarrow\n\\text{summarise}.\n\\]\n\n\nSQL\nLearn:\n\nSELECT;\nWHERE;\nGROUP BY;\naggregate functions.\n\n\n\nOutput\nA clean exploratory-data-analysis notebook.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-3-optimisation-from-scratch",
+    "href": "index.html#week-3-optimisation-from-scratch",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 3 — Optimisation from scratch",
+    "text": "Week 3 — Optimisation from scratch\n\nRead\nPrimary:\n\nBrunton — Optimization, Ch. 1–2 selectively.\n\nDeeper reference when useful:\n\nNocedal & Wright, Ch. 2 and relevant parts of Ch. 3.\n\n\n\nUnderstand\nGradient descent:\n\\[\nx_{k+1}=x_k-\\alpha_k\\nabla f(x_k).\n\\]\nNewton:\n\\[\nx_{k+1}\n=\nx_k-\\nabla^2f(x_k)^{-1}\\nabla f(x_k).\n\\]\nAlso understand:\n\nlocal versus global information;\nfixed versus adaptive step sizes;\nbacktracking / Armijo line search;\nconditioning and its effect on convergence;\nwhy least squares is an optimisation problem.\n\n\n\nImplement myself\n\ngradient descent;\nfixed learning rate;\nbacktracking line search;\nNewton method;\nfinite-difference gradient checker.\n\nAfter the NumPy implementation works, reproduce one quadratic objective in PyTorch and compare:\n\nthe gradient derived by hand;\nthe finite-difference gradient;\nthe gradient returned by torch.autograd.\n\nThis is an early introduction to tensors and automatic differentiation, not yet a deep-learning week.\n\n\nTest on\n\nquadratic functions;\nill-conditioned quadratics;\nRosenbrock function.\n\n\n\nProblems\n\nDerive the optimal fixed step for a quadratic when possible.\nExplain the role of the Hessian in Newton’s method.\nRelate the condition number of a quadratic to gradient-descent convergence.\nExplain why a line search can be preferable to a fixed learning rate.\n\n\n\nExperiment\nVary the condition number and plot:\n\nobjective value;\ngradient norm;\niterations.\n\n\n\nOutput\noptimisation-from-scratch.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-4-quasi-newton-methods-and-practical-numerical-optimisation",
+    "href": "index.html#week-4-quasi-newton-methods-and-practical-numerical-optimisation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 4 — Quasi-Newton methods and practical numerical optimisation",
+    "text": "Week 4 — Quasi-Newton methods and practical numerical optimisation\n\nRead\nPrimary:\n\nBrunton — Optimization, selected gradient-based optimisation material.\n\nDeeper reference:\n\nNocedal & Wright, Ch. 6 selectively.\n\nAlso use:\n\nSciPy optimize documentation.\n\n\n\nLearn\n\nNewton versus quasi-Newton;\nsecant condition;\nBFGS;\nL-BFGS;\nstopping criteria;\nbasic nonlinear constrained optimisation;\nhow numerical optimisation appears inside statistical estimation.\n\nI do not need to implement a production-quality BFGS solver from scratch.\n\n\nCode\nUse SciPy to solve several optimisation problems.\nCompare:\n\nmy gradient descent;\nmy Newton implementation;\nBFGS;\nL-BFGS.\n\n\n\nMain exercise\nSolve regularised logistic regression:\n\\[\n\\min_w\n-\\sum_i\n\\left[\ny_i\\log p_i+(1-y_i)\\log(1-p_i)\n\\right]\n+\n\\lambda\\|w\\|_2^2.\n\\]\nSolve using:\n\nmy optimisation code;\nSciPy;\nscikit-learn.\nPyTorch autograd with a small explicit optimisation loop.\n\n\n\nSQL\nLearn:\n\nJOIN;\nbasic subqueries.\n\n\n\nOutput\nA short comparison explaining why the optimisation methods behave differently.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-5-convexity-constraints-duality-and-kkt",
+    "href": "index.html#week-5-convexity-constraints-duality-and-kkt",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 5 — Convexity, constraints, duality and KKT",
+    "text": "Week 5 — Convexity, constraints, duality and KKT\n\nRead\nPrimary:\n\nBrunton — Optimization, Ch. 1 and Ch. 6 selectively.\n\nDeeper reference:\n\nBoyd & Vandenberghe selectively on convex sets/functions, convex programmes, duality and KKT.\n\n\n\nLearn\n\nrecognising convexity;\nfirst-order convexity conditions;\nstrict / strong convexity;\nlinear and quadratic programmes;\nconstrained least squares;\nregularised estimation;\nLagrangian duality;\nweak and strong duality;\nSlater’s condition;\ncomplementary slackness;\nKKT conditions;\nmultipliers as sensitivity information.\n\nFor\n\\[\n\\min_x f(x)\n\\quad\n\\text{s.t.}\n\\quad\ng_i(x)\\le 0,\n\\qquad\nh_j(x)=0,\n\\]\nunderstand\n\\[\nL(x,\\lambda,\\nu)\n=\nf(x)\n+\n\\sum_i \\lambda_i g_i(x)\n+\n\\sum_j \\nu_j h_j(x).\n\\]\n\n\nCode\nUse CVXPY to formulate and solve:\n\nleast squares;\nconstrained least squares;\nridge regression;\na small linear programme;\na small quadratic programme.\n\nInspect dual variables for constrained examples.\n\n\nProblems\n\nProve convexity of several common losses and regularisers.\nDetermine whether given optimisation problems are convex.\nDerive the dual and KKT conditions for several simple problems.\nInterpret a multiplier as sensitivity information.\nCompare analytic and CVXPY solutions where possible.\n\n\n\nOutput\nconvex-duality-kkt.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-6-proximal-and-stochastic-optimisation",
+    "href": "index.html#week-6-proximal-and-stochastic-optimisation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 6 — Proximal and stochastic optimisation",
+    "text": "Week 6 — Proximal and stochastic optimisation\n\nRead\nPrimary:\n\nBrunton — Optimization, Ch. 5 selectively;\nselected parts of Ch. 10 for stochastic optimisation and ML connections.\n\nUse a concise proximal-gradient reference when needed.\n\n\nLearn\n\nprojected gradient;\nproximal operators;\nproximal gradient;\nISTA;\nFISTA conceptually;\nstochastic gradient;\nmini-batch stochastic optimisation;\nthe distinction between smooth, nonsmooth and stochastic objectives.\n\nFor lasso,\n\\[\n\\min_\\beta\n\\frac12\\|X\\beta-y\\|_2^2\n+\n\\lambda\\|\\beta\\|_1,\n\\]\nunderstand\n\\[\n\\beta^{k+1}\n=\n\\operatorname{soft}_{\\eta\\lambda}\n\\left(\n\\beta^k-\\eta X^\\top(X\\beta^k-y)\n\\right).\n\\]\n\n\nCode\nImplement:\n\nprojection onto a simple convex set;\nproximal gradient for lasso;\nSGD for a simple regression/classification problem.\n\nCompare proximal gradient against a library implementation.\n\n\nProblems\n\nDerive the proximal map of the \\(\\ell^1\\) norm.\nExplain why the lasso objective is not differentiable but remains tractable.\nCompare deterministic and stochastic gradients.\nExplain what changes when gradients are estimated from mini-batches.\n\n\n\nOutput\nproximal-and-stochastic-optimisation.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-7-statistical-inference-and-uncertainty",
+    "href": "index.html#week-7-statistical-inference-and-uncertainty",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 7 — Statistical inference and uncertainty",
+    "text": "Week 7 — Statistical inference and uncertainty\n\nRead\nPrimary conceptual companion:\n\nSpiegelhalter — The Art of Statistics, selected relevant chapters.\n\nPractical supplement:\n\nBruce, Bruce & Gedeck — selected material on sampling, bootstrap, confidence intervals, permutation tests and effect sizes.\n\nUse simulation whenever possible rather than treating this as a formula-memorisation week.\n\n\nLearn\n\npopulation, sample, estimand and estimator;\nsampling variability;\nsampling distributions;\nbias and variance of estimators;\nstandard errors;\nconfidence intervals;\nbootstrap;\npermutation tests;\nnull hypotheses and \\(p\\)-values;\nstatistical significance versus practical significance;\neffect sizes;\nmultiple comparisons conceptually;\nA/B-test logic at a basic level;\nwhy uncertainty in a model-performance difference matters.\n\nThe objective is to understand what repeated sampling is doing and what inferential statements do and do not mean.\nDo not study hierarchical Bayes or MCMC here.\n\n\nCode\nUse simulation and resampling to investigate:\n\nthe sampling distribution of a mean or regression coefficient;\nbias and variance of an estimator;\nbootstrap confidence intervals;\ndifferences between groups;\npermutation testing;\nuncertainty in a model-performance difference.\n\n\n\nProblems\n\nExplain what a confidence interval does and does not mean.\nExplain the logic of a permutation test.\nDistinguish statistical significance from practical relevance.\nConstruct an example where a tiny effect is statistically significant.\nExplain why repeated model comparison can create false discoveries.\nExplain why a point estimate without an uncertainty assessment can be misleading.\n\n\n\nOutput\nstatistical-inference-and-uncertainty.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-8-linear-regression-and-statistical-modelling",
+    "href": "index.html#week-8-linear-regression-and-statistical-modelling",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 8 — Linear regression and statistical modelling",
+    "text": "Week 8 — Linear regression and statistical modelling\n\nRead\nPrimary:\n\nISLP Ch. 2–3.\n\nCompanions:\n\nGelman, Hill & Vehtari selectively;\nBrunton — Optimization, Ch. 4 selectively for the least-squares/optimisation viewpoint.\n\n\n\nUnderstand\n\nprediction versus inference;\ndescription versus explanation;\ntraining versus test error;\nbias–variance;\nleast squares;\nprobabilistic interpretation;\nmaximum likelihood;\ninteractions;\nnonlinear basis expansions;\ntransformations;\nresidual diagnostics;\nheteroskedasticity;\ninfluential observations and leverage conceptually;\nmodel misspecification;\nwhat assumptions are structural and what assumptions are merely convenient.\n\n\n\nBayesian companion\nIntroduce Bayes using the regression setting already understood.\nUnderstand\n\\[\np(\\theta\\mid y)\n\\propto\np(y\\mid\\theta)p(\\theta),\n\\]\nand distinguish:\n\nlikelihood;\nprior;\nposterior;\nposterior predictive distribution.\n\nFor Gaussian linear regression, understand conceptually how a Gaussian prior on the coefficients relates to regularisation.\nDo not study general Bayesian computation yet.\n\n\nCode\nFit regression using:\n\nlinear algebra;\nnumerical optimisation;\nscikit-learn.\n\nUse simulated data where the true model is known.\nAlways establish a trivial baseline before fitting the interesting model.\n\n\nExperiment\nVary:\n\nnoise;\nnumber of predictors;\nmodel complexity;\ndegree of misspecification.\n\n\n\nProblems\n\nDerive OLS.\nDerive OLS as Gaussian maximum likelihood.\nAnalyse bias/variance in a simple example.\nExplain what residual diagnostics can and cannot show.\nConstruct an example where a linear mean model is reasonable but constant variance is not.\nExplain how an interaction changes the interpretation of a regression coefficient.\n\n\n\nOutput\nOne notebook plus a concise concept note on bias–variance.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-9-classification-glms-and-generative-versus-discriminative-models",
+    "href": "index.html#week-9-classification-glms-and-generative-versus-discriminative-models",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 9 — Classification, GLMs and generative versus discriminative models",
+    "text": "Week 9 — Classification, GLMs and generative versus discriminative models\n\nRead\n\nISLP Ch. 4;\nselected material on exponential families / GLMs.\n\n\n\nLearn\n\nlogistic regression;\nlog-odds;\nmaximum likelihood;\nexponential-family / GLM idea;\nlink functions;\nbinomial models;\nPoisson models for counts;\noffsets conceptually;\noverdispersion conceptually;\nsoftmax regression conceptually;\nBayes classifier;\nLDA;\nQDA;\nNaive Bayes conceptually;\ndiscriminative versus generative modelling.\n\nThe modelling question is not only “which algorithm should I fit?” but also:\n\nwhat is random?\nwhat is conditioned on?\nwhat likelihood is plausible for the outcome?\nwhat does the link function mean?\nare observations plausibly independent?\n\nUnderstand the distinction between\n\\[\np(y\\mid x)\n\\]\nand modelling\n\\[\np(x\\mid y)p(y).\n\\]\n\n\nClassification metrics\nUnderstand what is measured by:\n\naccuracy;\nprecision;\nrecall / sensitivity;\nspecificity;\nROC-AUC;\nPR-AUC;\nlog loss.\n\nUnderstand why class imbalance and asymmetric costs can make accuracy a poor objective, and why a decision threshold is not automatically \\(0.5\\).\n\n\nBayesian companion\nUse one small model to make Bayesian updating concrete:\n\\[\nY\\mid\\theta\\sim\\operatorname{Binomial}(n,\\theta),\n\\qquad\n\\theta\\sim\\operatorname{Beta}(a,b).\n\\]\nThen\n\\[\n\\theta\\mid Y\n\\sim\n\\operatorname{Beta}(a+Y,b+n-Y).\n\\]\nThe point is not to memorise conjugate families. Understand:\n\nwhat information is encoded in the prior;\nwhat information comes from the data;\nhow sample size changes their relative influence;\nwhat a posterior interval means;\nhow to form a posterior predictive probability.\n\nIntroduce Bayesian logistic regression conceptually, but do not study MCMC here.\n\n\nCode\n\nimplement binary logistic regression with NumPy;\ncompare with scikit-learn;\nfit LDA / QDA;\ncompare decision boundaries on synthetic data;\ncompare several classification metrics on an imbalanced example.\n\nAlways establish a simple baseline.\n\n\nProblems\n\nDerive the logistic log-likelihood.\nDerive its gradient.\nWrite down a Poisson GLM and explain the role of the log link.\nGive an example where overdispersion would make a plain Poisson model questionable.\nExplain why Gaussian class-conditional models yield linear or quadratic boundaries.\nExplain the modelling assumptions behind LDA and QDA.\nGive an example where ROC-AUC and operational usefulness tell different stories.\n\n\n\nOutput\nA classification notebook with proper evaluation.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-10-validation-regularisation-calibration-and-leakage",
+    "href": "index.html#week-10-validation-regularisation-calibration-and-leakage",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 10 — Validation, regularisation, calibration and leakage",
+    "text": "Week 10 — Validation, regularisation, calibration and leakage\n\nRead\nISLP:\n\nCh. 5;\nCh. 6.\n\n\n\nLearn carefully\n\ntrain / validation / test;\ncross-validation;\nbootstrap intuition;\nridge;\nlasso;\nelastic net conceptually;\nhyperparameters;\nmodel selection;\npreprocessing pipelines;\ndata leakage;\nnested cross-validation conceptually;\nprobability calibration;\nproper scoring rules at a basic level;\nsensitivity analysis;\ncomparing a richer model against a simpler baseline;\ndistinguishing in-sample fit from out-of-sample performance;\nrecognising when several reasonable modelling choices give materially different conclusions.\n\n\n\nMetrics\nFor regression, understand:\n\nMAE;\nMSE / RMSE;\n\\(R^2\\);\nwhy the metric should reflect the actual loss or scientific question.\n\nFor probabilistic classification, understand:\n\ncalibration curves;\nlog loss;\nBrier score;\nthreshold-dependent versus threshold-free metrics.\n\n\n\nCode\nCompare:\n\\[\n\\text{OLS}\n\\quad\\text{vs}\\quad\n\\text{ridge}\n\\quad\\text{vs}\\quad\n\\text{lasso}.\n\\]\nUse scikit-learn pipelines.\nFor classification compare:\n\na trivial baseline;\nraw predicted probabilities;\ncalibration curve;\nlog loss;\nBrier score;\nthreshold-dependent metrics.\n\n\n\nImportant\nUnderstand why this is wrong:\n\npreprocess the full dataset;\ncross-validate afterwards.\n\n\n\nSQL\nLearn:\n\nwindow functions.\n\nThis completes the essential SQL syllabus.\n\n\nOutput\nA leakage-safe model-selection pipeline.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-11-support-vector-machines-and-kernels",
+    "href": "index.html#week-11-support-vector-machines-and-kernels",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 11 — Support vector machines and kernels",
+    "text": "Week 11 — Support vector machines and kernels\n\nLearn\n\nseparating hyperplanes;\nmargin;\nhard-margin SVM;\nsoft-margin SVM;\nregularisation parameter \\(C\\);\nprimal and dual viewpoints;\nsupport vectors;\nkernel trick;\npositive semidefinite kernels;\nlinear, polynomial and RBF kernels.\n\nUnderstand\n\\[\nK(x,x')\n=\n\\langle\\phi(x),\\phi(x')\\rangle\n\\]\nas implicit feature-space computation.\n\n\nProblems\n\nderive the hard-margin SVM primal;\nderive or carefully follow the dual derivation;\nuse complementary slackness to explain support vectors;\nexplain qualitatively how \\(C\\) changes the solution;\nexplain what changing the RBF bandwidth does.\n\n\n\nCode\nUse scikit-learn:\n\nlinear SVM;\nRBF SVM.\n\nVisualise decision boundaries on synthetic 2D data.\n\n\nOutput\nsVM-kernels.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-12-trees-ensembles-and-boosting",
+    "href": "index.html#week-12-trees-ensembles-and-boosting",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 12 — Trees, ensembles and boosting",
+    "text": "Week 12 — Trees, ensembles and boosting\n\nRead\nISLP Ch. 8.\n\n\nLearn\n\nrecursive partitioning;\nclassification / regression trees;\nimpurity measures;\npruning conceptually;\nbagging;\nrandom forests;\ngradient boosting;\nXGBoost conceptually.\n\nDo not implement a full random forest from scratch.\n\n\nCode\nOn one dataset compare:\n\na trivial baseline;\nlinear/logistic baseline;\nrandom forest;\ngradient boosting.\n\nUse the same cross-validation framework.\n\n\nAsk\n\nIs the improvement real?\nHow sensitive is it to the split?\nDoes the complex model actually help?\nIs the model calibrated?\nWhat trade-off is being made between interpretability and predictive power?\n\n\n\nOutput\nA clean model-comparison notebook.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-13-integrated-tabular-data-science-and-interpretation",
+    "href": "index.html#week-13-integrated-tabular-data-science-and-interpretation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 13 — Integrated tabular data science and interpretation",
+    "text": "Week 13 — Integrated tabular data science and interpretation\nThis week still contains new learning; it is not merely portfolio polishing.\n\nLearn\n\nfeature preprocessing in heterogeneous tabular data;\nColumnTransformer;\nmissing-data strategies;\ncategorical encoding;\npermutation importance;\npartial dependence conceptually;\nmodel diagnostics;\nreproducible project structure;\nbasic testing of data / model code.\n\n\n\nBuild\nUse one real dataset.\nRequired workflow:\n\\[\n\\text{raw data}\n\\rightarrow\n\\text{cleaning}\n\\rightarrow\n\\text{EDA}\n\\rightarrow\n\\text{baseline}\n\\rightarrow\n\\text{pipeline}\n\\rightarrow\n\\text{CV}\n\\rightarrow\n\\text{final test}\n\\rightarrow\n\\text{interpretation}.\n\\]\nInclude:\n\na simple baseline;\n2–3 sensible models;\ncross-validation;\nheld-out evaluation;\nuncertainty across folds/splits;\ncalibration if probabilities are predicted;\nmodel interpretation;\nlimitations.\n\n\n\nProject structure\nproject/\n    README.md\n    data/\n    notebooks/\n    src/\n    tests/\n    results/\nMove reusable code out of notebooks.\n\n\nOutput\nOne polished, reproducible data-science project.\nDo not create several portfolio projects.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-14-bayesian-modelling-partial-pooling-and-model-checking",
+    "href": "index.html#week-14-bayesian-modelling-partial-pooling-and-model-checking",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 14 — Bayesian modelling, partial pooling and model checking",
+    "text": "Week 14 — Bayesian modelling, partial pooling and model checking\n\nRead\nPrimary:\n\nMcElreath — Statistical Rethinking, selected material on generative modelling, priors, posterior prediction and multilevel models.\n\nCompanions:\n\nGelman, Hill & Vehtari — selected sections on model checking and partial pooling;\nBrunton — Optimization, Ch. 7 selectively for the optimisation/Bayesian bridge.\n\n\n\nLearn\n\ngenerative modelling viewpoint;\nprior, likelihood and posterior;\nweakly informative priors;\nprior predictive distributions;\nposterior distributions;\nposterior predictive distributions;\ncredible intervals;\nMAP versus posterior mean versus full posterior;\nposterior predictive checking;\nsimulation-based model checking;\nhierarchical models;\ncomplete pooling, no pooling and partial pooling;\nshrinkage as information sharing across related groups;\nwhy model checking is different from model selection;\nMCMC at a high conceptual level: what posterior sampling is trying to approximate.\n\nThe key modelling habit is:\n\nWrite down the data-generating story, simulate from the prior/model, fit the model, simulate from the fitted model, and ask whether it reproduces the features of the observed data that matter.\n\n\n\nCode\nUse a modern Bayesian library such as PyMC or Stan for one small example.\nPrefer a hierarchical example with several groups and unequal sample sizes.\nCompare:\n\nseparate group estimates;\ncomplete pooling;\npartial pooling.\n\nInspect:\n\nposterior summaries;\ndiagnostics at a basic level;\nposterior predictive simulations.\n\n\n\nProblems\n\nExplain the difference between likelihood and posterior.\nExplain the difference between a confidence interval and a credible interval.\nExplain prior predictive versus posterior predictive distributions.\nExplain why a weakly informative prior can regularise an unstable model.\nExplain why partial pooling can outperform both complete pooling and fully separate estimates.\nExplain why posterior predictive checks do not prove that a model is true.\nExplain at a high level what posterior sampling is approximating.\n\n\n\nOutput\nbayesian-modelling-and-model-checking.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-15-statistical-learning-theory-orientation",
+    "href": "index.html#week-15-statistical-learning-theory-orientation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 15 — Statistical learning theory: orientation",
+    "text": "Week 15 — Statistical learning theory: orientation\nThis is an orientation week. Do not turn it into a proof-heavy learning-theory course.\n\nRead\nSelected CS229 learning-theory notes or equivalent concise material.\n\n\nLearn\n\nempirical risk;\npopulation risk;\ngeneralisation;\nhypothesis classes;\noverfitting;\ncapacity;\nconcentration intuition;\nVC dimension;\nuniform convergence conceptually;\nregularisation as capacity control;\ntrain/test generalisation gap.\n\nCore objects:\n\\[\n\\hat R(f)\n=\n\\frac1n\\sum_{i=1}^n\n\\ell(f(x_i),y_i),\n\\]\nand\n\\[\nR(f)\n=\n\\mathbb E[\\ell(f(X),Y)].\n\\]\n\n\nGoal\nUnderstand why empirical performance can tell us anything about unseen data.\n\n\nProblems\nFocus on reasoning rather than technical proof machinery. Do not spend the week proving general VC or uniform-convergence theorems:\n\nempirical versus population risk;\nexamples of high- and low-capacity classes;\nsimple VC-dimension examples;\nwhy validation itself can be overfit.\n\n\n\nOutput\nOne concise concept note on generalisation.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-16-pca-dimensionality-reduction-and-clustering",
+    "href": "index.html#week-16-pca-dimensionality-reduction-and-clustering",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 16 — PCA, dimensionality reduction and clustering",
+    "text": "Week 16 — PCA, dimensionality reduction and clustering\n\nRead\nISLP Ch. 12 selectively.\n\n\nLearn\n\nPCA;\nSVD;\nlow-rank approximation;\nexplained variance;\nscaling;\n\\(k\\)-means;\nhierarchical clustering;\ndistances;\nlimitations of unsupervised interpretation.\n\nUnderstand PCA as both:\n\\[\n\\max_{\\|v\\|=1}\n\\operatorname{Var}(Xv),\n\\]\nand\n\\[\n\\min_{\\operatorname{rank}(Y)\\le k}\n\\|X-Y\\|_F^2.\n\\]\n\n\nCode\nImplement PCA via SVD.\nCompare with scikit-learn.\nApply PCA and clustering to real data.\n\n\nExperiment\nChange feature scaling and distance choices and observe how the solution changes.\n\n\nOutput\nA dimensionality-reduction / clustering notebook.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-17-latent-variable-models-and-em",
+    "href": "index.html#week-17-latent-variable-models-and-em",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 17 — Latent-variable models and EM",
+    "text": "Week 17 — Latent-variable models and EM\n\nRead\nMurphy selectively.\nUse McElreath selectively if a more intuitive treatment of priors, posterior prediction, model checking or hierarchical modelling is useful.\n\n\nLearn\n\nlatent variables;\nGaussian mixture models;\nmixture likelihood;\nposterior responsibilities;\nexpectation-maximisation;\nfactor analysis conceptually.\n\nFor a Gaussian mixture:\n\\[\np(x)\n=\n\\sum_{k=1}^{K}\n\\pi_k\n\\mathcal N(x\\mid \\mu_k,\\Sigma_k).\n\\]\nUnderstand EM as alternating between:\n\nestimating latent responsibilities;\nupdating model parameters.\n\n\n\nBayesian connection\nInterpret\n\\[\np(z_i=k\\mid x_i,\\theta)\n\\]\nas a posterior probability for a latent variable.\nUnderstand the distinction between:\n\nEM, which usually estimates model parameters by optimisation;\nfull Bayesian modelling, which also places distributions on unknown parameters and propagates that uncertainty.\n\nDo not turn this week into Bayesian mixture modelling.\n\n\nCode\nImplement the core E and M steps for a simple Gaussian mixture.\nCompare with scikit-learn’s GaussianMixture.\n\n\nProblems\n\nExplain why direct optimisation of the mixture likelihood is awkward.\nDerive the responsibility formula.\nExplain the difference between \\(k\\)-means and a Gaussian mixture model.\nExplain what makes a variable “latent”.\n\n\n\nOutput\ngmm-em.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-18-neural-networks-backpropagation-and-pytorch",
+    "href": "index.html#week-18-neural-networks-backpropagation-and-pytorch",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 18 — Neural networks, backpropagation and PyTorch",
+    "text": "Week 18 — Neural networks, backpropagation and PyTorch\n\nRead\n\nPrince selectively;\nofficial PyTorch beginner tutorials;\nBrunton — Optimization, Ch. 10 selectively for automatic differentiation / backpropagation as optimisation infrastructure.\n\n\n\nLearn\n\nMLPs;\naffine layers;\nactivation functions;\nlosses;\ncomputation graphs;\nchain rule;\nbackpropagation;\nreverse-mode automatic differentiation;\nDataset;\nDataLoader;\nnn.Module;\ntraining loops.\n\n\n\nFirst\nImplement a tiny neural network in NumPy.\n\n\nThen\nImplement the same model in PyTorch.\n\n\nUnderstand\nWhat\nloss.backward()\nactually computes.\n\n\nProblems\n\nderive backpropagation through a two-layer network;\nexplain reverse-mode AD;\ndistinguish parameters, activations and gradients.\n\n\n\nOutput\nA small PyTorch regression or classification model.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-19-optimising-neural-networks-and-generalisation",
+    "href": "index.html#week-19-optimising-neural-networks-and-generalisation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 19 — Optimising neural networks and generalisation",
+    "text": "Week 19 — Optimising neural networks and generalisation\n\nRead\n\nPrince selectively on optimisation and regularisation;\nBrunton — Optimization, Ch. 10 selectively.\n\n\n\nLearn\n\nSGD;\nmini-batch SGD;\nmomentum;\nAdam;\ninitialization;\nlearning rates;\nlearning-rate schedules;\nbatch normalization;\nweight decay;\ndropout;\nearly stopping.\n\n\n\nExperiment\nTrain the same model with:\n\nSGD;\nSGD + momentum;\nAdam.\n\nVary:\n\nlearning rate;\nbatch size;\nweight decay.\n\nPlot:\n\\[\nL(\\theta_k)\n\\]\nand validation performance.\n\n\nGoal\nConnect numerical optimisation to neural-network training instead of treating the optimiser as a black box.\n\n\nOutput\nOne controlled neural-network optimisation experiment.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-20-representation-learning-and-convolutional-networks",
+    "href": "index.html#week-20-representation-learning-and-convolutional-networks",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 20 — Representation learning and convolutional networks",
+    "text": "Week 20 — Representation learning and convolutional networks\n\nLearn\n\nrepresentation learning;\nconvolution;\nkernels / filters;\nchannels;\nreceptive fields;\npooling;\nresidual connections conceptually;\ntransfer learning conceptually.\n\n\n\nCode\nTrain a small CNN on a standard dataset.\nDo not optimise for benchmark performance.\nUnderstand the pipeline:\n\\[\n\\text{data}\n\\rightarrow\n\\text{representation}\n\\rightarrow\n\\text{network}\n\\rightarrow\n\\text{loss}\n\\rightarrow\n\\text{backprop}\n\\rightarrow\n\\text{validation}.\n\\]\n\n\nOutput\nA CNN experiment with training and validation curves.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-21-embeddings-and-attention-essential-orientation",
+    "href": "index.html#week-21-embeddings-and-attention-essential-orientation",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 21 — Embeddings and attention: essential orientation",
+    "text": "Week 21 — Embeddings and attention: essential orientation\nKeep this short. The required outcome is current-ML literacy and confidence with tensor dimensions, not transformer specialisation.\n\nRead\n\nPrince selectively on attention / transformers;\na concise PyTorch transformer tutorial when useful.\n\n\n\nLearn\n\ndiscrete tokens / categories as embeddings;\nsequence representations;\nwhy recurrence was historically used;\nRNN/LSTM idea conceptually;\nlimitations of long-range recurrence;\nqueries, keys and values;\nscaled dot-product self-attention;\nmulti-head attention;\npositional information;\nfeed-forward blocks;\nresidual connections;\nlayer normalization;\nencoder versus decoder;\ncausal masking;\npretraining and fine-tuning conceptually.\n\nThe objective is not to master RNNs or transformer variants. It is to understand the computational objects well enough to read a contemporary ML paper.\n\n\nUnderstand\nScaled dot-product attention:\n\\[\n\\operatorname{Attention}(Q,K,V)\n=\n\\operatorname{softmax}\n\\left(\n\\frac{QK^\\top}{\\sqrt{d_k}}\n\\right)V.\n\\]\nUnderstand the dimensions and interpretation of:\n\\[\nQ,\\quad K,\\quad V.\n\\]\n\n\nCode\n\nImplement a minimal attention operation in PyTorch.\nOptional: use PyTorch components to construct or run one very small transformer example if sequence models are relevant to a role or project.\n\nDo not:\n\ntrain a large language model;\nmemorise transformer variants;\nturn this into an LLM engineering project.\n\n\n\nProblems\n\ntrace tensor dimensions through one attention/transformer block;\nexplain causal masking;\nexplain why multi-head attention is useful conceptually;\ndistinguish training objective from architecture;\nexplain what positional information is doing.\n\n\n\nOutput\nOne concise attention notebook. The transformer extension is not required for the essential path.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-22-bayesian-linear-regression-and-gaussian-processes",
+    "href": "index.html#week-22-bayesian-linear-regression-and-gaussian-processes",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 22 — Bayesian linear regression and Gaussian processes",
+    "text": "Week 22 — Bayesian linear regression and Gaussian processes\n\nRead\nPrimary:\n\nMurphy selectively.\n\nCompanions:\n\nMcElreath when a more intuitive Bayesian treatment helps;\nBrunton — Optimization, Ch. 7 selectively.\n\n\n\nLearn\n\nBayesian linear regression;\nprior and posterior over parameters;\nposterior predictive distribution;\nBayesian regularisation and its connection to penalised optimisation;\nkernels as covariance functions;\nGaussian-process prior;\n\n\\[\nf\\sim\\mathcal{GP}(m,K);\n\\]\n\nconditioning a multivariate Gaussian;\nGP regression;\npredictive uncertainty;\nrelationship between kernels and Gaussian processes;\nthe relation between kernel methods from Week 11 and GP covariance functions.\n\nBayesian workflow basics were already introduced in Week 14. Do not repeat a general Bayes course here.\n\n\nCode\n\nimplement a small Bayesian linear-regression example;\nderive the Gaussian conditioning formula;\nuse a GP library for a small regression problem;\nvary kernel hyperparameters and inspect the effect on predictions and uncertainty.\n\n\n\nProblems\n\nderive the posterior in Bayesian linear regression for a Gaussian prior/noise model;\nderive or carefully follow the GP predictive mean and covariance;\nexplain what the kernel controls;\nexplain the difference between parameter uncertainty and predictive uncertainty;\nexplain how a Gaussian prior can act as regularisation;\nconnect an RBF kernel used in an SVM to an RBF covariance kernel used in a GP.\n\n\n\nOutput\nbayesian-regression-and-gp.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#week-23-inverse-problems-machine-learning",
+    "href": "index.html#week-23-inverse-problems-machine-learning",
+    "title": "Machine Learning Study Notes",
+    "section": "Week 23 — Inverse problems × machine learning",
+    "text": "Week 23 — Inverse problems × machine learning\nThis is a bridge week between my existing inverse-problems background and the ML material in this programme.\n\nRead\nPrimary:\n\nBrunton — Optimization, Ch. 8.\n\nCompanions, selectively:\n\nSanz-Alonso, Stuart & Taeb — Inverse Problems and Data Assimilation;\nBrunton & Kutz — selected material on sparsity / compressed sensing;\nHansen — selected numerical inverse-problem material when useful.\n\n\n\nLearn\nStart from\n\\[\ny = A x + \\varepsilon\n\\]\nand connect the following viewpoints:\n\nclassical regularisation [ _x |Ax-y|_2^2+R(x); ]\nTikhonov / quadratic priors;\nsparse regularisation [ R(x)=|x|_1; ]\nBayesian inverse problems [ p(xy)p(yx)p(x); ]\nMAP estimation as regularised optimisation;\nlearned priors / learned regularisers, conceptually;\nplug-and-play / denoiser-based methods, conceptually;\nunrolled optimisation, conceptually;\nthe distinction between a model-based inverse method and a purely learned input-output reconstruction.\n\nThe goal is not to master every learned inverse-problem method. It is to see exactly where modern ML can enter a mathematical inverse problem.\n\n\nCode\nUse one small inverse problem, preferably deconvolution or image deblurring.\nImplement or compare:\n\nnaive inversion where meaningful;\nTikhonov regularisation;\n\\(\\ell^1\\) / sparse regularisation;\na Bayesian/MAP interpretation of at least one of the above.\n\nThen inspect one learned or unrolled reconstruction architecture at a conceptual/code-reading level.\nOptional if time permits:\n\nbuild a tiny unrolled gradient/proximal iteration with one or two learned parameters.\n\n\n\nExperiment\nVary:\n\nnoise level;\nregularisation parameter;\nconditioning of the forward operator.\n\nCompare:\n\nreconstruction error;\nstability;\nvisual/structural behaviour where relevant.\n\n\n\nProblems\n\nExplain why the inverse problem is ill-conditioned or ill-posed.\nDerive the Tikhonov solution in the linear-quadratic case.\nExplain the connection between a quadratic penalty and a Gaussian prior.\nExplain how an \\(\\ell^1\\) prior/penalty changes the preferred solutions.\nExplain what information a learned regulariser can introduce that is not contained in the forward operator.\nExplain one advantage and one danger of unrolling an optimisation algorithm.\n\n\n\nOutput\ninverse-problems-and-ml.ipynb",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optional-unit-24-generative-modelling-survey-latent-variables-flows-diffusion-and-flow-matching",
+    "href": "index.html#optional-unit-24-generative-modelling-survey-latent-variables-flows-diffusion-and-flow-matching",
+    "title": "Machine Learning Study Notes",
+    "section": "Optional Unit 24 — Generative-modelling survey: latent variables, flows, diffusion and flow matching",
+    "text": "Optional Unit 24 — Generative-modelling survey: latent variables, flows, diffusion and flow matching\nThis is an optional orientation, not part of the essential path. Do it only if generative priors, optimal-transport connections or a concrete research direction make it useful. Otherwise read the short comparison at a conceptual level and continue to Phase 7.\n\nRead\nUse Prince / Murphy selectively for the probabilistic background, then one concise modern tutorial or paper for flow matching if needed.\n\n\nLearn\nUnderstand the high-level distinctions between:\n\nautoencoders;\nvariational autoencoders;\nautoregressive models conceptually;\nnormalising flows;\ndiffusion / score-based models;\nflow matching.\n\nFor a VAE, understand the ELBO:\n\\[\n\\log p_\\theta(x)\n\\ge\n\\mathbb E_{q_\\phi(z\\mid x)}\n[\\log p_\\theta(x\\mid z)]\n-\nD_{\\mathrm{KL}}\n\\big(\nq_\\phi(z\\mid x)\\|p(z)\n\\big).\n\\]\nFor normalising flows, understand conceptually:\n\ninvertible maps;\npushforwards;\nchange of variables;\nJacobian determinants.\n\nFor diffusion / score models, understand conceptually:\n\nforward noising;\nlearning to reverse the corruption;\nscore functions;\nthe relation between stochastic dynamics and generative modelling.\n\nFor flow matching, understand conceptually:\n\na time-dependent velocity field;\ntransporting a simple reference distribution to a target distribution;\nthe ODE / continuity-equation viewpoint;\nwhy this is especially close to optimal transport and dynamical modelling.\n\n\n\nOptional code\nChoose one:\n\na small VAE in PyTorch; or\npreferably, a toy 2D flow-matching example transporting a simple distribution to a nontrivial target.\n\nDo not attempt a serious diffusion-model implementation in this core programme.\n\n\nProblems\n\nExplain the role of the latent variable in a VAE.\nExplain why an invertible flow requires a change-of-variables correction.\nExplain at a high level what a score function represents.\nExplain the difference between diffusion-style stochastic dynamics and flow-matching ODE dynamics.\nIdentify the mathematical objects that connect flow matching to transport / continuity equations.\n\n\n\nGoal\nIf I complete this optional unit, be able to recognise the major modern generative-model families and identify which mathematics would be needed to specialise further.\n\n\nOutput\nOptional: a short generative-model notebook plus a one-page comparison of VAE, flows, diffusion/score methods and flow matching.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-25-linear-algebra-for-learning-svd-conditioning-and-low-rank",
+    "href": "index.html#unit-25-linear-algebra-for-learning-svd-conditioning-and-low-rank",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 25 — Linear algebra for learning: SVD, conditioning and low rank",
+    "text": "Unit 25 — Linear algebra for learning: SVD, conditioning and low rank\n\nRead\n\nStrang, MIT 18.065 / Linear Algebra and Learning from Data, selected material on least squares, SVD, low rank and covariance;\nBrunton & Kutz, corresponding SVD / low-rank sections.\n\n\n\nCode\nBuild one notebook and one tested module that:\n\ncompare normal equations, QR and SVD for least squares;\nvary conditioning and measurement noise;\nimplement truncated SVD;\nconnect the SVD to PCA and low-rank approximation;\ncompare with NumPy / SciPy implementations.\n\n\n\nOutput\nlinear-algebra-for-learning/ with tests, plots and a short note explaining when the mathematically equivalent formulations behave differently numerically.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-26-sparsity-data-driven-models-and-dynamical-systems",
+    "href": "index.html#unit-26-sparsity-data-driven-models-and-dynamical-systems",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 26 — Sparsity, data-driven models and dynamical systems",
+    "text": "Unit 26 — Sparsity, data-driven models and dynamical systems\n\nRead\n\nBrunton & Kutz selectively on sparse regression, compressed sensing, DMD and data-driven dynamical systems;\nrevisit the proximal methods and inverse-problem material from Weeks 6 and 23.\n\n\n\nCode\nChoose one coherent experiment:\n\nsparse signal recovery with ISTA/FISTA and a library baseline; or\nDMD on a simple dynamical system, including sensitivity to noise and truncation.\n\nIf time permits, add the other as a smaller exercise. The purpose is to see optimisation and linear algebra create a learned/data-driven model.\n\n\nOutput\nA reproducible experiment with a clearly stated data-generating process, metric, failure case and interpretation.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-27-cs229-synthesis-and-alternative-explanations",
+    "href": "index.html#unit-27-cs229-synthesis-and-alternative-explanations",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 27 — CS229 synthesis and alternative explanations",
+    "text": "Unit 27 — CS229 synthesis and alternative explanations\n\nRead / solve\n\nselect one CS229 problem set or a coherent group of exercises spanning supervised learning, kernels or latent-variable models;\nuse Weinberger’s CS4780 material only for topics where a second derivation or exercise adds something genuinely different.\n\n\n\nCode\nChoose two earlier methods and implement them again from a blank file without copying old code. Then compare the new version against:\n\nthe original implementation;\na library implementation;\na deliberately difficult dataset or pathological parameter regime.\n\n\n\nOutput\nA short “what I can now derive and implement unaided” audit. List specific weaknesses to repair; do not respond by adding another general textbook.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-28-scientific-python-software-consolidation",
+    "href": "index.html#unit-28-scientific-python-software-consolidation",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 28 — Scientific-Python software consolidation",
+    "text": "Unit 28 — Scientific-Python software consolidation\n\nWork\nRefactor the strongest implementations accumulated so far into a small, coherent package or collection:\n\nclear functions and interfaces;\nshape/type expectations;\ntests for known cases and gradients;\ndeterministic seeds where appropriate;\nconfiguration separated from results;\nconcise READMEs;\nenvironment/dependency file;\nno hidden notebook state.\n\nProfile one numerical bottleneck and improve it through vectorisation or a better algorithm. Do not pursue premature micro-optimisation.\n\n\nOutput\nVersion 0.1 of the implementation bank plus a retrospective identifying the best candidate inverse problem for the capstone.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-29-autograd-as-computational-mathematics",
+    "href": "index.html#unit-29-autograd-as-computational-mathematics",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 29 — Autograd as computational mathematics",
+    "text": "Unit 29 — Autograd as computational mathematics\n\nWork\n\ntrace computation graphs and leaf/non-leaf tensors;\ncompare forward calculations and gradients in NumPy and PyTorch;\nuse finite differences and directional derivatives to test gradients;\ncompute Jacobian-vector and vector-Jacobian products conceptually and in code;\ninvestigate one silent gradient error caused by detaching, mutation or an incorrect reduction.\n\n\n\nOutput\nAn autograd-lab containing gradient tests for least squares, logistic regression and one nonlinear inverse objective.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-30-reliable-training-loops-and-experiment-structure",
+    "href": "index.html#unit-30-reliable-training-loops-and-experiment-structure",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 30 — Reliable training loops and experiment structure",
+    "text": "Unit 30 — Reliable training loops and experiment structure\n\nWork\nBuild a training loop without a high-level trainer. Include:\n\nDataset / DataLoader;\ntrain/validation/test separation;\nmetrics accumulated correctly;\noptimizer and scheduler configuration;\ncheckpointing and reproducible seeds;\nearly stopping chosen using validation data only;\nCPU/GPU device handling without device-specific logic leaking everywhere;\nsmall automated tests for shapes, overfitting a tiny batch and checkpoint reload.\n\n\n\nOutput\nA reusable small-project template and one model trained through it.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-31-from-linear-models-to-multilayer-networks",
+    "href": "index.html#unit-31-from-linear-models-to-multilayer-networks",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 31 — From linear models to multilayer networks",
+    "text": "Unit 31 — From linear models to multilayer networks\n\nWork\nFit the same regression or classification problem using:\n\na closed-form or classical baseline;\nscikit-learn;\na linear PyTorch model;\nan MLP.\n\nStudy feature scaling, initialization, capacity, optimisation and overfitting. The goal is to understand when the neural model adds value and when it merely adds variance and complexity.\n\n\nOutput\nA controlled comparison table and learning curves, with a written conclusion tied to evidence.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-32-imaging-and-convolutional-inductive-bias",
+    "href": "index.html#unit-32-imaging-and-convolutional-inductive-bias",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 32 — Imaging and convolutional inductive bias",
+    "text": "Unit 32 — Imaging and convolutional inductive bias\n\nWork\n\ndeepen the Week 20 CNN experiment;\nvisualise receptive fields or learned filters where useful;\ncompare an MLP and CNN under matched evaluation;\nintroduce a simple corruption/noise process related to an inverse problem;\ntest whether augmentation or an architectural prior improves robustness.\n\n\n\nOutput\nAn imaging experiment that begins to inform the capstone architecture and evaluation design.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-33-probabilistic-predictions-and-uncertainty-in-pytorch",
+    "href": "index.html#unit-33-probabilistic-predictions-and-uncertainty-in-pytorch",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 33 — Probabilistic predictions and uncertainty in PyTorch",
+    "text": "Unit 33 — Probabilistic predictions and uncertainty in PyTorch\n\nWork\n\nimplement Gaussian regression with learned mean and variance or another appropriate likelihood;\ndistinguish aleatoric from epistemic uncertainty;\nassess calibration and coverage, not only point error;\ncompare at least one simple uncertainty approximation or ensemble against a deterministic model;\nidentify where uncertainty claims are not justified.\n\n\n\nOutput\nA concise uncertainty report with calibration/coverage plots and limitations.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optional-unit-34-attention-and-transformers-from-components",
+    "href": "index.html#optional-unit-34-attention-and-transformers-from-components",
+    "title": "Machine Learning Study Notes",
+    "section": "Optional Unit 34 — Attention and transformers from components",
+    "text": "Optional Unit 34 — Attention and transformers from components\n\nWork\nDo this only if sequence modelling becomes relevant. Extend Week 21 by building a small attention block and transformer block from basic PyTorch components. Test tensor shapes, causal masking and padding behaviour. Train only on a small synthetic or modest real task where the result can be diagnosed.\n\n\nOutput\nOne tested implementation and a dimension-by-dimension explanation. Do not begin a large LLM project.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optional-unit-35-generative-models-connected-to-inverse-problems",
+    "href": "index.html#optional-unit-35-generative-models-connected-to-inverse-problems",
+    "title": "Machine Learning Study Notes",
+    "section": "Optional Unit 35 — Generative models connected to inverse problems",
+    "text": "Optional Unit 35 — Generative models connected to inverse problems\n\nWork\nDo this only if the capstone genuinely needs a learned generative prior. Revisit optional Unit 24 and select one modest model—VAE, normalising flow or 2D flow matching. Focus on:\n\nobjective and probabilistic assumptions;\ndata pipeline;\ntraining stability;\nsample diagnostics;\nhow the model could act as a prior or regulariser in an inverse problem;\nwhy that use may fail under distribution shift.\n\n\n\nOutput\nA small reproducible model plus a two-page technical note connecting it to the planned capstone. It need not become part of the capstone.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-36-pytorch-mini-project-and-code-review",
+    "href": "index.html#unit-36-pytorch-mini-project-and-code-review",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 36 — PyTorch mini-project and code review",
+    "text": "Unit 36 — PyTorch mini-project and code review\n\nWork\nChoose one prior experiment and bring it to portfolio/research-code quality:\n\nrerunnable command or notebook;\ntests and documented assumptions;\nsaved configuration and results;\nbaseline comparison;\nfailure analysis;\nconcise figures;\nREADME that explains the mathematical problem and the evidence.\n\nAsk one technically capable person to review either the scientific claim or the code. Record what changed because of the review.\n\n\nOutput\nA finished PyTorch mini-project and a clear list of practices to carry into the capstone.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-37-jax-foundations-and-program-transformations",
+    "href": "index.html#unit-37-jax-foundations-and-program-transformations",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 37 — JAX foundations and program transformations",
+    "text": "Unit 37 — JAX foundations and program transformations\n\nLearn and code\n\nJAX arrays and functional update style;\npseudorandom keys;\ngrad / value_and_grad;\njit;\nvmap;\npytrees;\ntracing, static shapes and common recompilation pitfalls.\n\nPort two small NumPy/PyTorch objectives from earlier weeks. Compare values, gradients, batching behaviour and runtime only after correct warm-up and synchronization.\n\n\nOutput\njax-foundations/ with equivalence tests and a note on when JAX changes how the program must be written.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-38-differentiating-through-a-numerical-model",
+    "href": "index.html#unit-38-differentiating-through-a-numerical-model",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 38 — Differentiating through a numerical model",
+    "text": "Unit 38 — Differentiating through a numerical model\n\nWork\nBuild a small parameter-estimation problem for an ODE, discretised PDE or iterative inverse solver. Differentiate an observable or reconstruction loss with respect to model parameters. Check derivatives numerically and investigate stability or identifiability.\n\n\nOutput\nA differentiable-scientific-computing notebook that states the model, discretisation, objective and gradient-validation method.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-39-scientific-ml-and-operator-learning-orientation",
+    "href": "index.html#unit-39-scientific-ml-and-operator-learning-orientation",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 39 — Scientific ML and operator learning orientation",
+    "text": "Unit 39 — Scientific ML and operator learning orientation\n\nRead\nUse one careful tutorial/review and selected Brunton–Kutz material to understand:\n\nphysics-informed losses;\nsurrogate modelling;\nneural operators;\nlearned time-steppers;\nhybrid model/data approaches;\ndiscretisation dependence and generalisation across resolutions;\ncommon evaluation failures.\n\n\n\nCode\nRun one deliberately small example: a surrogate for a parameter-to-solution map, a learned time-stepper, or a physics-informed approximation. Compare it with a numerical baseline and vary a scientifically relevant parameter.\n\n\nOutput\nA one-page decision memo: which scientific-ML idea, if any, belongs in the capstone, and which ideas are being excluded.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-40-capstone-design-and-preregistered-evaluation",
+    "href": "index.html#unit-40-capstone-design-and-preregistered-evaluation",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 40 — Capstone design and preregistered evaluation",
+    "text": "Unit 40 — Capstone design and preregistered evaluation\n\nChoose the project\nPreferred form:\n\nClassical versus learned reconstruction for a controlled inverse problem.\n\nGood candidates include deblurring, limited-angle tomography, compressed sensing or a modest PDE parameter-recovery problem. Prefer a problem with a trustworthy simulator, manageable data and classical methods I understand well.\n\n\nWrite before training\n\nforward model and data-generating process;\ntrain/validation/test split, including out-of-distribution tests if meaningful;\nclassical baselines;\nlearned baseline;\none hybrid method, such as an unrolled method or learned regulariser;\nprimary and secondary metrics;\nuncertainty/noise conditions;\nablations;\ncompute budget and stopping rule;\nhypotheses and plausible failure modes.\n\n\n\nOutput\nA two-to-four-page project specification, repository skeleton, minimal data pipeline and one end-to-end smoke test.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-41-simulator-data-provenance-and-splits",
+    "href": "index.html#unit-41-simulator-data-provenance-and-splits",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 41 — Simulator, data provenance and splits",
+    "text": "Unit 41 — Simulator, data provenance and splits\n\nimplement or validate the forward model;\ngenerate or acquire data with documented provenance and licensing;\ndefine noise and parameter distributions;\ncreate leakage-safe splits;\nadd sanity checks and visualisations;\nfreeze a small pilot dataset for fast tests.\n\nOutput: validated data pipeline and data card.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-42-classical-baselines",
+    "href": "index.html#unit-42-classical-baselines",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 42 — Classical baselines",
+    "text": "Unit 42 — Classical baselines\n\nimplement naive inversion where meaningful;\nimplement Tikhonov and/or sparse regularisation;\ntune using validation data only;\nmeasure runtime, reconstruction error and stability;\nverify results on cases with known solutions.\n\nOutput: credible classical benchmark, not a deliberately weak baseline.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-43-evaluation-harness-and-experiment-tracking",
+    "href": "index.html#unit-43-evaluation-harness-and-experiment-tracking",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 43 — Evaluation harness and experiment tracking",
+    "text": "Unit 43 — Evaluation harness and experiment tracking\n\ncentralise metrics, plots and configuration;\ntest deterministic reruns within realistic limits;\ndefine aggregate and per-regime reporting;\ninclude uncertainty across samples/seeds where appropriate;\nprevent test-set feedback from entering model development.\n\nOutput: one command or clearly documented workflow that reproduces the baseline table.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-44-learned-end-to-end-baseline",
+    "href": "index.html#unit-44-learned-end-to-end-baseline",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 44 — Learned end-to-end baseline",
+    "text": "Unit 44 — Learned end-to-end baseline\n\nimplement the simplest defensible learned reconstruction model;\nverify it can overfit a tiny sample;\nestablish training curves and checkpoint logic;\ncompare with the classical baseline under the predeclared metrics;\ndiagnose obvious shortcut learning or leakage.\n\nOutput: first learned baseline and an honest go/no-go assessment.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-45-hybrid-or-unrolled-method",
+    "href": "index.html#unit-45-hybrid-or-unrolled-method",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 45 — Hybrid or unrolled method",
+    "text": "Unit 45 — Hybrid or unrolled method\n\nimplement one method that combines the forward model with learning;\nmake every iteration/layer and learnable quantity explicit;\ncompare parameter count, compute and data needs with the end-to-end model;\ntest whether the model actually uses the known physics/operator.\n\nOutput: working hybrid method with unit and gradient tests.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-46-training-and-controlled-tuning",
+    "href": "index.html#unit-46-training-and-controlled-tuning",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 46 — Training and controlled tuning",
+    "text": "Unit 46 — Training and controlled tuning\n\nrun a small, predeclared hyperparameter search;\nuse validation data for decisions;\nkeep compute and comparison budgets reasonably fair;\nrecord failed runs and numerical instabilities;\nstop adding features unless a specific failure motivates them.\n\nOutput: frozen candidate models and complete training records.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-47-robustness-and-uncertainty",
+    "href": "index.html#unit-47-robustness-and-uncertainty",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 47 — Robustness and uncertainty",
+    "text": "Unit 47 — Robustness and uncertainty\nTest performance across:\n\nmultiple noise levels;\nforward-model mismatch;\nin-distribution and meaningful distribution-shift cases;\nparameter regimes that are intrinsically difficult;\nrepeated seeds or resampled test instances.\n\nWhere uncertainty is estimated, assess calibration or coverage rather than plotting error bars without validation.\nOutput: robustness matrix and failure-case gallery.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-48-ablations-and-scientific-interpretation",
+    "href": "index.html#unit-48-ablations-and-scientific-interpretation",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 48 — Ablations and scientific interpretation",
+    "text": "Unit 48 — Ablations and scientific interpretation\n\nremove or alter the learned components that supposedly matter;\ncompare matched classical, learned and hybrid variants;\ntest sensitivity to training-set size and regularisation;\ndistinguish numerical, statistical and modelling error;\nstate what the experiment does not establish.\n\nOutput: final results table and the central scientific interpretation.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-49-reproducibility-and-technical-report",
+    "href": "index.html#unit-49-reproducibility-and-technical-report",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 49 — Reproducibility and technical report",
+    "text": "Unit 49 — Reproducibility and technical report\n\nrerun the principal result from a clean environment or fresh checkout;\nremove accidental dependencies and hidden state;\ndocument hardware, seeds, versions and runtime;\nwrite the methods, evaluation and limitations before polishing the introduction;\nensure every headline claim points to an experiment.\n\nOutput: reproducible release candidate and draft technical report.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-50-communication-and-external-feedback",
+    "href": "index.html#unit-50-communication-and-external-feedback",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 50 — Communication and external feedback",
+    "text": "Unit 50 — Communication and external feedback\n\ngive a 10–15 minute talk or recorded walkthrough;\nask at least two people for targeted feedback, ideally one ML practitioner and one domain/applied-maths researcher;\nrevise claims, figures, README and code based on the feedback;\npublish or share only after checking data rights, confidentiality and repository hygiene.\n\nOutput: finished project, report, concise presentation and a list of genuinely open research questions.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#unit-51-technical-synthesis-and-career-evidence",
+    "href": "index.html#unit-51-technical-synthesis-and-career-evidence",
+    "title": "Machine Learning Study Notes",
+    "section": "Unit 51 — Technical synthesis and career evidence",
+    "text": "Unit 51 — Technical synthesis and career evidence\nCreate a short evidence map linking capabilities to artifacts:\n\nPython/scientific computing → implementation bank;\nclassical ML/statistics → evaluated pipelines and problem sets;\noptimisation → tested solvers and convergence experiments;\nPyTorch → mini-project and capstone models;\nJAX → differentiable scientific computation;\nscientific ML/inverse problems → capstone report;\nresearch communication → talk, feedback and paper notes.\n\nIdentify gaps using actual failed tasks or role/research requirements, not anxiety. Improve one weak artifact rather than starting something new.\n\nOutput\nA concise portfolio/research index and a technically honest statement of current strengths and limits.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#final-synthesis-unit-nominally-unit-52-retrospective-and-next-stage-decision",
+    "href": "index.html#final-synthesis-unit-nominally-unit-52-retrospective-and-next-stage-decision",
+    "title": "Machine Learning Study Notes",
+    "section": "Final synthesis unit (nominally Unit 52) — Retrospective and next-stage decision",
+    "text": "Final synthesis unit (nominally Unit 52) — Retrospective and next-stage decision\nReview the learning log, commits, experiments, conversations and project evidence. Answer:\n\nWhat can I now derive, code, test and explain that I could not do at the start?\nWhich topics produced durable skill, and which were merely consumed?\nWhich project failures revealed the most useful gaps?\nDo I now want to specialise in scientific ML, inverse problems, optimisation for ML, probabilistic modelling, forecasting, generative modelling or another direction?\nWhich community relationships should continue?\nWhat maintenance is required for the existing projects?\n\nChoose one focused next module or research question. Archive stale roadmap items and write only the next 8–12 weeks in detail.\n\nOutput\nA programme retrospective, a maintenance checklist and a focused next-quarter roadmap.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#coding",
+    "href": "index.html#coding",
+    "title": "Machine Learning Study Notes",
+    "section": "Coding",
+    "text": "Coding\n\nmanipulate numerical arrays and datasets confidently;\nuse NumPy and pandas fluently;\nwrite reasonably clean Python functions and modules;\nvectorise numerical computations;\ndebug numerical code;\nwrite basic tests;\nuse Git;\nuse Python environments;\nstructure a small project;\nuse scikit-learn, SciPy, CVXPY and PyTorch without treating them as magic;\nuse JAX transformations for a small differentiable scientific-computing problem;\nvalidate gradients numerically;\npackage, test and reproduce a small scientific codebase rather than relying only on notebooks.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#data-science",
+    "href": "index.html#data-science",
+    "title": "Machine Learning Study Notes",
+    "section": "Data science",
+    "text": "Data science\n\nclean and explore a dataset;\nquery and aggregate data with basic SQL;\nbuild preprocessing pipelines;\nhandle numerical and categorical variables;\nconstruct sensible baselines;\nprevent data leakage;\nuse cross-validation;\ntune models without contaminating the test set;\nevaluate regression and classification;\nassess probability calibration;\nquantify uncertainty in empirical comparisons;\ninterpret models cautiously;\ncommunicate assumptions and limitations.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#statistical-learning-1",
+    "href": "index.html#statistical-learning-1",
+    "title": "Machine Learning Study Notes",
+    "section": "Statistical learning",
+    "text": "Statistical learning\nUnderstand:\n\nempirical versus population risk;\nregression;\nclassification;\ngenerative versus discriminative models;\nGLM idea;\nbias and variance;\nregularisation;\nmodel selection;\ncross-validation;\ncalibration;\nSVMs and kernels;\ntrees and ensembles;\nPCA and clustering;\nbasic learning theory.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#statistics",
+    "href": "index.html#statistics",
+    "title": "Machine Learning Study Notes",
+    "section": "Statistics",
+    "text": "Statistics\nBe comfortable with:\n\nsampling variability;\nbootstrap;\nconfidence intervals;\npermutation tests;\neffect sizes;\nmultiple-comparison issues conceptually;\nuncertainty in model comparisons;\nprior, likelihood and posterior;\ncredible intervals versus confidence intervals;\nprior predictive and posterior predictive distributions;\nposterior predictive checking;\nweakly informative priors conceptually;\npartial pooling and shrinkage.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#statistical-modelling-craft",
+    "href": "index.html#statistical-modelling-craft",
+    "title": "Machine Learning Study Notes",
+    "section": "Statistical modelling craft",
+    "text": "Statistical modelling craft\nBe able to ask and answer:\n\nWhat is random and what is conditioned on?\nWhat is the data-generating story?\nWhy is this likelihood appropriate?\nWhy this link function?\nAre the observations plausibly independent?\nIs there heteroskedasticity, overdispersion or hierarchical structure?\nAre interactions or transformations needed?\nWhat do the residuals indicate?\nDoes the fitted model reproduce important features of the data?\nIs the conclusion sensitive to reasonable modelling choices?\nAm I making a predictive, descriptive, explanatory or causal claim?\nWould partial pooling be more appropriate than fitting groups independently?",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optimisation",
+    "href": "index.html#optimisation",
+    "title": "Machine Learning Study Notes",
+    "section": "Optimisation",
+    "text": "Optimisation\nUnderstand and be able to use:\n\ngradient descent;\nline search;\nNewton;\nBFGS / L-BFGS;\nconvexity;\nconstrained convex optimisation;\nduality;\nKKT conditions;\nprojected gradient;\nproximal gradient;\nstochastic gradient;\nSGD;\nmomentum;\nAdam;\nSciPy optimisation;\nCVXPY.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#probabilistic-ml",
+    "href": "index.html#probabilistic-ml",
+    "title": "Machine Learning Study Notes",
+    "section": "Probabilistic ML",
+    "text": "Probabilistic ML\nUnderstand:\n\nlikelihood-based modelling;\nBayesian decision ideas;\nprior, likelihood and posterior;\nprior predictive and posterior predictive distributions;\nBayesian model checking conceptually;\nhierarchical / partial-pooling ideas at an introductory level;\nlatent variables;\nGaussian mixture models;\nEM;\nBayesian linear regression;\nGaussian processes;\npredictive uncertainty.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#inverse-problems-ml",
+    "href": "index.html#inverse-problems-ml",
+    "title": "Machine Learning Study Notes",
+    "section": "Inverse problems × ML",
+    "text": "Inverse problems × ML\nBe able to:\n\nformulate a simple linear inverse problem;\nexplain instability / ill-conditioning;\nuse Tikhonov and sparse regularisation;\nconnect regularisation to Bayesian priors / MAP estimation;\ncompare reconstruction quality under different noise and regularisation levels;\nexplain where learned priors, plug-and-play methods and unrolled optimisation enter;\ndistinguish model-based, hybrid and purely learned reconstruction approaches.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#modern-ml",
+    "href": "index.html#modern-ml",
+    "title": "Machine Learning Study Notes",
+    "section": "Modern ML",
+    "text": "Modern ML\nUnderstand:\n\nneural networks;\nbackpropagation;\nautomatic differentiation;\ntraining loops;\noptimisation and regularisation;\nCNNs;\nrepresentation learning;\nembeddings;\nthe basic attention operation and why it is useful.\n\nOptional, direction-dependent literacy:\n\ntransformer blocks beyond the basic attention operation;\nmajor modern generative-model families;\nthe transport / ODE viewpoint behind flow matching.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#scientific-ml-project-and-research-practice",
+    "href": "index.html#scientific-ml-project-and-research-practice",
+    "title": "Machine Learning Study Notes",
+    "section": "Scientific-ML project and research practice",
+    "text": "Scientific-ML project and research practice\nBe able to:\n\ndefine a forward model and a defensible data-generating process;\nconstruct strong classical, learned and hybrid baselines;\ndesign leakage-safe splits, robustness tests and ablations;\nseparate numerical, statistical and modelling error;\nmake uncertainty claims only when they have been evaluated;\nreproduce the main result from a clean environment;\ncommunicate the method, evidence, limitations and failures in code, writing and a short talk;\nseek and use technical feedback from the relevant community.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#ml-roadmap.md",
+    "href": "index.html#ml-roadmap.md",
+    "title": "Machine Learning Study Notes",
+    "section": "ML Roadmap.md",
+    "text": "ML Roadmap.md\nThis document.\nAt the top keep only:\n## Current\n\nWeek 4 — Quasi-Newton methods\n\n## Next\n\nWeek 5 — Convexity, constraints, duality and KKT\nCheck off weeks as they are completed.\nDo not maintain a second planning system.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#ml-learning-log.md",
+    "href": "index.html#ml-learning-log.md",
+    "title": "Machine Learning Study Notes",
+    "section": "ML Learning Log.md",
+    "text": "ML Learning Log.md\nUse one continuous note.\nAfter each substantial study session write:\n## 2026-09-16\n\n### Learned\nWhat I now understand.\n\n### Coded\nWhat I actually implemented.\n\n### Unclear\nOne or two things I still do not understand.\n\n### Next\nThe next concrete action.\nAim for roughly 5–10 lines.\nThe purpose is continuity, not documentation of every minute spent studying.\nDo not write lecture notes.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#long-term-maintenance-cadence",
+    "href": "index.html#long-term-maintenance-cadence",
+    "title": "Machine Learning Study Notes",
+    "section": "Long-term maintenance cadence",
+    "text": "Long-term maintenance cadence\nThe system should survive beyond the final synthesis unit without becoming a second job.\n\nAfter each substantive session\n\nappend the short Learned / Coded / Unclear / Next checkpoint;\ncommit working code or record why the experiment failed;\nleave one explicit next action so restarting is easy.\n\n\n\nWeekly — 10 minutes\n\nupdate Current and Next in the roadmap;\nlink the week’s main code/output from the log;\nremove or defer tasks that are no longer relevant;\ncheck that the next week contains a concrete coding deliverable.\n\n\n\nMonthly — 30–60 minutes\n\nrerun or test one important older artifact;\nupdate dependencies only when useful and record breaking changes;\npromote genuinely reusable knowledge to a concept note;\nupdate the project index with status: active, maintained, finished or archived;\nreview whether community interaction and light reading are supporting the work rather than displacing it.\n\n\n\nQuarterly — 60–90 minutes\n\nreview evidence produced, not hours planned;\narchive stale roadmap items;\nchoose at most one main technical theme and one project for the next quarter;\ncheck backup/remote status and whether key environments can still be recreated;\nwrite a short retrospective and the next 8–12 weeks only.\n\nDo not rewrite the whole annual plan whenever interests change. Preserve it as a record, adjust the active roadmap, and document the reason for major changes.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#concepts",
+    "href": "index.html#concepts",
+    "title": "Machine Learning Study Notes",
+    "section": "Concepts/",
+    "text": "Concepts/\nCreate a concept note only when something is:\n\nimportant;\ndifficult;\nlikely to be useful again.\n\nExamples:\nBias-variance.md\nCross-validation.md\nLogistic regression.md\nBFGS.md\nKKT conditions.md\nProximal gradient.md\nSVM and kernels.md\nBootstrap.md\nBayesian updating.md\nPosterior predictive checks.md\nPartial pooling.md\nStatistical inference.md\nGeneralisation.md\nPCA.md\nEM algorithm.md\nBackpropagation.md\nAttention.md\nGaussian processes.md\nInverse problems and learned regularisation.md\nFlow matching.md\nA concept note should normally contain:\n# Concept\n\n## Problem\n\nWhat problem does this solve?\n\n## Core idea\n\nExplain it in my own words.\n\n## Mathematics\n\nOnly the essential equations.\n\n## Implementation\n\nWhat does this look like computationally?\n\n## Failure modes\n\nWhen does it go wrong?\nDo not create a concept note for every section of a book.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#problem",
+    "href": "index.html#problem",
+    "title": "Machine Learning Study Notes",
+    "section": "1. Problem",
+    "text": "1. Problem\nWhat is the paper actually trying to solve?\nCan I express the problem mathematically?",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#object-being-learned",
+    "href": "index.html#object-being-learned",
+    "title": "Machine Learning Study Notes",
+    "section": "2. Object being learned",
+    "text": "2. Object being learned\nWhat is the model?\nFor example,\n\\[\nf_\\theta(x),\n\\qquad\np_\\theta(y\\mid x),\n\\qquad\np_\\theta(x),\n\\qquad\nv_\\theta(x,t).\n\\]",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#objective",
+    "href": "index.html#objective",
+    "title": "Machine Learning Study Notes",
+    "section": "3. Objective",
+    "text": "3. Objective\nWhat quantity is being minimised or maximised?\nWrite down the central objective:\n\\[\n\\min_\\theta L(\\theta).\n\\]\nUnderstand every important term.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#optimisation-1",
+    "href": "index.html#optimisation-1",
+    "title": "Machine Learning Study Notes",
+    "section": "4. Optimisation",
+    "text": "4. Optimisation\nHow is the objective actually optimised?\nIdentify:\n\noptimiser;\nlearning rate;\nbatch size;\nregularisation;\nstopping rule;\nimportant hyperparameters.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#data",
+    "href": "index.html#data",
+    "title": "Machine Learning Study Notes",
+    "section": "5. Data",
+    "text": "5. Data\nWhat information does the model see?\nUnderstand:\n\ntraining data;\nvalidation data;\ntest data;\npreprocessing;\naugmentation;\npossible leakage.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#evaluation",
+    "href": "index.html#evaluation",
+    "title": "Machine Learning Study Notes",
+    "section": "6. Evaluation",
+    "text": "6. Evaluation\nWhat metric determines whether the method worked?\nAsk whether the metric really measures the claimed improvement.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#baselines",
+    "href": "index.html#baselines",
+    "title": "Machine Learning Study Notes",
+    "section": "7. Baselines",
+    "text": "7. Baselines\nWhat simpler or established methods is the paper compared against?\nA result is difficult to interpret without a meaningful baseline.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#main-experiment",
+    "href": "index.html#main-experiment",
+    "title": "Machine Learning Study Notes",
+    "section": "8. Main experiment",
+    "text": "8. Main experiment\nFind the one table or figure containing the central empirical claim.\nUnderstand that before reading every secondary experiment.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#contribution",
+    "href": "index.html#contribution",
+    "title": "Machine Learning Study Notes",
+    "section": "9. Contribution",
+    "text": "9. Contribution\nWrite one sentence:\n\nBefore this paper we had X; the paper proposes Y; evidence Z suggests that Y improves or explains X in some specified way.\n\nIf I cannot write this sentence, I probably have not understood the paper.",
+    "crumbs": [
+      "Study Plan"
+    ]
+  },
+  {
+    "objectID": "index.html#questions",
+    "href": "index.html#questions",
+    "title": "Machine Learning Study Notes",
+    "section": "10. Questions",
+    "text": "10. Questions\nRecord:\n\nwhat I do not understand;\nassumptions that appear important;\nsurprising experimental behaviour;\npossible alternative explanations;\none modification I would try.\n\nA paper note can use:\n# Paper title\n\n## Problem\n## Main idea\n## Mathematical formulation\n## Objective\n## Optimisation\n## Data\n## Experiments and baselines\n## Main result\n## What I don't understand\n## Questions / possible extensions",
+    "crumbs": [
+      "Study Plan"
+    ]
+  }
+]

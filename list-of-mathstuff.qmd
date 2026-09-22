@@ -1,0 +1,5 @@
+`\providecommand{\Pageref}[1]{\hfill p.\pageref{#1}}`{=latex}
+
+ [**Theorem 1.1**](index.qmd#cnb-1-Theorem)\Pageref{cnb-1-Theorem}
+
+ [**Definition 1.2**](index.qmd#cnb-2-Definition)\Pageref{cnb-2-Definition}
