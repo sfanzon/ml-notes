@@ -13,6 +13,19 @@ date-format: "D MMM YYYY"
 
 These are my personal study notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.
 
+# Navigation
+
+Quick access to the main sections of this site:
+
+| Section | Description |
+|:---|:---|
+| [**Study Plan**](sections/study_plan.qmd) | Comprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML |
+| [**UC Berkeley EECS 189**](sections/eecs189_lec1.qmd) | Course notes for *Introduction to Machine Learning* (Spring 2026) |
+| [**References**](sections/references.qmd) | Consolidated bibliography and literature index |
+| [**License**](sections/license.qmd) | Creative Commons Attribution-NonCommercial-NoDerivatives terms |
+
+: {.hover .striped}
+
 
 
 # Programme Overview
