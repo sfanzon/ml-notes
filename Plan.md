@@ -31,7 +31,7 @@ This programme is not intended to reproduce an entire MSc or several Stanford co
 
 The numbering gives the programme an order, **not a deadline**. A nominal “week” is a study unit: a familiar unit may take one calendar week, a difficult unit may take two or three, and a project unit may remain open until its evidence is credible. At 10–12 hours/week, a realistic duration is approximately **12–18 months**, with no penalty for taking longer. Progress when the output and test for a unit are met, not because the calendar has moved on.
 
----
+***
 
 # Time commitment
 
@@ -52,7 +52,7 @@ Coding should normally occupy **65–75% of the available time**. A book chapter
 
 Do not compensate for a missed week by doubling the next one. Resume from the next concrete action in the learning log.
 
----
+***
 
 # Weekly study rule
 
@@ -84,7 +84,7 @@ $$
 \text{interpret failure modes}.
 $$
 
----
+***
 
 # Core resources
 
@@ -333,7 +333,7 @@ These are not scheduled requirements. Read them when I want something lighter th
 
 Keep this as a light, current-AI strand: roughly 20–30 minutes once or twice a week, or an occasional weekend chapter. Its purpose is intellectual orientation and motivation. Do not let it displace coding, derivations or experiments, and do not turn it into another syllabus.
 
----
+***
 
 # Reference only
 
@@ -349,7 +349,7 @@ Useful when a particular problem requires them, but not part of the core reading
 - Sanz-Alonso, Stuart & Taeb — _Inverse Problems and Data Assimilation_;
 - Wainwright — _High-Dimensional Statistics_.
 
----
+***
 
 # Programme architecture and recurring strands
 
@@ -437,7 +437,7 @@ Record only the useful outcome and next action in the learning log. Networking a
 
 Keep one accessible book in progress alongside the technical programme—for example _Why Machines Learn_, _How to Talk to AI_, _The Little Book of Deep Learning_, _AI Snake Oil_ or selected parts of _AI Engineering_. Write a short reflection only when an idea changes the technical roadmap or raises a worthwhile question.
 
----
+***
 
 # Phase 1 — Scientific Python, data and numerical optimisation
 
@@ -506,7 +506,7 @@ Also save at least two reusable functions in a small module and test them. The p
 
 By the end of the week I should be able to manipulate numerical data without constantly searching for basic Python syntax.
 
----
+***
 
 ## Week 2 — pandas, exploratory data analysis and SQL
 
@@ -560,7 +560,7 @@ Learn:
 
 A clean exploratory-data-analysis notebook.
 
----
+***
 
 ## Week 3 — Optimisation from scratch
 
@@ -639,7 +639,7 @@ Vary the condition number and plot:
 
 `optimisation-from-scratch.ipynb`
 
----
+***
 
 ## Week 4 — Quasi-Newton methods and practical numerical optimisation
 
@@ -712,7 +712,7 @@ Learn:
 
 A short comparison explaining why the optimisation methods behave differently.
 
----
+***
 
 # Phase 2 — Convex and structured optimisation
 
@@ -791,7 +791,7 @@ Inspect dual variables for constrained examples.
 
 `convex-duality-kkt.ipynb`
 
----
+***
 
 ## Week 6 — Proximal and stochastic optimisation
 
@@ -856,7 +856,7 @@ Compare proximal gradient against a library implementation.
 
 `proximal-and-stochastic-optimisation.ipynb`
 
----
+***
 
 ## Week 7 — Statistical inference and uncertainty
 
@@ -917,7 +917,7 @@ Use simulation and resampling to investigate:
 
 `statistical-inference-and-uncertainty.ipynb`
 
----
+***
 
 # Phase 3 — Statistical learning core
 
@@ -1009,7 +1009,7 @@ Vary:
 
 One notebook plus a concise concept note on bias–variance.
 
----
+***
 
 ## Week 9 — Classification, GLMs and generative versus discriminative models
 
@@ -1122,7 +1122,7 @@ Always establish a simple baseline.
 
 A classification notebook with proper evaluation.
 
----
+***
 
 ## Week 10 — Validation, regularisation, calibration and leakage
 
@@ -1211,7 +1211,7 @@ This completes the essential SQL syllabus.
 
 A leakage-safe model-selection pipeline.
 
----
+***
 
 ## Week 11 — Support vector machines and kernels
 
@@ -1259,7 +1259,7 @@ Visualise decision boundaries on synthetic 2D data.
 
 `sVM-kernels.ipynb`
 
----
+***
 
 ## Week 12 — Trees, ensembles and boosting
 
@@ -1303,7 +1303,7 @@ Use the same cross-validation framework.
 
 A clean model-comparison notebook.
 
----
+***
 
 ## Week 13 — Integrated tabular data science and interpretation
 
@@ -1376,7 +1376,7 @@ One polished, reproducible data-science project.
 
 Do not create several portfolio projects.
 
----
+***
 
 # Phase 4 — Bayesian modelling, statistical depth and unsupervised learning
 
@@ -1447,7 +1447,7 @@ Inspect:
 
 `bayesian-modelling-and-model-checking.ipynb`
 
----
+***
 
 ## Week 15 — Statistical learning theory: orientation
 
@@ -1506,7 +1506,7 @@ Focus on reasoning rather than technical proof machinery. Do not spend the week 
 
 One concise concept note on generalisation.
 
----
+***
 
 ## Week 16 — PCA, dimensionality reduction and clustering
 
@@ -1556,7 +1556,7 @@ Change feature scaling and distance choices and observe how the solution changes
 
 A dimensionality-reduction / clustering notebook.
 
----
+***
 
 ## Week 17 — Latent-variable models and EM
 
@@ -1624,7 +1624,7 @@ Compare with scikit-learn's `GaussianMixture`.
 
 `gmm-em.ipynb`
 
----
+***
 
 # Phase 5 — Deep learning
 
@@ -1679,7 +1679,7 @@ actually computes.
 
 A small PyTorch regression or classification model.
 
----
+***
 
 ## Week 19 — Optimising neural networks and generalisation
 
@@ -1732,7 +1732,7 @@ Connect numerical optimisation to neural-network training instead of treating th
 
 One controlled neural-network optimisation experiment.
 
----
+***
 
 ## Week 20 — Representation learning and convolutional networks
 
@@ -1773,7 +1773,7 @@ $$
 
 A CNN experiment with training and validation curves.
 
----
+***
 
 ## Week 21 — Embeddings and attention: essential orientation
 
@@ -1846,7 +1846,7 @@ Do not:
 
 One concise attention notebook. The transformer extension is not required for the essential path.
 
----
+***
 
 # Phase 6 — Probabilistic prediction, inverse problems and an optional generative survey
 
@@ -1904,7 +1904,7 @@ Bayesian workflow basics were already introduced in Week 14. Do not repeat a gen
 
 `bayesian-regression-and-gp.ipynb`
 
----
+***
 
 ## Week 23 — Inverse problems × machine learning
 
@@ -2005,7 +2005,7 @@ Compare:
 
 `inverse-problems-and-ml.ipynb`
 
----
+***
 ## Optional Unit 24 — Generative-modelling survey: latent variables, flows, diffusion and flow matching
 
 This is an **optional orientation**, not part of the essential path. Do it only if generative priors, optimal-transport connections or a concrete research direction make it useful. Otherwise read the short comparison at a conceptual level and continue to Phase 7.
@@ -2085,7 +2085,7 @@ If I complete this optional unit, be able to recognise the major modern generati
 
 Optional: a short generative-model notebook plus a one-page comparison of VAE, flows, diffusion/score methods and flow matching.
 
----
+***
 
 # Phase 7 — Applied-mathematics-to-ML consolidation
 
@@ -2172,7 +2172,7 @@ Profile one numerical bottleneck and improve it through vectorisation or a bette
 
 Version `0.1` of the implementation bank plus a retrospective identifying the best candidate inverse problem for the capstone.
 
----
+***
 
 # Phase 8 — PyTorch in depth
 
@@ -2303,7 +2303,7 @@ Ask one technically capable person to review either the scientific claim or the 
 
 A finished PyTorch mini-project and a clear list of practices to carry into the capstone.
 
----
+***
 
 # Phase 9 — JAX and differentiable scientific computing
 
@@ -2386,7 +2386,7 @@ Good candidates include deblurring, limited-angle tomography, compressed sensing
 
 A two-to-four-page project specification, repository skeleton, minimal data pipeline and one end-to-end smoke test.
 
----
+***
 
 # Phase 10 — Substantial scientific-ML / inverse-problems project
 
@@ -2495,7 +2495,7 @@ Where uncertainty is estimated, assess calibration or coverage rather than plott
 
 **Output:** finished project, report, concise presentation and a list of genuinely open research questions.
 
----
+***
 
 # Phase 11 — Synthesis and continuation
 
@@ -2534,7 +2534,7 @@ Choose **one** focused next module or research question. Archive stale roadmap i
 
 A programme retrospective, a maintenance checklist and a focused next-quarter roadmap.
 
----
+***
 
 # What I am deliberately NOT studying yet
 
@@ -2563,7 +2563,7 @@ Two particularly plausible next modules after this programme are:
 1. **time series / forecasting**, for employability in forecasting-heavy roles;
 2. **generative modelling / optimal transport / advanced inverse problems**, for research specialisation.
 
----
+***
 
 # Completion criteria
 
@@ -2739,7 +2739,7 @@ Be able to:
 - communicate the method, evidence, limitations and failures in code, writing and a short talk;
 - seek and use technical feedback from the relevant community.
 
----
+***
 
 # Minimal note system
 
@@ -2761,7 +2761,7 @@ Projects/
 
 `README.md` states the long-term purpose, working principles and index of the best artifacts. It changes rarely. `ML Roadmap.md` controls active priorities. `ML Learning Log.md` preserves chronological continuity. Code remains in Git repositories; the `Exercises/` and `Projects/` entries may be links/indexes rather than duplicated code.
 
----
+***
 
 ## `ML Roadmap.md`
 
@@ -2783,7 +2783,7 @@ Check off weeks as they are completed.
 
 Do not maintain a second planning system.
 
----
+***
 
 ## `ML Learning Log.md`
 
@@ -2848,7 +2848,7 @@ The system should survive beyond the final synthesis unit without becoming a sec
 
 Do not rewrite the whole annual plan whenever interests change. Preserve it as a record, adjust the active roadmap, and document the reason for major changes.
 
----
+***
 
 ## `Concepts/`
 
@@ -2911,7 +2911,7 @@ When does it go wrong?
 
 Do not create a concept note for every section of a book.
 
----
+***
 
 # Code versus notes
 
@@ -2927,7 +2927,7 @@ A useful rule:
 
 > If the information is primarily "what do I now understand?", it belongs in Obsidian.
 
----
+***
 
 # Learning rule
 
@@ -2949,7 +2949,7 @@ It is:
 
 > "I can derive the objective, implement or use the method, test it properly, explain when it works, and recognise when it fails."
 
----
+***
 
 # How to read an ML paper
 
@@ -3072,7 +3072,7 @@ A paper note can use:
 ## Questions / possible extensions
 ```
 
----
+***
 
 # After the extended programme
 

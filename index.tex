@@ -1,0 +1,5495 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{scrreprt}
+\usepackage{xcolor}
+\usepackage[a5paper,top=12mm,left=3mm,right=3mm,bottom=6mm,headheight=14pt,footskip=13pt]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage[osf,p]{libertinus}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[maxbibnames=99, style=numeric, giveninits=true,
+url=true]{biblatex}
+\addbibresource{references.bib}
+
+
+\usepackage{scrlayer-scrpage}
+\lohead{Differential Geometry}
+\cohead{}
+\rohead{Dr. Silvio Fanzon -- S.Fanzon@hull.ac.uk}
+\lofoot{}
+\cofoot{\pagemark}
+\rofoot{}
+\setheadsepline{0.5pt}
+\setfootsepline{0.0pt}
+\addtokomafont{pageheadfoot}{\color{gray}\textnormal}
+\setkomafont{pagenumber}{}
+\ModifyLayer[addvoffset=-.6ex]{scrheadings.foot.above.line}
+\ModifyLayer[addvoffset=-.6ex]{plain.scrheadings.foot.above.line}
+\usepackage{fvextra}
+\usepackage{centernot}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\setlength{\parindent}{0pt}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[many]{tcolorbox}}
+\makeatother
+\ifdefined\ul\renewcommand{\ul}[1]{\underline{#1}}\fi % because soul conflicts with tcolorbox
+%%%% ---foldboxy preamble ----- %%%%%
+
+\definecolor{fobx-default-color1}{HTML}{c7c7d0}
+\definecolor{fobx-default-color2}{HTML}{a3a3aa}
+
+\definecolor{fobox-color1}{HTML}{c7c7d0}
+\definecolor{fobox-color2}{HTML}{a3a3aa}
+
+% arguments: #1 typelabelnummer: #2 titel: #3
+\newenvironment{fobx}[2]{\begin{tcolorbox}[enhanced, breakable,%
+attach boxed title to top*={xshift=1.4pt},
+boxed title style={boxrule=0.0mm, fuzzy shadow={1pt}{-1pt}{0mm}{0.1mm}{gray}, arc=.3em, rounded corners=east, sharp corners=west}, colframe=#1-color2, colbacktitle=#1-color1, colback = white, coltitle=black,  titlerule=0mm, toprule=0pt, bottomrule=.7pt, leftrule=.3em, rightrule=0pt, outer arc=.3em,  arc=0pt,	 sharp corners = east, left=.5em, bottomtitle=1mm, toptitle=1mm,title={#2}]}
+{\end{tcolorbox}}
+
+% boxed environment with right border
+\newenvironment{fobxSimple}[2]{\begin{tcolorbox}[enhanced, breakable,%
+attach boxed title to top*={xshift=1.4pt},
+boxed title style={boxrule=0.0mm, fuzzy shadow={1pt}{-1pt}{0mm}{0.1mm}{gray}, arc=.3em, rounded corners=east, sharp corners=west}, colframe=#1-color2, colbacktitle=#1-color1, colback = white, coltitle=black,  titlerule=0mm, toprule=0pt, bottomrule=.7pt, leftrule=.3em, rightrule=.7pt, outer arc=.3em,  	left=.5em, right=.5em, bottomtitle=1mm, toptitle=1mm,title={#2}]}
+{\end{tcolorbox}}
+
+%%%% --- end foldboxy preamble ----- %%%%%
+%%==== colors from yaml ===%
+\definecolor{Proof-color1}{HTML}{f1f1f2}
+\definecolor{Proof-color2}{HTML}{c0c0c1}
+\definecolor{Question-color1}{HTML}{f4cce0}
+\definecolor{Question-color2}{HTML}{db4d92}
+\definecolor{Remark-color1}{HTML}{bce5de}
+\definecolor{Remark-color2}{HTML}{21aa93}
+\definecolor{Problem-color1}{HTML}{f4cce0}
+\definecolor{Problem-color2}{HTML}{db4d92}
+\definecolor{DONE-color1}{HTML}{cce7b1}
+\definecolor{DONE-color2}{HTML}{86b754}
+\definecolor{Example-color1}{HTML}{bce5de}
+\definecolor{Example-color2}{HTML}{21aa93}
+\definecolor{Notation-color1}{HTML}{c6e6ed}
+\definecolor{Notation-color2}{HTML}{1995ad}
+\definecolor{Definition-color1}{HTML}{c6e6ed}
+\definecolor{Definition-color2}{HTML}{1995ad}
+\definecolor{Theorem-color1}{HTML}{f4cce0}
+\definecolor{Theorem-color2}{HTML}{db4d92}
+\definecolor{Conjecture-color1}{HTML}{f4cce0}
+\definecolor{Conjecture-color2}{HTML}{db4d92}
+\definecolor{Lemma-color1}{HTML}{f4cce0}
+\definecolor{Lemma-color2}{HTML}{db4d92}
+\definecolor{Proposition-color1}{HTML}{f4cce0}
+\definecolor{Proposition-color2}{HTML}{db4d92}
+\definecolor{Assumption-color1}{HTML}{f4cce0}
+\definecolor{Assumption-color2}{HTML}{db4d92}
+\definecolor{Goal-color1}{HTML}{f4cce0}
+\definecolor{Goal-color2}{HTML}{db4d92}
+\definecolor{Important-color1}{HTML}{f4cce0}
+\definecolor{Important-color2}{HTML}{db4d92}
+\definecolor{Corollary-color1}{HTML}{f4cce0}
+\definecolor{Corollary-color2}{HTML}{db4d92}
+\definecolor{Warning-color1}{HTML}{f4cce0}
+\definecolor{Warning-color2}{HTML}{db4d92}
+\definecolor{TODO-color1}{HTML}{e7b1b4}
+\definecolor{TODO-color2}{HTML}{8c3236}
+%=============%
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={magenta},
+  filecolor={Maroon},
+  citecolor={magenta},
+  urlcolor={magenta},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+
+\chapter*{Study Plan}\label{study-plan}
+\addcontentsline{toc}{chapter}{Study Plan}
+
+\section{Goal}\label{goal}
+
+Over roughly a year or longer, become able to:
+
+\begin{itemize}
+\tightlist
+\item
+  analyse real datasets confidently in Python;
+\item
+  use NumPy, pandas, matplotlib, SQL and scikit-learn fluently;
+\item
+  understand the mathematical foundations of statistical and machine
+  learning;
+\item
+  develop statistical modelling judgement: choosing likelihoods,
+  checking assumptions, diagnosing misspecification, and distinguishing
+  prediction, description and explanation;
+\item
+  build and evaluate regression and classification models correctly;
+\item
+  use cross-validation, calibration, uncertainty estimates and
+  leakage-safe pipelines;
+\item
+  understand and implement core numerical and convex optimisation
+  methods;
+\item
+  understand kernels, SVMs, learning theory and probabilistic ML;
+\item
+  understand neural networks and use PyTorch competently;
+\item
+  understand CNNs and embeddings, plus enough attention/transformer
+  vocabulary to follow current ML discussions;
+\item
+  understand Gaussian processes; treat modern generative models as an
+  optional orientation unless they become relevant;
+\item
+  connect optimisation, Bayesian modelling and machine learning to
+  inverse problems;
+\item
+  read ML papers without being lost in the terminology;
+\item
+  write clean, reproducible research/data-science code;
+\item
+  translate applied mathematics into working numerical and ML software
+  without treating libraries as black boxes;
+\item
+  use PyTorch confidently for model construction, training, diagnostics
+  and scientific-ML experiments;
+\item
+  use JAX for automatic differentiation, vectorisation, compilation and
+  differentiable scientific computing;
+\item
+  complete and communicate one substantial classical-versus-learned
+  inverse-problems/scientific-ML project;
+\item
+  participate regularly in the ML/scientific-ML community rather than
+  postponing interaction until I feel ready;
+\item
+  be technically credible for applied data-science / ML / optimisation
+  roles and well prepared to begin research in an ML area close to my
+  mathematical background.
+\end{itemize}
+
+The objective is \textbf{depth in the core}, not encyclopaedic coverage.
+
+This programme is not intended to reproduce an entire MSc or several
+Stanford courses. It is a graduate-level bridge from an existing
+applied-mathematics background to practical ML, optimisation and
+scientific ML. Units 1--24 preserve the original core; the later units
+turn that foundation into sustained coding practice, deeper PyTorch/JAX
+competence, community participation and a substantial project.
+
+The numbering gives the programme an order, \textbf{not a deadline}. A
+nominal ``week'' is a study unit: a familiar unit may take one calendar
+week, a difficult unit may take two or three, and a project unit may
+remain open until its evidence is credible. At 10--12 hours/week, a
+realistic duration is approximately \textbf{12--18 months}, with no
+penalty for taking longer. Progress when the output and test for a unit
+are met, not because the calendar has moved on.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Time commitment}\label{time-commitment}
+
+Target:
+
+\textbf{10--12 hours/week}
+
+A lighter week of \textbf{6--8 hours is acceptable}. Continue the
+material into the following week rather than skipping it.
+
+Typical week:
+
+\begin{itemize}
+\tightlist
+\item
+  1.5--2.5 h reading / mathematics;
+\item
+  1--2 h mathematical exercises / derivations;
+\item
+  \textbf{6--8 h coding / experiments / project work};
+\item
+  30--60 min notes.
+\end{itemize}
+
+Coding should normally occupy \textbf{65--75\% of the available time}. A
+book chapter or lecture is an input to an implementation, experiment or
+project decision---not the main unit of progress.
+
+Do not compensate for a missed week by doubling the next one. Resume
+from the next concrete action in the learning log.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Weekly study rule}\label{weekly-study-rule}
+
+For each important topic:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Read} enough to understand the central ideas.
+\item
+  \textbf{Derive} the important equations myself.
+\item
+  \textbf{Solve 3--5 mathematical questions/problems.}
+\item
+  \textbf{Implement} the important computational object when
+  educationally useful.
+\item
+  \textbf{Experiment} with it rather than merely getting code to run.
+\item
+  \textbf{Write 5--10 lines} about what I learned and what remains
+  unclear.
+\item
+  \textbf{Commit the code}, with a short README or experiment note
+  stating what was tested and what happened.
+\end{enumerate}
+
+The point is to avoid passive textbook reading.
+
+For core implementations, use AI primarily \textbf{after the first
+attempt} for debugging, code review, tests and clarification. I should
+be able to explain the code I keep.
+
+For foundational methods, use the recurring sequence:
+
+\[
+\text{derive}
+\rightarrow
+\text{implement from scratch}
+\rightarrow
+\text{test numerically}
+\rightarrow
+\text{compare with a library}
+\rightarrow
+\text{interpret failure modes}.
+\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Core resources}\label{core-resources}
+
+Use a small number of resources. The aim is \textbf{one main source per
+topic + documentation + code}, not a large reading list.
+
+Do not read any of these books cover to cover unless a week explicitly
+requires it.
+
+\section{Scientific Python and purposeful
+coding}\label{scientific-python-and-purposeful-coding}
+
+\textbf{Scientific Python Lectures}
+
+Use in Weeks 1--6 and revisit as needed for NumPy, SciPy, matplotlib,
+numerical linear algebra, optimisation, debugging and performance. This
+is the principal bridge into Python: learn the language through
+numerical problems rather than through a generic programming syllabus.
+
+\textbf{Inria scikit-learn MOOC}
+
+Use selected notebooks and exercises alongside Weeks 8--13. Prefer
+sections that reinforce preprocessing, model selection, evaluation and
+leakage-safe pipelines. It complements ISLP with executable practice; it
+does not replace the statistical reasoning in ISLP.
+
+The recurring coding sequence is:
+
+\begin{itemize}
+\tightlist
+\item
+  write the mathematical method in plain NumPy where educationally
+  useful;
+\item
+  test it on synthetic data where the answer or behaviour is known;
+\item
+  compare with SciPy, scikit-learn or CVXPY;
+\item
+  reproduce the key calculation in PyTorch once tensors and autograd are
+  introduced;
+\item
+  turn mature exercises into small tested modules rather than leaving
+  everything in notebooks.
+\end{itemize}
+
+\section{Statistical learning}\label{statistical-learning}
+
+\textbf{James, Witten, Hastie, Tibshirani \& Taylor --- \emph{An
+Introduction to Statistical Learning with Applications in Python
+(ISLP)}}
+
+Main statistical-learning spine.
+
+Use for:
+
+\begin{itemize}
+\tightlist
+\item
+  statistical learning;
+\item
+  regression;
+\item
+  classification;
+\item
+  resampling;
+\item
+  regularisation;
+\item
+  trees and ensembles;
+\item
+  PCA and clustering.
+\end{itemize}
+
+Use the \textbf{scikit-learn User Guide} continuously alongside it.
+
+\section{Statistical modelling and
+inference}\label{statistical-modelling-and-inference}
+
+\textbf{Gelman, Hill \& Vehtari --- \emph{Regression and Other Stories}}
+
+Use selectively alongside Weeks 8--10 and 14.
+
+Use it for:
+
+\begin{itemize}
+\tightlist
+\item
+  thinking in terms of a data-generating process;
+\item
+  regression assumptions and diagnostics;
+\item
+  transformations and interactions;
+\item
+  prediction versus explanation;
+\item
+  choosing likelihoods and links;
+\item
+  model checking;
+\item
+  partial pooling and hierarchical structure.
+\end{itemize}
+
+\textbf{David Spiegelhalter --- \emph{The Art of Statistics}}
+
+Use selectively, especially around Week 7, as a conceptual companion
+for:
+
+\begin{itemize}
+\tightlist
+\item
+  sampling and uncertainty;
+\item
+  estimation;
+\item
+  testing;
+\item
+  prediction;
+\item
+  communicating uncertainty.
+\end{itemize}
+
+It is not a technical spine and should be read for statistical judgement
+rather than formulas.
+
+\textbf{Bruce, Bruce \& Gedeck --- \emph{Practical Statistics for Data
+Scientists}}
+
+Use selected material in Week 7 for bootstrap, resampling, permutation
+tests, effect sizes and practical uncertainty.
+
+\section{Bayesian modelling}\label{bayesian-modelling}
+
+\textbf{Richard McElreath --- \emph{Statistical Rethinking}}
+
+Main intuition-first Bayesian companion.
+
+Use selectively in Weeks 8, 9, 14 and 22 for:
+
+\begin{itemize}
+\tightlist
+\item
+  priors, likelihoods and posteriors;
+\item
+  generative modelling;
+\item
+  prior and posterior predictive simulation;
+\item
+  hierarchical models and partial pooling;
+\item
+  posterior predictive checking.
+\end{itemize}
+
+Do not turn the programme into a separate Bayesian-statistics course.
+
+\textbf{Kevin Murphy --- \emph{Probabilistic Machine Learning: An
+Introduction}}
+
+Use selectively for probabilistic ML, latent-variable models, mixture
+models, EM, Bayesian linear regression and Gaussian processes.
+
+\section{Optimisation and the applied-mathematics
+bridge}\label{optimisation-and-the-applied-mathematics-bridge}
+
+\textbf{Steven L. Brunton --- \emph{Optimization: A Bootcamp for Machine
+Learning, Inverse Problems, and Control}}
+
+Main optimisation spine.
+
+Use it as the default first reference because it connects the
+optimisation directly to the later ML, Bayesian and inverse-problem
+material.
+
+Use especially:
+
+\begin{itemize}
+\tightlist
+\item
+  Ch. 1--2 --- optimisation bootcamp and gradient methods;
+\item
+  Ch. 4 --- least-squares regression;
+\item
+  Ch. 5 --- nonsmooth optimisation;
+\item
+  Ch. 6 --- constraints and duality;
+\item
+  Ch. 7 --- Bayesian modelling and estimation;
+\item
+  Ch. 8 --- inverse problems;
+\item
+  Ch. 10 --- machine learning, automatic differentiation and
+  neural-network optimisation.
+\end{itemize}
+
+\textbf{Brunton \& Kutz --- \emph{Data-Driven Science and Engineering},
+2nd ed.}
+
+Recurring applied-mathematics / ML companion rather than a book to read
+sequentially.
+
+Use selectively for:
+
+\begin{itemize}
+\tightlist
+\item
+  SVD and low-rank modelling;
+\item
+  sparsity and compressed sensing;
+\item
+  regression and model selection;
+\item
+  clustering and classification;
+\item
+  neural networks;
+\item
+  data-driven dynamical systems;
+\item
+  reduced-order modelling and physics-informed ML.
+\end{itemize}
+
+\subsection{Deeper optimisation
+references}\label{deeper-optimisation-references}
+
+\textbf{Nocedal \& Wright --- \emph{Numerical Optimization}}
+
+Use when a deeper treatment of line search, Newton/quasi-Newton methods,
+convergence or numerical optimisation is useful.
+
+\textbf{Boyd \& Vandenberghe --- \emph{Convex Optimization}}
+
+Use when a deeper treatment of convexity, duality, KKT conditions or
+constrained convex optimisation is useful.
+
+These are \textbf{references}, not the main weekly spine.
+
+Use the \textbf{SciPy optimisation documentation} and \textbf{CVXPY
+documentation} throughout.
+
+\section{Practical machine-learning
+implementation}\label{practical-machine-learning-implementation}
+
+Primary implementation references:
+
+\begin{itemize}
+\tightlist
+\item
+  NumPy documentation;
+\item
+  pandas documentation;
+\item
+  matplotlib documentation;
+\item
+  scikit-learn documentation;
+\item
+  SciPy documentation;
+\item
+  PyTorch documentation.
+\end{itemize}
+
+Begin small PyTorch comparisons in Weeks 3--4; do not wait until the
+dedicated deep-learning phase. Weeks 18--21 introduce the main concepts,
+and Units 29--36 develop PyTorch fluency more deeply.
+
+\textbf{Optional companion:} Raschka, Liu \& Mirjalili --- \emph{Machine
+Learning with PyTorch and Scikit-Learn}.
+
+Use it only when a fuller worked implementation would help.
+
+\section{Deep learning}\label{deep-learning}
+
+\textbf{Simon Prince --- \emph{Understanding Deep Learning}}
+
+Main conceptual deep-learning text.
+
+Use the \textbf{official PyTorch tutorials} as the main implementation
+resource.
+
+PyTorch is the first deep-learning framework. JAX comes later, after
+training loops, autograd and evaluation are no longer novel.
+
+\section{Course and lecture
+companions}\label{course-and-lecture-companions}
+
+These are selective companions, not additional courses to complete in
+full.
+
+\textbf{UC Berkeley CS 189/289A, Spring 2026 --- primary recorded ML
+course}
+
+Use the public Spring 2026 schedule as the main coherent course through
+the essential ML core. Follow Lectures 2--20, the corresponding
+discussion worksheets/walkthroughs and Homework 1--3 where accessible.
+This covers data tools, probability, Gaussian models, regression,
+classification, optimisation, neural networks, backpropagation and CNNs.
+Stop before the transformer/LLM/agent block unless it becomes relevant.
+
+The course does not replace the scientific-Python foundation, deeper
+statistical modelling, inverse-problems work, JAX or the capstone. There
+is also no external grading/autograder, and some linked coding
+environments may require an account. When a Berkeley exercise is
+inaccessible or lacks a usable solution, substitute a matching public
+CS229 problem or an implementation-bank exercise.
+
+\textbf{Stanford CS229 --- Andrew Ng / Anand Avati; theory and exercise
+fallback}
+
+Use its public notes and selected archived problem sets for regression,
+classification, kernels, learning theory, clustering, EM and PCA when
+they add mathematical depth or replace an inaccessible Berkeley
+exercise. Do not try to follow CS189 and CS229 in parallel.
+
+\textbf{Cornell CS4780 --- Kilian Weinberger}
+
+Use selectively when a second explanation or a different set of
+exercises is useful, especially for regularised linear models, kernels,
+boosting, online learning and deep networks. Do not duplicate CS229
+systematically.
+
+\textbf{Gilbert Strang --- MIT 18.065 / \emph{Linear Algebra and
+Learning from Data}}
+
+Use selectively for SVD, low-rank approximation, least squares,
+covariance/PCA and the linear-algebra structure behind optimisation and
+neural networks. This is a targeted refresher, not introductory linear
+algebra.
+
+\textbf{Brunton \& Kutz --- \emph{Data-Driven Science and Engineering}}
+remains the main applied-mathematics-to-ML bridge. Use its lectures,
+exercises, data and code to connect mathematical objects to computation.
+
+The other names discussed are deliberately not separate core strands:
+Patrick Winston is mainly useful for classical-AI perspective, Bing
+Brunton for a computational-neuroscience direction, and Rich Radke for
+image/signal-processing depth. Use Radke selectively if the capstone
+becomes an imaging inverse problem; otherwise these resources would
+broaden the programme without advancing its central goal.
+
+\section{Recorded lectures --- selective
+route}\label{recorded-lectures-selective-route}
+
+The recordings are companions to the coding work, not additional courses
+to watch from beginning to end. Normally watch at most one or two
+relevant lectures in a study unit, then derive or code the idea.
+
+\subsection{Core recordings}\label{core-recordings}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Inria scikit-learn MOOC:}
+  \href{https://www.youtube.com/playlist?list=PL2okA_2qDJ-m44KooOI7x8tu85wr4ez4f}{official
+  video playlist}, paired with the
+  \href{https://inria.github.io/scikit-learn-mooc/}{executable course}.
+  Use selected videos in Weeks 8--13.
+\item
+  \textbf{UC Berkeley CS 189/289A, Spring 2026:}
+  \href{https://eecs189.org/sp26/}{official schedule with public lecture
+  videos, discussions and assignments}. This is the default recorded ML
+  spine. Follow Lectures 2--20 and the matching essential exercises;
+  stop before the transformer/LLM/agent block.
+\item
+  \textbf{Stanford CS229 fallback:} if a Berkeley topic or assignment is
+  inaccessible, use
+  \href{https://www.youtube.com/playlist?list=PLoROMvodv4rNH7qL6-efu_q2_bPuy0adh}{Anand
+  Avati's Summer 2019 recordings},
+  \href{https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU}{Andrew
+  Ng's Autumn 2018 recordings}, or the
+  \href{https://cs229.stanford.edu/summer2020/}{public Summer 2020 notes
+  and problem sets}. Do not duplicate the full courses.
+\item
+  \textbf{Gilbert Strang, MIT 18.065:}
+  \href{https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/video_galleries/video-lectures/}{complete
+  MIT OpenCourseWare video gallery}. Prioritise SVD/low rank, least
+  squares, optimisation and backpropagation lectures when they match
+  Weeks 1--6, 16, 18--19 or Unit 25.
+\item
+  \textbf{Brunton \& Kutz, \emph{Data-Driven Science and Engineering}:}
+  \href{https://www.databookuw.com/}{chapter-organised lecture site}.
+  Use only the SVD, sparsity, regression, neural-network and
+  dynamical-systems recordings required by the corresponding units.
+\item
+  \textbf{Official PyTorch beginner series:}
+  \href{https://docs.pytorch.org/tutorials/beginner/intro.html}{videos
+  with matching runnable tutorials}. Use in Weeks 18--20 and Units
+  29--33.
+\end{itemize}
+
+\subsection{Optional recordings}\label{optional-recordings}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kilian Weinberger, Cornell CS4780:}
+  \href{https://www.youtube.com/playlist?list=PLl8OlHZGYOQ7bkVbuRthEsaLr7bONzbXS}{Fall
+  2018 playlist} with
+  \href{https://www.cs.cornell.edu/courses/cs4780/2018fa/lectures/}{lecture
+  notes}. Use only when CS229's explanation or exercises are
+  insufficient.
+\item
+  \textbf{Patrick Winston, MIT 6.034:}
+  \href{https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-videos/}{MIT
+  OpenCourseWare lecture videos}. This is intellectual enrichment in
+  classical AI, not part of the essential ML path.
+\end{itemize}
+
+The \textbf{Scientific Python Lectures} are primarily written,
+executable teaching material rather than a recording series. Use them at
+the keyboard; do not replace them with passive video consumption.
+
+\section{Learning theory}\label{learning-theory}
+
+Use selected CS229 learning-theory notes or selected parts of:
+
+\textbf{Shalev-Shwartz \& Ben-David --- \emph{Understanding Machine
+Learning}}
+
+Only the core ideas are required. Week 15 is an orientation week, not a
+proof-heavy learning-theory course.
+
+\section{SQL}\label{sql}
+
+Use one short interactive resource such as \textbf{SQLBolt}.
+
+Learn only:
+
+\begin{itemize}
+\tightlist
+\item
+  SELECT / WHERE;
+\item
+  GROUP BY;
+\item
+  JOIN;
+\item
+  subqueries;
+\item
+  window functions.
+\end{itemize}
+
+\section{Optional conceptual reading}\label{optional-conceptual-reading}
+
+These are not scheduled requirements. Read them when I want something
+lighter that improves the conceptual map:
+
+\begin{itemize}
+\tightlist
+\item
+  Efron \& Hastie --- \emph{Computer Age Statistical Inference};
+\item
+  Ananthaswamy --- \emph{Why Machines Learn};
+\item
+  \emph{How to Talk to AI} and other current, accessible books in the
+  same spirit;
+\item
+  Fleuret --- \emph{The Little Book of Deep Learning};
+\item
+  Narayanan \& Kapoor --- \emph{AI Snake Oil};
+\item
+  Huyen --- \emph{AI Engineering}, selectively for the current systems
+  landscape;
+\item
+  Pearl \& Mackenzie --- \emph{The Book of Why}.
+\end{itemize}
+
+Keep this as a light, current-AI strand: roughly 20--30 minutes once or
+twice a week, or an occasional weekend chapter. Its purpose is
+intellectual orientation and motivation. Do not let it displace coding,
+derivations or experiments, and do not turn it into another syllabus.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Reference only}\label{reference-only}
+
+Useful when a particular problem requires them, but not part of the core
+reading schedule:
+
+\begin{itemize}
+\tightlist
+\item
+  McKinney --- \emph{Python for Data Analysis};
+\item
+  Harrell --- \emph{Regression Modeling Strategies};
+\item
+  Gelman et al.~--- \emph{Bayesian Data Analysis};
+\item
+  Hyndman \& Athanasopoulos --- \emph{Forecasting: Principles and
+  Practice};
+\item
+  Huyen --- \emph{Designing Machine Learning Systems};
+\item
+  Hastie, Tibshirani \& Friedman --- \emph{The Elements of Statistical
+  Learning};
+\item
+  Hansen --- \emph{Discrete Inverse Problems: Insight and Algorithms};
+\item
+  Sanz-Alonso, Stuart \& Taeb --- \emph{Inverse Problems and Data
+  Assimilation};
+\item
+  Wainwright --- \emph{High-Dimensional Statistics}.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Programme architecture and recurring
+strands}\label{programme-architecture-and-recurring-strands}
+
+The programme has two layers:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Units 1--24 --- core foundation:} scientific Python,
+  optimisation, statistics, classical ML, deep learning, probabilistic
+  ML and inverse problems, with an optional generative-model survey. The
+  existing material in these units remains substantive and should be
+  completed rather than rushed.
+\item
+  \textbf{Later units --- consolidation and production:} an explicit
+  applied-mathematics-to-ML bridge, deeper PyTorch, later JAX, and one
+  substantial scientific-ML/inverse-problems project. Their current
+  numbering ends at 52 for navigation only; it does not imply 52
+  calendar weeks.
+\end{enumerate}
+
+\section{Essential-path rule}\label{essential-path-rule}
+
+The core is deliberately narrow:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  scientific Python and reproducible numerical work;
+\item
+  numerical linear algebra and optimisation;
+\item
+  statistical modelling, uncertainty and evaluation;
+\item
+  classical supervised and unsupervised ML;
+\item
+  PyTorch, autodiff, training loops, MLPs and CNNs;
+\item
+  inverse problems and the classical-to-learned bridge;
+\item
+  later, a small amount of JAX for differentiable scientific computing;
+\item
+  one substantial scientific-ML/inverse-problems project.
+\end{enumerate}
+
+Everything else is subordinate to that path. Attention/transformers
+require only enough familiarity to understand current ML vocabulary.
+Generative models, neural operators, physics-informed methods and
+advanced learned priors are \textbf{optional orientations} unless the
+capstone or a concrete research/job requirement needs them. Optional
+units do not block progression and should not be studied merely because
+they are fashionable.
+
+Four strands run throughout the programme.
+
+\section{1. Purposeful Python
+practice}\label{purposeful-python-practice}
+
+Aim for several coding sessions each week, not one large monthly burst.
+Maintain an implementation ladder:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{linear algebra and simulation}
+\NormalTok{→ optimisation algorithms}
+\NormalTok{→ statistical estimators}
+\NormalTok{→ scikit{-}learn pipelines}
+\NormalTok{→ PyTorch models and training loops}
+\NormalTok{→ differentiable scientific computing in JAX}
+\NormalTok{→ substantial scientific{-}ML project}
+\end{Highlighting}
+\end{Shaded}
+
+Maintain a small \textbf{implementation bank} containing tested versions
+of the core methods. Revisit and improve old code when later concepts
+expose weaknesses; do not repeatedly start unrelated toy repositories.
+
+\subsection{Python sufficiency gates}\label{python-sufficiency-gates}
+
+There is enough Python only if the plan produces independent coding
+ability. Before beginning the capstone, I should be able to:
+
+\begin{itemize}
+\tightlist
+\item
+  start a clean repository and environment without a tutorial;
+\item
+  translate an objective, gradient or numerical iteration into array
+  code;
+\item
+  use NumPy broadcasting and linear algebra confidently;
+\item
+  diagnose shapes, dtypes, conditioning and numerical instability;
+\item
+  write functions/modules and basic \texttt{pytest} tests rather than
+  relying only on notebook state;
+\item
+  implement and compare linear/logistic regression, gradient methods,
+  proximal methods, PCA, clustering and a small neural network;
+\item
+  build a leakage-safe scikit-learn pipeline;
+\item
+  write a PyTorch \texttt{Dataset}, model and training/validation loop
+  from a blank file;
+\item
+  validate gradients and compare my implementation with trusted
+  libraries;
+\item
+  profile a bottleneck, vectorise sensible code and reproduce an
+  experiment from a clean run.
+\end{itemize}
+
+If these are not yet routine, pause the content sequence and repeat
+purposeful exercises. Do not solve a Python-fluency problem by adding
+more reading.
+
+\section{2. Applied mathematics → ML
+bridge}\label{applied-mathematics-ml-bridge}
+
+For each major method, explicitly record:
+
+\begin{itemize}
+\tightlist
+\item
+  the mathematical object and assumptions;
+\item
+  the finite-dimensional representation and data structures;
+\item
+  the objective or likelihood;
+\item
+  the numerical algorithm;
+\item
+  the library implementation;
+\item
+  the failure mode revealed by an experiment.
+\end{itemize}
+
+The recurring bridge topics are SVD/low rank, regularisation, sparse
+recovery, inverse problems, dynamical systems, automatic
+differentiation, optimisation dynamics and uncertainty.
+
+\section{3. Research and community
+interaction}\label{research-and-community-interaction}
+
+Do not wait until the end of the programme to join the community.
+
+\begin{itemize}
+\tightlist
+\item
+  Attend roughly \textbf{one seminar, meetup, reading group or research
+  talk every two weeks} when practical.
+\item
+  Ask or write down one serious question after each event.
+\item
+  Have roughly \textbf{one research/practitioner conversation per month}
+  with someone working in ML, scientific ML, optimisation, inverse
+  problems or an adjacent area.
+\item
+  From Month 4 onward, show work in progress occasionally: a notebook,
+  short write-up, result, question or repository---not a generic request
+  for advice.
+\item
+  In the project phase, seek at least two rounds of external feedback
+  before declaring the project finished.
+\end{itemize}
+
+Record only the useful outcome and next action in the learning log.
+Networking activity is not a substitute for technical work.
+
+\section{4. Light current-AI reading}\label{light-current-ai-reading}
+
+Keep one accessible book in progress alongside the technical
+programme---for example \emph{Why Machines Learn}, \emph{How to Talk to
+AI}, \emph{The Little Book of Deep Learning}, \emph{AI Snake Oil} or
+selected parts of \emph{AI Engineering}. Write a short reflection only
+when an idea changes the technical roadmap or raises a worthwhile
+question.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 1 --- Scientific Python, data and numerical
+optimisation}\label{phase-1-scientific-python-data-and-numerical-optimisation}
+
+\section{Week 1 --- NumPy, scientific Python and basic project
+hygiene}\label{week-1-numpy-scientific-python-and-basic-project-hygiene}
+
+\subsection{Read}\label{read}
+
+\begin{itemize}
+\tightlist
+\item
+  Scientific Python Lectures: introductory Python, NumPy and plotting
+  sections;
+\item
+  NumPy Quickstart;
+\item
+  matplotlib introductory material;
+\item
+  Python packaging/environment material only as needed.
+\end{itemize}
+
+\subsection{Learn}\label{learn}
+
+\begin{itemize}
+\tightlist
+\item
+  arrays and shapes;
+\item
+  indexing and slicing;
+\item
+  broadcasting;
+\item
+  vectorisation;
+\item
+  random sampling;
+\item
+  basic linear algebra;
+\item
+  numerical precision;
+\item
+  plotting;
+\item
+  functions and modules.
+\end{itemize}
+
+Also make sure I can:
+
+\begin{itemize}
+\tightlist
+\item
+  create and activate a Python environment;
+\item
+  install packages;
+\item
+  use Git for commit / branch / push;
+\item
+  write a very small \texttt{pytest} test.
+\end{itemize}
+
+Do not spend substantial time on Python language features unrelated to
+scientific computation.
+
+\subsection{Code}\label{code}
+
+Implement:
+
+\begin{itemize}
+\tightlist
+\item
+  sample mean and covariance;
+\item
+  Gaussian simulation;
+\item
+  Monte Carlo integration;
+\item
+  least-squares regression;
+\item
+  simple numerical experiments.
+\end{itemize}
+
+For example,
+
+\[
+\hat\beta
+=
+\arg\min_\beta \|X\beta-y\|_2^2.
+\]
+
+\subsection{Problems}\label{problems}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain broadcasting for several array shapes.
+\item
+  Explain why vectorised code is usually preferable to Python loops.
+\item
+  Derive the normal equations for least squares.
+\item
+  Check numerically what happens when the design matrix is poorly
+  conditioned.
+\end{itemize}
+
+\subsection{Output}\label{output}
+
+One notebook containing simulations, calculations and plots.
+
+Also save at least two reusable functions in a small module and test
+them. The purpose is to begin moving from notebook-only work toward
+maintainable scientific code.
+
+\subsection{Test}\label{test}
+
+By the end of the week I should be able to manipulate numerical data
+without constantly searching for basic Python syntax.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 2 --- pandas, exploratory data analysis and
+SQL}\label{week-2-pandas-exploratory-data-analysis-and-sql}
+
+\subsection{Read}\label{read-1}
+
+\begin{itemize}
+\tightlist
+\item
+  pandas Getting Started;
+\item
+  ISLP Ch. 2 selectively.
+\end{itemize}
+
+\subsection{Learn}\label{learn-1}
+
+\begin{itemize}
+\tightlist
+\item
+  loading CSV / tabular data;
+\item
+  indexing and filtering;
+\item
+  missing values;
+\item
+  grouping;
+\item
+  joins / merges;
+\item
+  categorical variables;
+\item
+  descriptive statistics;
+\item
+  plotting distributions;
+\item
+  correlations;
+\item
+  outliers;
+\item
+  basic exploratory data analysis.
+\end{itemize}
+
+\subsection{Code}\label{code-1}
+
+Choose one real dataset.
+
+Perform:
+
+\[
+\text{load}
+\rightarrow
+\text{clean}
+\rightarrow
+\text{explore}
+\rightarrow
+\text{visualise}
+\rightarrow
+\text{summarise}.
+\]
+
+\subsection{SQL}\label{sql-1}
+
+Learn:
+
+\begin{itemize}
+\tightlist
+\item
+  SELECT;
+\item
+  WHERE;
+\item
+  GROUP BY;
+\item
+  aggregate functions.
+\end{itemize}
+
+\subsection{Output}\label{output-1}
+
+A clean exploratory-data-analysis notebook.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 3 --- Optimisation from
+scratch}\label{week-3-optimisation-from-scratch}
+
+\subsection{Read}\label{read-2}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton --- \emph{Optimization}, Ch. 1--2 selectively.
+\end{itemize}
+
+Deeper reference when useful:
+
+\begin{itemize}
+\tightlist
+\item
+  Nocedal \& Wright, Ch. 2 and relevant parts of Ch. 3.
+\end{itemize}
+
+\subsection{Understand}\label{understand}
+
+Gradient descent:
+
+\[
+x_{k+1}=x_k-\alpha_k\nabla f(x_k).
+\]
+
+Newton:
+
+\[
+x_{k+1}
+=
+x_k-\nabla^2f(x_k)^{-1}\nabla f(x_k).
+\]
+
+Also understand:
+
+\begin{itemize}
+\tightlist
+\item
+  local versus global information;
+\item
+  fixed versus adaptive step sizes;
+\item
+  backtracking / Armijo line search;
+\item
+  conditioning and its effect on convergence;
+\item
+  why least squares is an optimisation problem.
+\end{itemize}
+
+\subsection{Implement myself}\label{implement-myself}
+
+\begin{itemize}
+\tightlist
+\item
+  gradient descent;
+\item
+  fixed learning rate;
+\item
+  backtracking line search;
+\item
+  Newton method;
+\item
+  finite-difference gradient checker.
+\end{itemize}
+
+After the NumPy implementation works, reproduce one quadratic objective
+in PyTorch and compare:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the gradient derived by hand;
+\item
+  the finite-difference gradient;
+\item
+  the gradient returned by \texttt{torch.autograd}.
+\end{enumerate}
+
+This is an early introduction to tensors and automatic differentiation,
+not yet a deep-learning week.
+
+\subsection{Test on}\label{test-on}
+
+\begin{itemize}
+\tightlist
+\item
+  quadratic functions;
+\item
+  ill-conditioned quadratics;
+\item
+  Rosenbrock function.
+\end{itemize}
+
+\subsection{Problems}\label{problems-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Derive the optimal fixed step for a quadratic when possible.
+\item
+  Explain the role of the Hessian in Newton's method.
+\item
+  Relate the condition number of a quadratic to gradient-descent
+  convergence.
+\item
+  Explain why a line search can be preferable to a fixed learning rate.
+\end{itemize}
+
+\subsection{Experiment}\label{experiment}
+
+Vary the condition number and plot:
+
+\begin{itemize}
+\tightlist
+\item
+  objective value;
+\item
+  gradient norm;
+\item
+  iterations.
+\end{itemize}
+
+\subsection{Output}\label{output-2}
+
+\texttt{optimisation-from-scratch.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 4 --- Quasi-Newton methods and practical numerical
+optimisation}\label{week-4-quasi-newton-methods-and-practical-numerical-optimisation}
+
+\subsection{Read}\label{read-3}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton --- \emph{Optimization}, selected gradient-based optimisation
+  material.
+\end{itemize}
+
+Deeper reference:
+
+\begin{itemize}
+\tightlist
+\item
+  Nocedal \& Wright, Ch. 6 selectively.
+\end{itemize}
+
+Also use:
+
+\begin{itemize}
+\tightlist
+\item
+  SciPy \texttt{optimize} documentation.
+\end{itemize}
+
+\subsection{Learn}\label{learn-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Newton versus quasi-Newton;
+\item
+  secant condition;
+\item
+  BFGS;
+\item
+  L-BFGS;
+\item
+  stopping criteria;
+\item
+  basic nonlinear constrained optimisation;
+\item
+  how numerical optimisation appears inside statistical estimation.
+\end{itemize}
+
+I do not need to implement a production-quality BFGS solver from
+scratch.
+
+\subsection{Code}\label{code-2}
+
+Use SciPy to solve several optimisation problems.
+
+Compare:
+
+\begin{itemize}
+\tightlist
+\item
+  my gradient descent;
+\item
+  my Newton implementation;
+\item
+  BFGS;
+\item
+  L-BFGS.
+\end{itemize}
+
+\subsection{Main exercise}\label{main-exercise}
+
+Solve regularised logistic regression:
+
+\[
+\min_w
+-\sum_i
+\left[
+y_i\log p_i+(1-y_i)\log(1-p_i)
+\right]
++
+\lambda\|w\|_2^2.
+\]
+
+Solve using:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  my optimisation code;
+\item
+  SciPy;
+\item
+  scikit-learn.
+\item
+  PyTorch autograd with a small explicit optimisation loop.
+\end{enumerate}
+
+\subsection{SQL}\label{sql-2}
+
+Learn:
+
+\begin{itemize}
+\tightlist
+\item
+  JOIN;
+\item
+  basic subqueries.
+\end{itemize}
+
+\subsection{Output}\label{output-3}
+
+A short comparison explaining why the optimisation methods behave
+differently.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 2 --- Convex and structured
+optimisation}\label{phase-2-convex-and-structured-optimisation}
+
+\section{Week 5 --- Convexity, constraints, duality and
+KKT}\label{week-5-convexity-constraints-duality-and-kkt}
+
+\subsection{Read}\label{read-4}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton --- \emph{Optimization}, Ch. 1 and Ch. 6 selectively.
+\end{itemize}
+
+Deeper reference:
+
+\begin{itemize}
+\tightlist
+\item
+  Boyd \& Vandenberghe selectively on convex sets/functions, convex
+  programmes, duality and KKT.
+\end{itemize}
+
+\subsection{Learn}\label{learn-3}
+
+\begin{itemize}
+\tightlist
+\item
+  recognising convexity;
+\item
+  first-order convexity conditions;
+\item
+  strict / strong convexity;
+\item
+  linear and quadratic programmes;
+\item
+  constrained least squares;
+\item
+  regularised estimation;
+\item
+  Lagrangian duality;
+\item
+  weak and strong duality;
+\item
+  Slater's condition;
+\item
+  complementary slackness;
+\item
+  KKT conditions;
+\item
+  multipliers as sensitivity information.
+\end{itemize}
+
+For
+
+\[
+\min_x f(x)
+\quad
+\text{s.t.}
+\quad
+g_i(x)\le 0,
+\qquad
+h_j(x)=0,
+\]
+
+understand
+
+\[
+L(x,\lambda,\nu)
+=
+f(x)
++
+\sum_i \lambda_i g_i(x)
++
+\sum_j \nu_j h_j(x).
+\]
+
+\subsection{Code}\label{code-3}
+
+Use CVXPY to formulate and solve:
+
+\begin{itemize}
+\tightlist
+\item
+  least squares;
+\item
+  constrained least squares;
+\item
+  ridge regression;
+\item
+  a small linear programme;
+\item
+  a small quadratic programme.
+\end{itemize}
+
+Inspect dual variables for constrained examples.
+
+\subsection{Problems}\label{problems-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Prove convexity of several common losses and regularisers.
+\item
+  Determine whether given optimisation problems are convex.
+\item
+  Derive the dual and KKT conditions for several simple problems.
+\item
+  Interpret a multiplier as sensitivity information.
+\item
+  Compare analytic and CVXPY solutions where possible.
+\end{itemize}
+
+\subsection{Output}\label{output-4}
+
+\texttt{convex-duality-kkt.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 6 --- Proximal and stochastic
+optimisation}\label{week-6-proximal-and-stochastic-optimisation}
+
+\subsection{Read}\label{read-5}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton --- \emph{Optimization}, Ch. 5 selectively;
+\item
+  selected parts of Ch. 10 for stochastic optimisation and ML
+  connections.
+\end{itemize}
+
+Use a concise proximal-gradient reference when needed.
+
+\subsection{Learn}\label{learn-4}
+
+\begin{itemize}
+\tightlist
+\item
+  projected gradient;
+\item
+  proximal operators;
+\item
+  proximal gradient;
+\item
+  ISTA;
+\item
+  FISTA conceptually;
+\item
+  stochastic gradient;
+\item
+  mini-batch stochastic optimisation;
+\item
+  the distinction between smooth, nonsmooth and stochastic objectives.
+\end{itemize}
+
+For lasso,
+
+\[
+\min_\beta
+\frac12\|X\beta-y\|_2^2
++
+\lambda\|\beta\|_1,
+\]
+
+understand
+
+\[
+\beta^{k+1}
+=
+\operatorname{soft}_{\eta\lambda}
+\left(
+\beta^k-\eta X^\top(X\beta^k-y)
+\right).
+\]
+
+\subsection{Code}\label{code-4}
+
+Implement:
+
+\begin{itemize}
+\tightlist
+\item
+  projection onto a simple convex set;
+\item
+  proximal gradient for lasso;
+\item
+  SGD for a simple regression/classification problem.
+\end{itemize}
+
+Compare proximal gradient against a library implementation.
+
+\subsection{Problems}\label{problems-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Derive the proximal map of the \(\ell^1\) norm.
+\item
+  Explain why the lasso objective is not differentiable but remains
+  tractable.
+\item
+  Compare deterministic and stochastic gradients.
+\item
+  Explain what changes when gradients are estimated from mini-batches.
+\end{itemize}
+
+\subsection{Output}\label{output-5}
+
+\texttt{proximal-and-stochastic-optimisation.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 7 --- Statistical inference and
+uncertainty}\label{week-7-statistical-inference-and-uncertainty}
+
+\subsection{Read}\label{read-6}
+
+Primary conceptual companion:
+
+\begin{itemize}
+\tightlist
+\item
+  Spiegelhalter --- \emph{The Art of Statistics}, selected relevant
+  chapters.
+\end{itemize}
+
+Practical supplement:
+
+\begin{itemize}
+\tightlist
+\item
+  Bruce, Bruce \& Gedeck --- selected material on sampling, bootstrap,
+  confidence intervals, permutation tests and effect sizes.
+\end{itemize}
+
+Use simulation whenever possible rather than treating this as a
+formula-memorisation week.
+
+\subsection{Learn}\label{learn-5}
+
+\begin{itemize}
+\tightlist
+\item
+  population, sample, estimand and estimator;
+\item
+  sampling variability;
+\item
+  sampling distributions;
+\item
+  bias and variance of estimators;
+\item
+  standard errors;
+\item
+  confidence intervals;
+\item
+  bootstrap;
+\item
+  permutation tests;
+\item
+  null hypotheses and \(p\)-values;
+\item
+  statistical significance versus practical significance;
+\item
+  effect sizes;
+\item
+  multiple comparisons conceptually;
+\item
+  A/B-test logic at a basic level;
+\item
+  why uncertainty in a model-performance difference matters.
+\end{itemize}
+
+The objective is to understand \textbf{what repeated sampling is doing}
+and what inferential statements do and do not mean.
+
+Do not study hierarchical Bayes or MCMC here.
+
+\subsection{Code}\label{code-5}
+
+Use simulation and resampling to investigate:
+
+\begin{itemize}
+\tightlist
+\item
+  the sampling distribution of a mean or regression coefficient;
+\item
+  bias and variance of an estimator;
+\item
+  bootstrap confidence intervals;
+\item
+  differences between groups;
+\item
+  permutation testing;
+\item
+  uncertainty in a model-performance difference.
+\end{itemize}
+
+\subsection{Problems}\label{problems-4}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain what a confidence interval does and does not mean.
+\item
+  Explain the logic of a permutation test.
+\item
+  Distinguish statistical significance from practical relevance.
+\item
+  Construct an example where a tiny effect is statistically significant.
+\item
+  Explain why repeated model comparison can create false discoveries.
+\item
+  Explain why a point estimate without an uncertainty assessment can be
+  misleading.
+\end{itemize}
+
+\subsection{Output}\label{output-6}
+
+\texttt{statistical-inference-and-uncertainty.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 3 --- Statistical learning
+core}\label{phase-3-statistical-learning-core}
+
+\section{Week 8 --- Linear regression and statistical
+modelling}\label{week-8-linear-regression-and-statistical-modelling}
+
+\subsection{Read}\label{read-7}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  ISLP Ch. 2--3.
+\end{itemize}
+
+Companions:
+
+\begin{itemize}
+\tightlist
+\item
+  Gelman, Hill \& Vehtari selectively;
+\item
+  Brunton --- \emph{Optimization}, Ch. 4 selectively for the
+  least-squares/optimisation viewpoint.
+\end{itemize}
+
+\subsection{Understand}\label{understand-1}
+
+\begin{itemize}
+\tightlist
+\item
+  prediction versus inference;
+\item
+  description versus explanation;
+\item
+  training versus test error;
+\item
+  bias--variance;
+\item
+  least squares;
+\item
+  probabilistic interpretation;
+\item
+  maximum likelihood;
+\item
+  interactions;
+\item
+  nonlinear basis expansions;
+\item
+  transformations;
+\item
+  residual diagnostics;
+\item
+  heteroskedasticity;
+\item
+  influential observations and leverage conceptually;
+\item
+  model misspecification;
+\item
+  what assumptions are structural and what assumptions are merely
+  convenient.
+\end{itemize}
+
+\subsection{Bayesian companion}\label{bayesian-companion}
+
+Introduce Bayes using the regression setting already understood.
+
+Understand
+
+\[
+p(\theta\mid y)
+\propto
+p(y\mid\theta)p(\theta),
+\]
+
+and distinguish:
+
+\begin{itemize}
+\tightlist
+\item
+  likelihood;
+\item
+  prior;
+\item
+  posterior;
+\item
+  posterior predictive distribution.
+\end{itemize}
+
+For Gaussian linear regression, understand conceptually how a Gaussian
+prior on the coefficients relates to regularisation.
+
+Do not study general Bayesian computation yet.
+
+\subsection{Code}\label{code-6}
+
+Fit regression using:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  linear algebra;
+\item
+  numerical optimisation;
+\item
+  scikit-learn.
+\end{enumerate}
+
+Use simulated data where the true model is known.
+
+Always establish a trivial baseline before fitting the interesting
+model.
+
+\subsection{Experiment}\label{experiment-1}
+
+Vary:
+
+\begin{itemize}
+\tightlist
+\item
+  noise;
+\item
+  number of predictors;
+\item
+  model complexity;
+\item
+  degree of misspecification.
+\end{itemize}
+
+\subsection{Problems}\label{problems-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Derive OLS.
+\item
+  Derive OLS as Gaussian maximum likelihood.
+\item
+  Analyse bias/variance in a simple example.
+\item
+  Explain what residual diagnostics can and cannot show.
+\item
+  Construct an example where a linear mean model is reasonable but
+  constant variance is not.
+\item
+  Explain how an interaction changes the interpretation of a regression
+  coefficient.
+\end{itemize}
+
+\subsection{Output}\label{output-7}
+
+One notebook plus a concise concept note on bias--variance.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 9 --- Classification, GLMs and generative versus
+discriminative
+models}\label{week-9-classification-glms-and-generative-versus-discriminative-models}
+
+\subsection{Read}\label{read-8}
+
+\begin{itemize}
+\tightlist
+\item
+  ISLP Ch. 4;
+\item
+  selected material on exponential families / GLMs.
+\end{itemize}
+
+\subsection{Learn}\label{learn-6}
+
+\begin{itemize}
+\tightlist
+\item
+  logistic regression;
+\item
+  log-odds;
+\item
+  maximum likelihood;
+\item
+  exponential-family / GLM idea;
+\item
+  link functions;
+\item
+  binomial models;
+\item
+  Poisson models for counts;
+\item
+  offsets conceptually;
+\item
+  overdispersion conceptually;
+\item
+  softmax regression conceptually;
+\item
+  Bayes classifier;
+\item
+  LDA;
+\item
+  QDA;
+\item
+  Naive Bayes conceptually;
+\item
+  discriminative versus generative modelling.
+\end{itemize}
+
+The modelling question is not only ``which algorithm should I fit?'' but
+also:
+
+\begin{itemize}
+\tightlist
+\item
+  what is random?
+\item
+  what is conditioned on?
+\item
+  what likelihood is plausible for the outcome?
+\item
+  what does the link function mean?
+\item
+  are observations plausibly independent?
+\end{itemize}
+
+Understand the distinction between
+
+\[
+p(y\mid x)
+\]
+
+and modelling
+
+\[
+p(x\mid y)p(y).
+\]
+
+\subsection{Classification metrics}\label{classification-metrics}
+
+Understand what is measured by:
+
+\begin{itemize}
+\tightlist
+\item
+  accuracy;
+\item
+  precision;
+\item
+  recall / sensitivity;
+\item
+  specificity;
+\item
+  ROC-AUC;
+\item
+  PR-AUC;
+\item
+  log loss.
+\end{itemize}
+
+Understand why class imbalance and asymmetric costs can make accuracy a
+poor objective, and why a decision threshold is not automatically
+\(0.5\).
+
+\subsection{Bayesian companion}\label{bayesian-companion-1}
+
+Use one small model to make Bayesian updating concrete:
+
+\[
+Y\mid\theta\sim\operatorname{Binomial}(n,\theta),
+\qquad
+\theta\sim\operatorname{Beta}(a,b).
+\]
+
+Then
+
+\[
+\theta\mid Y
+\sim
+\operatorname{Beta}(a+Y,b+n-Y).
+\]
+
+The point is not to memorise conjugate families. Understand:
+
+\begin{itemize}
+\tightlist
+\item
+  what information is encoded in the prior;
+\item
+  what information comes from the data;
+\item
+  how sample size changes their relative influence;
+\item
+  what a posterior interval means;
+\item
+  how to form a posterior predictive probability.
+\end{itemize}
+
+Introduce Bayesian logistic regression conceptually, but do not study
+MCMC here.
+
+\subsection{Code}\label{code-7}
+
+\begin{itemize}
+\tightlist
+\item
+  implement binary logistic regression with NumPy;
+\item
+  compare with scikit-learn;
+\item
+  fit LDA / QDA;
+\item
+  compare decision boundaries on synthetic data;
+\item
+  compare several classification metrics on an imbalanced example.
+\end{itemize}
+
+Always establish a simple baseline.
+
+\subsection{Problems}\label{problems-6}
+
+\begin{itemize}
+\tightlist
+\item
+  Derive the logistic log-likelihood.
+\item
+  Derive its gradient.
+\item
+  Write down a Poisson GLM and explain the role of the log link.
+\item
+  Give an example where overdispersion would make a plain Poisson model
+  questionable.
+\item
+  Explain why Gaussian class-conditional models yield linear or
+  quadratic boundaries.
+\item
+  Explain the modelling assumptions behind LDA and QDA.
+\item
+  Give an example where ROC-AUC and operational usefulness tell
+  different stories.
+\end{itemize}
+
+\subsection{Output}\label{output-8}
+
+A classification notebook with proper evaluation.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 10 --- Validation, regularisation, calibration and
+leakage}\label{week-10-validation-regularisation-calibration-and-leakage}
+
+\subsection{Read}\label{read-9}
+
+ISLP:
+
+\begin{itemize}
+\tightlist
+\item
+  Ch. 5;
+\item
+  Ch. 6.
+\end{itemize}
+
+\subsection{Learn carefully}\label{learn-carefully}
+
+\begin{itemize}
+\tightlist
+\item
+  train / validation / test;
+\item
+  cross-validation;
+\item
+  bootstrap intuition;
+\item
+  ridge;
+\item
+  lasso;
+\item
+  elastic net conceptually;
+\item
+  hyperparameters;
+\item
+  model selection;
+\item
+  preprocessing pipelines;
+\item
+  data leakage;
+\item
+  nested cross-validation conceptually;
+\item
+  probability calibration;
+\item
+  proper scoring rules at a basic level;
+\item
+  sensitivity analysis;
+\item
+  comparing a richer model against a simpler baseline;
+\item
+  distinguishing in-sample fit from out-of-sample performance;
+\item
+  recognising when several reasonable modelling choices give materially
+  different conclusions.
+\end{itemize}
+
+\subsection{Metrics}\label{metrics}
+
+For regression, understand:
+
+\begin{itemize}
+\tightlist
+\item
+  MAE;
+\item
+  MSE / RMSE;
+\item
+  \(R^2\);
+\item
+  why the metric should reflect the actual loss or scientific question.
+\end{itemize}
+
+For probabilistic classification, understand:
+
+\begin{itemize}
+\tightlist
+\item
+  calibration curves;
+\item
+  log loss;
+\item
+  Brier score;
+\item
+  threshold-dependent versus threshold-free metrics.
+\end{itemize}
+
+\subsection{Code}\label{code-8}
+
+Compare:
+
+\[
+\text{OLS}
+\quad\text{vs}\quad
+\text{ridge}
+\quad\text{vs}\quad
+\text{lasso}.
+\]
+
+Use scikit-learn pipelines.
+
+For classification compare:
+
+\begin{itemize}
+\tightlist
+\item
+  a trivial baseline;
+\item
+  raw predicted probabilities;
+\item
+  calibration curve;
+\item
+  log loss;
+\item
+  Brier score;
+\item
+  threshold-dependent metrics.
+\end{itemize}
+
+\subsection{Important}\label{important}
+
+Understand why this is wrong:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  preprocess the full dataset;
+\item
+  cross-validate afterwards.
+\end{enumerate}
+
+\subsection{SQL}\label{sql-3}
+
+Learn:
+
+\begin{itemize}
+\tightlist
+\item
+  window functions.
+\end{itemize}
+
+This completes the essential SQL syllabus.
+
+\subsection{Output}\label{output-9}
+
+A leakage-safe model-selection pipeline.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 11 --- Support vector machines and
+kernels}\label{week-11-support-vector-machines-and-kernels}
+
+\subsection{Learn}\label{learn-7}
+
+\begin{itemize}
+\tightlist
+\item
+  separating hyperplanes;
+\item
+  margin;
+\item
+  hard-margin SVM;
+\item
+  soft-margin SVM;
+\item
+  regularisation parameter \(C\);
+\item
+  primal and dual viewpoints;
+\item
+  support vectors;
+\item
+  kernel trick;
+\item
+  positive semidefinite kernels;
+\item
+  linear, polynomial and RBF kernels.
+\end{itemize}
+
+Understand
+
+\[
+K(x,x')
+=
+\langle\phi(x),\phi(x')\rangle
+\]
+
+as implicit feature-space computation.
+
+\subsection{Problems}\label{problems-7}
+
+\begin{itemize}
+\tightlist
+\item
+  derive the hard-margin SVM primal;
+\item
+  derive or carefully follow the dual derivation;
+\item
+  use complementary slackness to explain support vectors;
+\item
+  explain qualitatively how \(C\) changes the solution;
+\item
+  explain what changing the RBF bandwidth does.
+\end{itemize}
+
+\subsection{Code}\label{code-9}
+
+Use scikit-learn:
+
+\begin{itemize}
+\tightlist
+\item
+  linear SVM;
+\item
+  RBF SVM.
+\end{itemize}
+
+Visualise decision boundaries on synthetic 2D data.
+
+\subsection{Output}\label{output-10}
+
+\texttt{sVM-kernels.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 12 --- Trees, ensembles and
+boosting}\label{week-12-trees-ensembles-and-boosting}
+
+\subsection{Read}\label{read-10}
+
+ISLP Ch. 8.
+
+\subsection{Learn}\label{learn-8}
+
+\begin{itemize}
+\tightlist
+\item
+  recursive partitioning;
+\item
+  classification / regression trees;
+\item
+  impurity measures;
+\item
+  pruning conceptually;
+\item
+  bagging;
+\item
+  random forests;
+\item
+  gradient boosting;
+\item
+  XGBoost conceptually.
+\end{itemize}
+
+Do not implement a full random forest from scratch.
+
+\subsection{Code}\label{code-10}
+
+On one dataset compare:
+
+\begin{itemize}
+\tightlist
+\item
+  a trivial baseline;
+\item
+  linear/logistic baseline;
+\item
+  random forest;
+\item
+  gradient boosting.
+\end{itemize}
+
+Use the same cross-validation framework.
+
+\subsection{Ask}\label{ask}
+
+\begin{itemize}
+\tightlist
+\item
+  Is the improvement real?
+\item
+  How sensitive is it to the split?
+\item
+  Does the complex model actually help?
+\item
+  Is the model calibrated?
+\item
+  What trade-off is being made between interpretability and predictive
+  power?
+\end{itemize}
+
+\subsection{Output}\label{output-11}
+
+A clean model-comparison notebook.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 13 --- Integrated tabular data science and
+interpretation}\label{week-13-integrated-tabular-data-science-and-interpretation}
+
+This week still contains new learning; it is not merely portfolio
+polishing.
+
+\subsection{Learn}\label{learn-9}
+
+\begin{itemize}
+\tightlist
+\item
+  feature preprocessing in heterogeneous tabular data;
+\item
+  \texttt{ColumnTransformer};
+\item
+  missing-data strategies;
+\item
+  categorical encoding;
+\item
+  permutation importance;
+\item
+  partial dependence conceptually;
+\item
+  model diagnostics;
+\item
+  reproducible project structure;
+\item
+  basic testing of data / model code.
+\end{itemize}
+
+\subsection{Build}\label{build}
+
+Use one real dataset.
+
+Required workflow:
+
+\[
+\text{raw data}
+\rightarrow
+\text{cleaning}
+\rightarrow
+\text{EDA}
+\rightarrow
+\text{baseline}
+\rightarrow
+\text{pipeline}
+\rightarrow
+\text{CV}
+\rightarrow
+\text{final test}
+\rightarrow
+\text{interpretation}.
+\]
+
+Include:
+
+\begin{itemize}
+\tightlist
+\item
+  a simple baseline;
+\item
+  2--3 sensible models;
+\item
+  cross-validation;
+\item
+  held-out evaluation;
+\item
+  uncertainty across folds/splits;
+\item
+  calibration if probabilities are predicted;
+\item
+  model interpretation;
+\item
+  limitations.
+\end{itemize}
+
+\subsection{Project structure}\label{project-structure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{project/}
+\NormalTok{    README.md}
+\NormalTok{    data/}
+\NormalTok{    notebooks/}
+\NormalTok{    src/}
+\NormalTok{    tests/}
+\NormalTok{    results/}
+\end{Highlighting}
+\end{Shaded}
+
+Move reusable code out of notebooks.
+
+\subsection{Output}\label{output-12}
+
+One polished, reproducible data-science project.
+
+Do not create several portfolio projects.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 4 --- Bayesian modelling, statistical depth and
+unsupervised
+learning}\label{phase-4-bayesian-modelling-statistical-depth-and-unsupervised-learning}
+
+\section{Week 14 --- Bayesian modelling, partial pooling and model
+checking}\label{week-14-bayesian-modelling-partial-pooling-and-model-checking}
+
+\subsection{Read}\label{read-11}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  McElreath --- \emph{Statistical Rethinking}, selected material on
+  generative modelling, priors, posterior prediction and multilevel
+  models.
+\end{itemize}
+
+Companions:
+
+\begin{itemize}
+\tightlist
+\item
+  Gelman, Hill \& Vehtari --- selected sections on model checking and
+  partial pooling;
+\item
+  Brunton --- \emph{Optimization}, Ch. 7 selectively for the
+  optimisation/Bayesian bridge.
+\end{itemize}
+
+\subsection{Learn}\label{learn-10}
+
+\begin{itemize}
+\tightlist
+\item
+  generative modelling viewpoint;
+\item
+  prior, likelihood and posterior;
+\item
+  weakly informative priors;
+\item
+  prior predictive distributions;
+\item
+  posterior distributions;
+\item
+  posterior predictive distributions;
+\item
+  credible intervals;
+\item
+  MAP versus posterior mean versus full posterior;
+\item
+  posterior predictive checking;
+\item
+  simulation-based model checking;
+\item
+  hierarchical models;
+\item
+  complete pooling, no pooling and partial pooling;
+\item
+  shrinkage as information sharing across related groups;
+\item
+  why model checking is different from model selection;
+\item
+  MCMC at a high conceptual level: what posterior sampling is trying to
+  approximate.
+\end{itemize}
+
+The key modelling habit is:
+
+\begin{quote}
+Write down the data-generating story, simulate from the prior/model, fit
+the model, simulate from the fitted model, and ask whether it reproduces
+the features of the observed data that matter.
+\end{quote}
+
+\subsection{Code}\label{code-11}
+
+Use a modern Bayesian library such as PyMC or Stan for one small
+example.
+
+Prefer a hierarchical example with several groups and unequal sample
+sizes.
+
+Compare:
+
+\begin{itemize}
+\tightlist
+\item
+  separate group estimates;
+\item
+  complete pooling;
+\item
+  partial pooling.
+\end{itemize}
+
+Inspect:
+
+\begin{itemize}
+\tightlist
+\item
+  posterior summaries;
+\item
+  diagnostics at a basic level;
+\item
+  posterior predictive simulations.
+\end{itemize}
+
+\subsection{Problems}\label{problems-8}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain the difference between likelihood and posterior.
+\item
+  Explain the difference between a confidence interval and a credible
+  interval.
+\item
+  Explain prior predictive versus posterior predictive distributions.
+\item
+  Explain why a weakly informative prior can regularise an unstable
+  model.
+\item
+  Explain why partial pooling can outperform both complete pooling and
+  fully separate estimates.
+\item
+  Explain why posterior predictive checks do not prove that a model is
+  true.
+\item
+  Explain at a high level what posterior sampling is approximating.
+\end{itemize}
+
+\subsection{Output}\label{output-13}
+
+\texttt{bayesian-modelling-and-model-checking.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 15 --- Statistical learning theory:
+orientation}\label{week-15-statistical-learning-theory-orientation}
+
+This is an \textbf{orientation week}. Do not turn it into a proof-heavy
+learning-theory course.
+
+\subsection{Read}\label{read-12}
+
+Selected CS229 learning-theory notes or equivalent concise material.
+
+\subsection{Learn}\label{learn-11}
+
+\begin{itemize}
+\tightlist
+\item
+  empirical risk;
+\item
+  population risk;
+\item
+  generalisation;
+\item
+  hypothesis classes;
+\item
+  overfitting;
+\item
+  capacity;
+\item
+  concentration intuition;
+\item
+  VC dimension;
+\item
+  uniform convergence conceptually;
+\item
+  regularisation as capacity control;
+\item
+  train/test generalisation gap.
+\end{itemize}
+
+Core objects:
+
+\[
+\hat R(f)
+=
+\frac1n\sum_{i=1}^n
+\ell(f(x_i),y_i),
+\]
+
+and
+
+\[
+R(f)
+=
+\mathbb E[\ell(f(X),Y)].
+\]
+
+\subsection{Goal}\label{goal-1}
+
+Understand why empirical performance can tell us anything about unseen
+data.
+
+\subsection{Problems}\label{problems-9}
+
+Focus on reasoning rather than technical proof machinery. Do not spend
+the week proving general VC or uniform-convergence theorems:
+
+\begin{itemize}
+\tightlist
+\item
+  empirical versus population risk;
+\item
+  examples of high- and low-capacity classes;
+\item
+  simple VC-dimension examples;
+\item
+  why validation itself can be overfit.
+\end{itemize}
+
+\subsection{Output}\label{output-14}
+
+One concise concept note on generalisation.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 16 --- PCA, dimensionality reduction and
+clustering}\label{week-16-pca-dimensionality-reduction-and-clustering}
+
+\subsection{Read}\label{read-13}
+
+ISLP Ch. 12 selectively.
+
+\subsection{Learn}\label{learn-12}
+
+\begin{itemize}
+\tightlist
+\item
+  PCA;
+\item
+  SVD;
+\item
+  low-rank approximation;
+\item
+  explained variance;
+\item
+  scaling;
+\item
+  \(k\)-means;
+\item
+  hierarchical clustering;
+\item
+  distances;
+\item
+  limitations of unsupervised interpretation.
+\end{itemize}
+
+Understand PCA as both:
+
+\[
+\max_{\|v\|=1}
+\operatorname{Var}(Xv),
+\]
+
+and
+
+\[
+\min_{\operatorname{rank}(Y)\le k}
+\|X-Y\|_F^2.
+\]
+
+\subsection{Code}\label{code-12}
+
+Implement PCA via SVD.
+
+Compare with scikit-learn.
+
+Apply PCA and clustering to real data.
+
+\subsection{Experiment}\label{experiment-2}
+
+Change feature scaling and distance choices and observe how the solution
+changes.
+
+\subsection{Output}\label{output-15}
+
+A dimensionality-reduction / clustering notebook.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 17 --- Latent-variable models and
+EM}\label{week-17-latent-variable-models-and-em}
+
+\subsection{Read}\label{read-14}
+
+Murphy selectively.
+
+Use McElreath selectively if a more intuitive treatment of priors,
+posterior prediction, model checking or hierarchical modelling is
+useful.
+
+\subsection{Learn}\label{learn-13}
+
+\begin{itemize}
+\tightlist
+\item
+  latent variables;
+\item
+  Gaussian mixture models;
+\item
+  mixture likelihood;
+\item
+  posterior responsibilities;
+\item
+  expectation-maximisation;
+\item
+  factor analysis conceptually.
+\end{itemize}
+
+For a Gaussian mixture:
+
+\[
+p(x)
+=
+\sum_{k=1}^{K}
+\pi_k
+\mathcal N(x\mid \mu_k,\Sigma_k).
+\]
+
+Understand EM as alternating between:
+
+\begin{itemize}
+\tightlist
+\item
+  estimating latent responsibilities;
+\item
+  updating model parameters.
+\end{itemize}
+
+\subsection{Bayesian connection}\label{bayesian-connection}
+
+Interpret
+
+\[
+p(z_i=k\mid x_i,\theta)
+\]
+
+as a posterior probability for a latent variable.
+
+Understand the distinction between:
+
+\begin{itemize}
+\tightlist
+\item
+  EM, which usually estimates model parameters by optimisation;
+\item
+  full Bayesian modelling, which also places distributions on unknown
+  parameters and propagates that uncertainty.
+\end{itemize}
+
+Do not turn this week into Bayesian mixture modelling.
+
+\subsection{Code}\label{code-13}
+
+Implement the core E and M steps for a simple Gaussian mixture.
+
+Compare with scikit-learn's \texttt{GaussianMixture}.
+
+\subsection{Problems}\label{problems-10}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain why direct optimisation of the mixture likelihood is awkward.
+\item
+  Derive the responsibility formula.
+\item
+  Explain the difference between \(k\)-means and a Gaussian mixture
+  model.
+\item
+  Explain what makes a variable ``latent''.
+\end{itemize}
+
+\subsection{Output}\label{output-16}
+
+\texttt{gmm-em.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 5 --- Deep learning}\label{phase-5-deep-learning}
+
+\section{Week 18 --- Neural networks, backpropagation and
+PyTorch}\label{week-18-neural-networks-backpropagation-and-pytorch}
+
+\subsection{Read}\label{read-15}
+
+\begin{itemize}
+\tightlist
+\item
+  Prince selectively;
+\item
+  official PyTorch beginner tutorials;
+\item
+  Brunton --- \emph{Optimization}, Ch. 10 selectively for automatic
+  differentiation / backpropagation as optimisation infrastructure.
+\end{itemize}
+
+\subsection{Learn}\label{learn-14}
+
+\begin{itemize}
+\tightlist
+\item
+  MLPs;
+\item
+  affine layers;
+\item
+  activation functions;
+\item
+  losses;
+\item
+  computation graphs;
+\item
+  chain rule;
+\item
+  backpropagation;
+\item
+  reverse-mode automatic differentiation;
+\item
+  \texttt{Dataset};
+\item
+  \texttt{DataLoader};
+\item
+  \texttt{nn.Module};
+\item
+  training loops.
+\end{itemize}
+
+\subsection{First}\label{first}
+
+Implement a tiny neural network in NumPy.
+
+\subsection{Then}\label{then}
+
+Implement the same model in PyTorch.
+
+\subsection{Understand}\label{understand-2}
+
+What
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{loss.backward()}
+\end{Highlighting}
+\end{Shaded}
+
+actually computes.
+
+\subsection{Problems}\label{problems-11}
+
+\begin{itemize}
+\tightlist
+\item
+  derive backpropagation through a two-layer network;
+\item
+  explain reverse-mode AD;
+\item
+  distinguish parameters, activations and gradients.
+\end{itemize}
+
+\subsection{Output}\label{output-17}
+
+A small PyTorch regression or classification model.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 19 --- Optimising neural networks and
+generalisation}\label{week-19-optimising-neural-networks-and-generalisation}
+
+\subsection{Read}\label{read-16}
+
+\begin{itemize}
+\tightlist
+\item
+  Prince selectively on optimisation and regularisation;
+\item
+  Brunton --- \emph{Optimization}, Ch. 10 selectively.
+\end{itemize}
+
+\subsection{Learn}\label{learn-15}
+
+\begin{itemize}
+\tightlist
+\item
+  SGD;
+\item
+  mini-batch SGD;
+\item
+  momentum;
+\item
+  Adam;
+\item
+  initialization;
+\item
+  learning rates;
+\item
+  learning-rate schedules;
+\item
+  batch normalization;
+\item
+  weight decay;
+\item
+  dropout;
+\item
+  early stopping.
+\end{itemize}
+
+\subsection{Experiment}\label{experiment-3}
+
+Train the same model with:
+
+\begin{itemize}
+\tightlist
+\item
+  SGD;
+\item
+  SGD + momentum;
+\item
+  Adam.
+\end{itemize}
+
+Vary:
+
+\begin{itemize}
+\tightlist
+\item
+  learning rate;
+\item
+  batch size;
+\item
+  weight decay.
+\end{itemize}
+
+Plot:
+
+\[
+L(\theta_k)
+\]
+
+and validation performance.
+
+\subsection{Goal}\label{goal-2}
+
+Connect numerical optimisation to neural-network training instead of
+treating the optimiser as a black box.
+
+\subsection{Output}\label{output-18}
+
+One controlled neural-network optimisation experiment.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 20 --- Representation learning and convolutional
+networks}\label{week-20-representation-learning-and-convolutional-networks}
+
+\subsection{Learn}\label{learn-16}
+
+\begin{itemize}
+\tightlist
+\item
+  representation learning;
+\item
+  convolution;
+\item
+  kernels / filters;
+\item
+  channels;
+\item
+  receptive fields;
+\item
+  pooling;
+\item
+  residual connections conceptually;
+\item
+  transfer learning conceptually.
+\end{itemize}
+
+\subsection{Code}\label{code-14}
+
+Train a small CNN on a standard dataset.
+
+Do not optimise for benchmark performance.
+
+Understand the pipeline:
+
+\[
+\text{data}
+\rightarrow
+\text{representation}
+\rightarrow
+\text{network}
+\rightarrow
+\text{loss}
+\rightarrow
+\text{backprop}
+\rightarrow
+\text{validation}.
+\]
+
+\subsection{Output}\label{output-19}
+
+A CNN experiment with training and validation curves.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 21 --- Embeddings and attention: essential
+orientation}\label{week-21-embeddings-and-attention-essential-orientation}
+
+Keep this short. The required outcome is current-ML literacy and
+confidence with tensor dimensions, not transformer specialisation.
+
+\subsection{Read}\label{read-17}
+
+\begin{itemize}
+\tightlist
+\item
+  Prince selectively on attention / transformers;
+\item
+  a concise PyTorch transformer tutorial when useful.
+\end{itemize}
+
+\subsection{Learn}\label{learn-17}
+
+\begin{itemize}
+\tightlist
+\item
+  discrete tokens / categories as embeddings;
+\item
+  sequence representations;
+\item
+  why recurrence was historically used;
+\item
+  RNN/LSTM idea conceptually;
+\item
+  limitations of long-range recurrence;
+\item
+  queries, keys and values;
+\item
+  scaled dot-product self-attention;
+\item
+  multi-head attention;
+\item
+  positional information;
+\item
+  feed-forward blocks;
+\item
+  residual connections;
+\item
+  layer normalization;
+\item
+  encoder versus decoder;
+\item
+  causal masking;
+\item
+  pretraining and fine-tuning conceptually.
+\end{itemize}
+
+The objective is not to master RNNs or transformer variants. It is to
+understand the computational objects well enough to read a contemporary
+ML paper.
+
+\subsection{Understand}\label{understand-3}
+
+Scaled dot-product attention:
+
+\[
+\operatorname{Attention}(Q,K,V)
+=
+\operatorname{softmax}
+\left(
+\frac{QK^\top}{\sqrt{d_k}}
+\right)V.
+\]
+
+Understand the dimensions and interpretation of:
+
+\[
+Q,\quad K,\quad V.
+\]
+
+\subsection{Code}\label{code-15}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Implement a minimal attention operation in PyTorch.
+\item
+  \textbf{Optional:} use PyTorch components to construct or run one very
+  small transformer example if sequence models are relevant to a role or
+  project.
+\end{enumerate}
+
+Do not:
+
+\begin{itemize}
+\tightlist
+\item
+  train a large language model;
+\item
+  memorise transformer variants;
+\item
+  turn this into an LLM engineering project.
+\end{itemize}
+
+\subsection{Problems}\label{problems-12}
+
+\begin{itemize}
+\tightlist
+\item
+  trace tensor dimensions through one attention/transformer block;
+\item
+  explain causal masking;
+\item
+  explain why multi-head attention is useful conceptually;
+\item
+  distinguish training objective from architecture;
+\item
+  explain what positional information is doing.
+\end{itemize}
+
+\subsection{Output}\label{output-20}
+
+One concise attention notebook. The transformer extension is not
+required for the essential path.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 6 --- Probabilistic prediction, inverse problems and an
+optional generative
+survey}\label{phase-6-probabilistic-prediction-inverse-problems-and-an-optional-generative-survey}
+
+\section{Week 22 --- Bayesian linear regression and Gaussian
+processes}\label{week-22-bayesian-linear-regression-and-gaussian-processes}
+
+\subsection{Read}\label{read-18}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Murphy selectively.
+\end{itemize}
+
+Companions:
+
+\begin{itemize}
+\tightlist
+\item
+  McElreath when a more intuitive Bayesian treatment helps;
+\item
+  Brunton --- \emph{Optimization}, Ch. 7 selectively.
+\end{itemize}
+
+\subsection{Learn}\label{learn-18}
+
+\begin{itemize}
+\tightlist
+\item
+  Bayesian linear regression;
+\item
+  prior and posterior over parameters;
+\item
+  posterior predictive distribution;
+\item
+  Bayesian regularisation and its connection to penalised optimisation;
+\item
+  kernels as covariance functions;
+\item
+  Gaussian-process prior;
+\end{itemize}
+
+\[
+f\sim\mathcal{GP}(m,K);
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  conditioning a multivariate Gaussian;
+\item
+  GP regression;
+\item
+  predictive uncertainty;
+\item
+  relationship between kernels and Gaussian processes;
+\item
+  the relation between kernel methods from Week 11 and GP covariance
+  functions.
+\end{itemize}
+
+Bayesian workflow basics were already introduced in Week 14. Do not
+repeat a general Bayes course here.
+
+\subsection{Code}\label{code-16}
+
+\begin{itemize}
+\tightlist
+\item
+  implement a small Bayesian linear-regression example;
+\item
+  derive the Gaussian conditioning formula;
+\item
+  use a GP library for a small regression problem;
+\item
+  vary kernel hyperparameters and inspect the effect on predictions and
+  uncertainty.
+\end{itemize}
+
+\subsection{Problems}\label{problems-13}
+
+\begin{itemize}
+\tightlist
+\item
+  derive the posterior in Bayesian linear regression for a Gaussian
+  prior/noise model;
+\item
+  derive or carefully follow the GP predictive mean and covariance;
+\item
+  explain what the kernel controls;
+\item
+  explain the difference between parameter uncertainty and predictive
+  uncertainty;
+\item
+  explain how a Gaussian prior can act as regularisation;
+\item
+  connect an RBF kernel used in an SVM to an RBF covariance kernel used
+  in a GP.
+\end{itemize}
+
+\subsection{Output}\label{output-21}
+
+\texttt{bayesian-regression-and-gp.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Week 23 --- Inverse problems × machine
+learning}\label{week-23-inverse-problems-machine-learning}
+
+This is a bridge week between my existing inverse-problems background
+and the ML material in this programme.
+
+\subsection{Read}\label{read-19}
+
+Primary:
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton --- \emph{Optimization}, Ch. 8.
+\end{itemize}
+
+Companions, selectively:
+
+\begin{itemize}
+\tightlist
+\item
+  Sanz-Alonso, Stuart \& Taeb --- \emph{Inverse Problems and Data
+  Assimilation};
+\item
+  Brunton \& Kutz --- selected material on sparsity / compressed
+  sensing;
+\item
+  Hansen --- selected numerical inverse-problem material when useful.
+\end{itemize}
+
+\subsection{Learn}\label{learn-19}
+
+Start from
+
+\[
+y = A x + \varepsilon
+\]
+
+and connect the following viewpoints:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{classical regularisation} {[} \min\_x
+  \textbar Ax-y\textbar\_2\^{}2+\lambda R(x); {]}
+\item
+  \textbf{Tikhonov / quadratic priors};
+\item
+  \textbf{sparse regularisation} {[} R(x)=\textbar x\textbar\_1; {]}
+\item
+  \textbf{Bayesian inverse problems} {[}
+  p(x\mid y)\propto p(y\mid x)p(x); {]}
+\item
+  \textbf{MAP estimation as regularised optimisation};
+\item
+  \textbf{learned priors / learned regularisers}, conceptually;
+\item
+  \textbf{plug-and-play / denoiser-based methods}, conceptually;
+\item
+  \textbf{unrolled optimisation}, conceptually;
+\item
+  the distinction between a model-based inverse method and a purely
+  learned input-output reconstruction.
+\end{enumerate}
+
+The goal is not to master every learned inverse-problem method. It is to
+see exactly where modern ML can enter a mathematical inverse problem.
+
+\subsection{Code}\label{code-17}
+
+Use one small inverse problem, preferably deconvolution or image
+deblurring.
+
+Implement or compare:
+
+\begin{itemize}
+\tightlist
+\item
+  naive inversion where meaningful;
+\item
+  Tikhonov regularisation;
+\item
+  \(\ell^1\) / sparse regularisation;
+\item
+  a Bayesian/MAP interpretation of at least one of the above.
+\end{itemize}
+
+Then inspect one learned or unrolled reconstruction architecture at a
+conceptual/code-reading level.
+
+Optional if time permits:
+
+\begin{itemize}
+\tightlist
+\item
+  build a tiny unrolled gradient/proximal iteration with one or two
+  learned parameters.
+\end{itemize}
+
+\subsection{Experiment}\label{experiment-4}
+
+Vary:
+
+\begin{itemize}
+\tightlist
+\item
+  noise level;
+\item
+  regularisation parameter;
+\item
+  conditioning of the forward operator.
+\end{itemize}
+
+Compare:
+
+\begin{itemize}
+\tightlist
+\item
+  reconstruction error;
+\item
+  stability;
+\item
+  visual/structural behaviour where relevant.
+\end{itemize}
+
+\subsection{Problems}\label{problems-14}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain why the inverse problem is ill-conditioned or ill-posed.
+\item
+  Derive the Tikhonov solution in the linear-quadratic case.
+\item
+  Explain the connection between a quadratic penalty and a Gaussian
+  prior.
+\item
+  Explain how an \(\ell^1\) prior/penalty changes the preferred
+  solutions.
+\item
+  Explain what information a learned regulariser can introduce that is
+  not contained in the forward operator.
+\item
+  Explain one advantage and one danger of unrolling an optimisation
+  algorithm.
+\end{itemize}
+
+\subsection{Output}\label{output-22}
+
+\texttt{inverse-problems-and-ml.ipynb}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Optional Unit 24 --- Generative-modelling survey: latent
+variables, flows, diffusion and flow
+matching}\label{optional-unit-24-generative-modelling-survey-latent-variables-flows-diffusion-and-flow-matching}
+
+This is an \textbf{optional orientation}, not part of the essential
+path. Do it only if generative priors, optimal-transport connections or
+a concrete research direction make it useful. Otherwise read the short
+comparison at a conceptual level and continue to Phase 7.
+
+\subsection{Read}\label{read-20}
+
+Use Prince / Murphy selectively for the probabilistic background, then
+one concise modern tutorial or paper for flow matching if needed.
+
+\subsection{Learn}\label{learn-20}
+
+Understand the high-level distinctions between:
+
+\begin{itemize}
+\tightlist
+\item
+  autoencoders;
+\item
+  variational autoencoders;
+\item
+  autoregressive models conceptually;
+\item
+  normalising flows;
+\item
+  diffusion / score-based models;
+\item
+  flow matching.
+\end{itemize}
+
+For a VAE, understand the ELBO:
+
+\[
+\log p_\theta(x)
+\ge
+\mathbb E_{q_\phi(z\mid x)}
+[\log p_\theta(x\mid z)]
+-
+D_{\mathrm{KL}}
+\big(
+q_\phi(z\mid x)\|p(z)
+\big).
+\]
+
+For normalising flows, understand conceptually:
+
+\begin{itemize}
+\tightlist
+\item
+  invertible maps;
+\item
+  pushforwards;
+\item
+  change of variables;
+\item
+  Jacobian determinants.
+\end{itemize}
+
+For diffusion / score models, understand conceptually:
+
+\begin{itemize}
+\tightlist
+\item
+  forward noising;
+\item
+  learning to reverse the corruption;
+\item
+  score functions;
+\item
+  the relation between stochastic dynamics and generative modelling.
+\end{itemize}
+
+For flow matching, understand conceptually:
+
+\begin{itemize}
+\tightlist
+\item
+  a time-dependent velocity field;
+\item
+  transporting a simple reference distribution to a target distribution;
+\item
+  the ODE / continuity-equation viewpoint;
+\item
+  why this is especially close to optimal transport and dynamical
+  modelling.
+\end{itemize}
+
+\subsection{Optional code}\label{optional-code}
+
+Choose \textbf{one}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a small VAE in PyTorch; or
+\item
+  preferably, a toy 2D flow-matching example transporting a simple
+  distribution to a nontrivial target.
+\end{enumerate}
+
+Do not attempt a serious diffusion-model implementation in this core
+programme.
+
+\subsection{Problems}\label{problems-15}
+
+\begin{itemize}
+\tightlist
+\item
+  Explain the role of the latent variable in a VAE.
+\item
+  Explain why an invertible flow requires a change-of-variables
+  correction.
+\item
+  Explain at a high level what a score function represents.
+\item
+  Explain the difference between diffusion-style stochastic dynamics and
+  flow-matching ODE dynamics.
+\item
+  Identify the mathematical objects that connect flow matching to
+  transport / continuity equations.
+\end{itemize}
+
+\subsection{Goal}\label{goal-3}
+
+If I complete this optional unit, be able to recognise the major modern
+generative-model families and identify which mathematics would be needed
+to specialise further.
+
+\subsection{Output}\label{output-23}
+
+Optional: a short generative-model notebook plus a one-page comparison
+of VAE, flows, diffusion/score methods and flow matching.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 7 --- Applied-mathematics-to-ML
+consolidation}\label{phase-7-applied-mathematics-to-ml-consolidation}
+
+Units 25--28 consolidate the first half of the programme. They should
+reveal weak points, convert notebook knowledge into reusable code and
+make the bridge from applied mathematics to ML explicit. Do not add new
+topics merely to fill time.
+
+\section{Unit 25 --- Linear algebra for learning: SVD, conditioning and
+low
+rank}\label{unit-25-linear-algebra-for-learning-svd-conditioning-and-low-rank}
+
+\subsection{Read}\label{read-21}
+
+\begin{itemize}
+\tightlist
+\item
+  Strang, MIT 18.065 / \emph{Linear Algebra and Learning from Data},
+  selected material on least squares, SVD, low rank and covariance;
+\item
+  Brunton \& Kutz, corresponding SVD / low-rank sections.
+\end{itemize}
+
+\subsection{Code}\label{code-18}
+
+Build one notebook and one tested module that:
+
+\begin{itemize}
+\tightlist
+\item
+  compare normal equations, QR and SVD for least squares;
+\item
+  vary conditioning and measurement noise;
+\item
+  implement truncated SVD;
+\item
+  connect the SVD to PCA and low-rank approximation;
+\item
+  compare with NumPy / SciPy implementations.
+\end{itemize}
+
+\subsection{Output}\label{output-24}
+
+\texttt{linear-algebra-for-learning/} with tests, plots and a short note
+explaining when the mathematically equivalent formulations behave
+differently numerically.
+
+\section{Unit 26 --- Sparsity, data-driven models and dynamical
+systems}\label{unit-26-sparsity-data-driven-models-and-dynamical-systems}
+
+\subsection{Read}\label{read-22}
+
+\begin{itemize}
+\tightlist
+\item
+  Brunton \& Kutz selectively on sparse regression, compressed sensing,
+  DMD and data-driven dynamical systems;
+\item
+  revisit the proximal methods and inverse-problem material from Weeks 6
+  and 23.
+\end{itemize}
+
+\subsection{Code}\label{code-19}
+
+Choose one coherent experiment:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  sparse signal recovery with ISTA/FISTA and a library baseline; or
+\item
+  DMD on a simple dynamical system, including sensitivity to noise and
+  truncation.
+\end{enumerate}
+
+If time permits, add the other as a smaller exercise. The purpose is to
+see optimisation and linear algebra create a learned/data-driven model.
+
+\subsection{Output}\label{output-25}
+
+A reproducible experiment with a clearly stated data-generating process,
+metric, failure case and interpretation.
+
+\section{Unit 27 --- CS229 synthesis and alternative
+explanations}\label{unit-27-cs229-synthesis-and-alternative-explanations}
+
+\subsection{Read / solve}\label{read-solve}
+
+\begin{itemize}
+\tightlist
+\item
+  select one CS229 problem set or a coherent group of exercises spanning
+  supervised learning, kernels or latent-variable models;
+\item
+  use Weinberger's CS4780 material only for topics where a second
+  derivation or exercise adds something genuinely different.
+\end{itemize}
+
+\subsection{Code}\label{code-20}
+
+Choose two earlier methods and implement them again from a blank file
+without copying old code. Then compare the new version against:
+
+\begin{itemize}
+\tightlist
+\item
+  the original implementation;
+\item
+  a library implementation;
+\item
+  a deliberately difficult dataset or pathological parameter regime.
+\end{itemize}
+
+\subsection{Output}\label{output-26}
+
+A short ``what I can now derive and implement unaided'' audit. List
+specific weaknesses to repair; do not respond by adding another general
+textbook.
+
+\section{Unit 28 --- Scientific-Python software
+consolidation}\label{unit-28-scientific-python-software-consolidation}
+
+\subsection{Work}\label{work}
+
+Refactor the strongest implementations accumulated so far into a small,
+coherent package or collection:
+
+\begin{itemize}
+\tightlist
+\item
+  clear functions and interfaces;
+\item
+  shape/type expectations;
+\item
+  tests for known cases and gradients;
+\item
+  deterministic seeds where appropriate;
+\item
+  configuration separated from results;
+\item
+  concise READMEs;
+\item
+  environment/dependency file;
+\item
+  no hidden notebook state.
+\end{itemize}
+
+Profile one numerical bottleneck and improve it through vectorisation or
+a better algorithm. Do not pursue premature micro-optimisation.
+
+\subsection{Output}\label{output-27}
+
+Version \texttt{0.1} of the implementation bank plus a retrospective
+identifying the best candidate inverse problem for the capstone.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 8 --- PyTorch in depth}\label{phase-8-pytorch-in-depth}
+
+Units 29--36 turn early exposure and Weeks 18--21 into practical
+fluency. Reuse earlier mathematical problems so that framework learning
+does not obscure the science.
+
+\section{Unit 29 --- Autograd as computational
+mathematics}\label{unit-29-autograd-as-computational-mathematics}
+
+\subsection{Work}\label{work-1}
+
+\begin{itemize}
+\tightlist
+\item
+  trace computation graphs and leaf/non-leaf tensors;
+\item
+  compare forward calculations and gradients in NumPy and PyTorch;
+\item
+  use finite differences and directional derivatives to test gradients;
+\item
+  compute Jacobian-vector and vector-Jacobian products conceptually and
+  in code;
+\item
+  investigate one silent gradient error caused by detaching, mutation or
+  an incorrect reduction.
+\end{itemize}
+
+\subsection{Output}\label{output-28}
+
+An \texttt{autograd-lab} containing gradient tests for least squares,
+logistic regression and one nonlinear inverse objective.
+
+\section{Unit 30 --- Reliable training loops and experiment
+structure}\label{unit-30-reliable-training-loops-and-experiment-structure}
+
+\subsection{Work}\label{work-2}
+
+Build a training loop without a high-level trainer. Include:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Dataset} / \texttt{DataLoader};
+\item
+  train/validation/test separation;
+\item
+  metrics accumulated correctly;
+\item
+  optimizer and scheduler configuration;
+\item
+  checkpointing and reproducible seeds;
+\item
+  early stopping chosen using validation data only;
+\item
+  CPU/GPU device handling without device-specific logic leaking
+  everywhere;
+\item
+  small automated tests for shapes, overfitting a tiny batch and
+  checkpoint reload.
+\end{itemize}
+
+\subsection{Output}\label{output-29}
+
+A reusable small-project template and one model trained through it.
+
+\section{Unit 31 --- From linear models to multilayer
+networks}\label{unit-31-from-linear-models-to-multilayer-networks}
+
+\subsection{Work}\label{work-3}
+
+Fit the same regression or classification problem using:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a closed-form or classical baseline;
+\item
+  scikit-learn;
+\item
+  a linear PyTorch model;
+\item
+  an MLP.
+\end{enumerate}
+
+Study feature scaling, initialization, capacity, optimisation and
+overfitting. The goal is to understand when the neural model adds value
+and when it merely adds variance and complexity.
+
+\subsection{Output}\label{output-30}
+
+A controlled comparison table and learning curves, with a written
+conclusion tied to evidence.
+
+\section{Unit 32 --- Imaging and convolutional inductive
+bias}\label{unit-32-imaging-and-convolutional-inductive-bias}
+
+\subsection{Work}\label{work-4}
+
+\begin{itemize}
+\tightlist
+\item
+  deepen the Week 20 CNN experiment;
+\item
+  visualise receptive fields or learned filters where useful;
+\item
+  compare an MLP and CNN under matched evaluation;
+\item
+  introduce a simple corruption/noise process related to an inverse
+  problem;
+\item
+  test whether augmentation or an architectural prior improves
+  robustness.
+\end{itemize}
+
+\subsection{Output}\label{output-31}
+
+An imaging experiment that begins to inform the capstone architecture
+and evaluation design.
+
+\section{Unit 33 --- Probabilistic predictions and uncertainty in
+PyTorch}\label{unit-33-probabilistic-predictions-and-uncertainty-in-pytorch}
+
+\subsection{Work}\label{work-5}
+
+\begin{itemize}
+\tightlist
+\item
+  implement Gaussian regression with learned mean and variance or
+  another appropriate likelihood;
+\item
+  distinguish aleatoric from epistemic uncertainty;
+\item
+  assess calibration and coverage, not only point error;
+\item
+  compare at least one simple uncertainty approximation or ensemble
+  against a deterministic model;
+\item
+  identify where uncertainty claims are not justified.
+\end{itemize}
+
+\subsection{Output}\label{output-32}
+
+A concise uncertainty report with calibration/coverage plots and
+limitations.
+
+\section{Optional Unit 34 --- Attention and transformers from
+components}\label{optional-unit-34-attention-and-transformers-from-components}
+
+\subsection{Work}\label{work-6}
+
+Do this only if sequence modelling becomes relevant. Extend Week 21 by
+building a small attention block and transformer block from basic
+PyTorch components. Test tensor shapes, causal masking and padding
+behaviour. Train only on a small synthetic or modest real task where the
+result can be diagnosed.
+
+\subsection{Output}\label{output-33}
+
+One tested implementation and a dimension-by-dimension explanation. Do
+not begin a large LLM project.
+
+\section{Optional Unit 35 --- Generative models connected to inverse
+problems}\label{optional-unit-35-generative-models-connected-to-inverse-problems}
+
+\subsection{Work}\label{work-7}
+
+Do this only if the capstone genuinely needs a learned generative prior.
+Revisit optional Unit 24 and select one modest model---VAE, normalising
+flow or 2D flow matching. Focus on:
+
+\begin{itemize}
+\tightlist
+\item
+  objective and probabilistic assumptions;
+\item
+  data pipeline;
+\item
+  training stability;
+\item
+  sample diagnostics;
+\item
+  how the model could act as a prior or regulariser in an inverse
+  problem;
+\item
+  why that use may fail under distribution shift.
+\end{itemize}
+
+\subsection{Output}\label{output-34}
+
+A small reproducible model plus a two-page technical note connecting it
+to the planned capstone. It need not become part of the capstone.
+
+\section{Unit 36 --- PyTorch mini-project and code
+review}\label{unit-36-pytorch-mini-project-and-code-review}
+
+\subsection{Work}\label{work-8}
+
+Choose one prior experiment and bring it to portfolio/research-code
+quality:
+
+\begin{itemize}
+\tightlist
+\item
+  rerunnable command or notebook;
+\item
+  tests and documented assumptions;
+\item
+  saved configuration and results;
+\item
+  baseline comparison;
+\item
+  failure analysis;
+\item
+  concise figures;
+\item
+  README that explains the mathematical problem and the evidence.
+\end{itemize}
+
+Ask one technically capable person to review either the scientific claim
+or the code. Record what changed because of the review.
+
+\subsection{Output}\label{output-35}
+
+A finished PyTorch mini-project and a clear list of practices to carry
+into the capstone.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 9 --- JAX and differentiable scientific
+computing}\label{phase-9-jax-and-differentiable-scientific-computing}
+
+JAX is introduced only after PyTorch is comfortable. The aim is not
+framework collecting; it is to understand transformations that are
+especially useful in optimisation and scientific computing.
+
+\section{Unit 37 --- JAX foundations and program
+transformations}\label{unit-37-jax-foundations-and-program-transformations}
+
+\subsection{Learn and code}\label{learn-and-code}
+
+\begin{itemize}
+\tightlist
+\item
+  JAX arrays and functional update style;
+\item
+  pseudorandom keys;
+\item
+  \texttt{grad} / \texttt{value\_and\_grad};
+\item
+  \texttt{jit};
+\item
+  \texttt{vmap};
+\item
+  pytrees;
+\item
+  tracing, static shapes and common recompilation pitfalls.
+\end{itemize}
+
+Port two small NumPy/PyTorch objectives from earlier weeks. Compare
+values, gradients, batching behaviour and runtime only after correct
+warm-up and synchronization.
+
+\subsection{Output}\label{output-36}
+
+\texttt{jax-foundations/} with equivalence tests and a note on when JAX
+changes how the program must be written.
+
+\section{Unit 38 --- Differentiating through a numerical
+model}\label{unit-38-differentiating-through-a-numerical-model}
+
+\subsection{Work}\label{work-9}
+
+Build a small parameter-estimation problem for an ODE, discretised PDE
+or iterative inverse solver. Differentiate an observable or
+reconstruction loss with respect to model parameters. Check derivatives
+numerically and investigate stability or identifiability.
+
+\subsection{Output}\label{output-37}
+
+A differentiable-scientific-computing notebook that states the model,
+discretisation, objective and gradient-validation method.
+
+\section{Unit 39 --- Scientific ML and operator learning
+orientation}\label{unit-39-scientific-ml-and-operator-learning-orientation}
+
+\subsection{Read}\label{read-23}
+
+Use one careful tutorial/review and selected Brunton--Kutz material to
+understand:
+
+\begin{itemize}
+\tightlist
+\item
+  physics-informed losses;
+\item
+  surrogate modelling;
+\item
+  neural operators;
+\item
+  learned time-steppers;
+\item
+  hybrid model/data approaches;
+\item
+  discretisation dependence and generalisation across resolutions;
+\item
+  common evaluation failures.
+\end{itemize}
+
+\subsection{Code}\label{code-21}
+
+Run one deliberately small example: a surrogate for a
+parameter-to-solution map, a learned time-stepper, or a physics-informed
+approximation. Compare it with a numerical baseline and vary a
+scientifically relevant parameter.
+
+\subsection{Output}\label{output-38}
+
+A one-page decision memo: which scientific-ML idea, if any, belongs in
+the capstone, and which ideas are being excluded.
+
+\section{Unit 40 --- Capstone design and preregistered
+evaluation}\label{unit-40-capstone-design-and-preregistered-evaluation}
+
+\subsection{Choose the project}\label{choose-the-project}
+
+Preferred form:
+
+\begin{quote}
+\textbf{Classical versus learned reconstruction for a controlled inverse
+problem.}
+\end{quote}
+
+Good candidates include deblurring, limited-angle tomography, compressed
+sensing or a modest PDE parameter-recovery problem. Prefer a problem
+with a trustworthy simulator, manageable data and classical methods I
+understand well.
+
+\subsection{Write before training}\label{write-before-training}
+
+\begin{itemize}
+\tightlist
+\item
+  forward model and data-generating process;
+\item
+  train/validation/test split, including out-of-distribution tests if
+  meaningful;
+\item
+  classical baselines;
+\item
+  learned baseline;
+\item
+  one hybrid method, such as an unrolled method or learned regulariser;
+\item
+  primary and secondary metrics;
+\item
+  uncertainty/noise conditions;
+\item
+  ablations;
+\item
+  compute budget and stopping rule;
+\item
+  hypotheses and plausible failure modes.
+\end{itemize}
+
+\subsection{Output}\label{output-39}
+
+A two-to-four-page project specification, repository skeleton, minimal
+data pipeline and one end-to-end smoke test.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 10 --- Substantial scientific-ML / inverse-problems
+project}\label{phase-10-substantial-scientific-ml-inverse-problems-project}
+
+Units 41--50 are one project, not ten disconnected weekly exercises.
+Adjust the pacing if experiments require longer, but preserve the order:
+trustworthy baselines first, learned complexity second, evaluation and
+reproducibility before presentation.
+
+\section{Unit 41 --- Simulator, data provenance and
+splits}\label{unit-41-simulator-data-provenance-and-splits}
+
+\begin{itemize}
+\tightlist
+\item
+  implement or validate the forward model;
+\item
+  generate or acquire data with documented provenance and licensing;
+\item
+  define noise and parameter distributions;
+\item
+  create leakage-safe splits;
+\item
+  add sanity checks and visualisations;
+\item
+  freeze a small pilot dataset for fast tests.
+\end{itemize}
+
+\textbf{Output:} validated data pipeline and data card.
+
+\section{Unit 42 --- Classical
+baselines}\label{unit-42-classical-baselines}
+
+\begin{itemize}
+\tightlist
+\item
+  implement naive inversion where meaningful;
+\item
+  implement Tikhonov and/or sparse regularisation;
+\item
+  tune using validation data only;
+\item
+  measure runtime, reconstruction error and stability;
+\item
+  verify results on cases with known solutions.
+\end{itemize}
+
+\textbf{Output:} credible classical benchmark, not a deliberately weak
+baseline.
+
+\section{Unit 43 --- Evaluation harness and experiment
+tracking}\label{unit-43-evaluation-harness-and-experiment-tracking}
+
+\begin{itemize}
+\tightlist
+\item
+  centralise metrics, plots and configuration;
+\item
+  test deterministic reruns within realistic limits;
+\item
+  define aggregate and per-regime reporting;
+\item
+  include uncertainty across samples/seeds where appropriate;
+\item
+  prevent test-set feedback from entering model development.
+\end{itemize}
+
+\textbf{Output:} one command or clearly documented workflow that
+reproduces the baseline table.
+
+\section{Unit 44 --- Learned end-to-end
+baseline}\label{unit-44-learned-end-to-end-baseline}
+
+\begin{itemize}
+\tightlist
+\item
+  implement the simplest defensible learned reconstruction model;
+\item
+  verify it can overfit a tiny sample;
+\item
+  establish training curves and checkpoint logic;
+\item
+  compare with the classical baseline under the predeclared metrics;
+\item
+  diagnose obvious shortcut learning or leakage.
+\end{itemize}
+
+\textbf{Output:} first learned baseline and an honest go/no-go
+assessment.
+
+\section{Unit 45 --- Hybrid or unrolled
+method}\label{unit-45-hybrid-or-unrolled-method}
+
+\begin{itemize}
+\tightlist
+\item
+  implement one method that combines the forward model with learning;
+\item
+  make every iteration/layer and learnable quantity explicit;
+\item
+  compare parameter count, compute and data needs with the end-to-end
+  model;
+\item
+  test whether the model actually uses the known physics/operator.
+\end{itemize}
+
+\textbf{Output:} working hybrid method with unit and gradient tests.
+
+\section{Unit 46 --- Training and controlled
+tuning}\label{unit-46-training-and-controlled-tuning}
+
+\begin{itemize}
+\tightlist
+\item
+  run a small, predeclared hyperparameter search;
+\item
+  use validation data for decisions;
+\item
+  keep compute and comparison budgets reasonably fair;
+\item
+  record failed runs and numerical instabilities;
+\item
+  stop adding features unless a specific failure motivates them.
+\end{itemize}
+
+\textbf{Output:} frozen candidate models and complete training records.
+
+\section{Unit 47 --- Robustness and
+uncertainty}\label{unit-47-robustness-and-uncertainty}
+
+Test performance across:
+
+\begin{itemize}
+\tightlist
+\item
+  multiple noise levels;
+\item
+  forward-model mismatch;
+\item
+  in-distribution and meaningful distribution-shift cases;
+\item
+  parameter regimes that are intrinsically difficult;
+\item
+  repeated seeds or resampled test instances.
+\end{itemize}
+
+Where uncertainty is estimated, assess calibration or coverage rather
+than plotting error bars without validation.
+
+\textbf{Output:} robustness matrix and failure-case gallery.
+
+\section{Unit 48 --- Ablations and scientific
+interpretation}\label{unit-48-ablations-and-scientific-interpretation}
+
+\begin{itemize}
+\tightlist
+\item
+  remove or alter the learned components that supposedly matter;
+\item
+  compare matched classical, learned and hybrid variants;
+\item
+  test sensitivity to training-set size and regularisation;
+\item
+  distinguish numerical, statistical and modelling error;
+\item
+  state what the experiment does not establish.
+\end{itemize}
+
+\textbf{Output:} final results table and the central scientific
+interpretation.
+
+\section{Unit 49 --- Reproducibility and technical
+report}\label{unit-49-reproducibility-and-technical-report}
+
+\begin{itemize}
+\tightlist
+\item
+  rerun the principal result from a clean environment or fresh checkout;
+\item
+  remove accidental dependencies and hidden state;
+\item
+  document hardware, seeds, versions and runtime;
+\item
+  write the methods, evaluation and limitations before polishing the
+  introduction;
+\item
+  ensure every headline claim points to an experiment.
+\end{itemize}
+
+\textbf{Output:} reproducible release candidate and draft technical
+report.
+
+\section{Unit 50 --- Communication and external
+feedback}\label{unit-50-communication-and-external-feedback}
+
+\begin{itemize}
+\tightlist
+\item
+  give a 10--15 minute talk or recorded walkthrough;
+\item
+  ask at least two people for targeted feedback, ideally one ML
+  practitioner and one domain/applied-maths researcher;
+\item
+  revise claims, figures, README and code based on the feedback;
+\item
+  publish or share only after checking data rights, confidentiality and
+  repository hygiene.
+\end{itemize}
+
+\textbf{Output:} finished project, report, concise presentation and a
+list of genuinely open research questions.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Phase 11 --- Synthesis and
+continuation}\label{phase-11-synthesis-and-continuation}
+
+\section{Unit 51 --- Technical synthesis and career
+evidence}\label{unit-51-technical-synthesis-and-career-evidence}
+
+Create a short evidence map linking capabilities to artifacts:
+
+\begin{itemize}
+\tightlist
+\item
+  Python/scientific computing → implementation bank;
+\item
+  classical ML/statistics → evaluated pipelines and problem sets;
+\item
+  optimisation → tested solvers and convergence experiments;
+\item
+  PyTorch → mini-project and capstone models;
+\item
+  JAX → differentiable scientific computation;
+\item
+  scientific ML/inverse problems → capstone report;
+\item
+  research communication → talk, feedback and paper notes.
+\end{itemize}
+
+Identify gaps using actual failed tasks or role/research requirements,
+not anxiety. Improve one weak artifact rather than starting something
+new.
+
+\subsection{Output}\label{output-40}
+
+A concise portfolio/research index and a technically honest statement of
+current strengths and limits.
+
+\section{Final synthesis unit (nominally Unit 52) --- Retrospective and
+next-stage
+decision}\label{final-synthesis-unit-nominally-unit-52-retrospective-and-next-stage-decision}
+
+Review the learning log, commits, experiments, conversations and project
+evidence. Answer:
+
+\begin{itemize}
+\tightlist
+\item
+  What can I now derive, code, test and explain that I could not do at
+  the start?
+\item
+  Which topics produced durable skill, and which were merely consumed?
+\item
+  Which project failures revealed the most useful gaps?
+\item
+  Do I now want to specialise in scientific ML, inverse problems,
+  optimisation for ML, probabilistic modelling, forecasting, generative
+  modelling or another direction?
+\item
+  Which community relationships should continue?
+\item
+  What maintenance is required for the existing projects?
+\end{itemize}
+
+Choose \textbf{one} focused next module or research question. Archive
+stale roadmap items and write only the next 8--12 weeks in detail.
+
+\subsection{Output}\label{output-41}
+
+A programme retrospective, a maintenance checklist and a focused
+next-quarter roadmap.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{What I am deliberately NOT studying
+yet}\label{what-i-am-deliberately-not-studying-yet}
+
+These are legitimate subjects, but they should become separate modules
+only when a research direction or job requires them:
+
+\begin{itemize}
+\tightlist
+\item
+  causal inference;
+\item
+  detailed time-series / forecasting theory;
+\item
+  reinforcement learning;
+\item
+  advanced Bayesian computation / MCMC;
+\item
+  advanced hierarchical / multilevel modelling beyond the introductory
+  partial-pooling treatment in Week 14;
+\item
+  probabilistic graphical models in depth;
+\item
+  advanced generative modelling;
+\item
+  advanced LLM engineering;
+\item
+  RAG / agent systems;
+\item
+  MLOps;
+\item
+  cloud infrastructure;
+\item
+  distributed training;
+\item
+  Kubernetes;
+\item
+  advanced C++;
+\item
+  specialised optimal transport;
+\item
+  specialised scientific ML beyond the capstone;
+\item
+  advanced learned inverse-problem architectures / operator learning
+  beyond the single orientation and capstone method.
+\end{itemize}
+
+Two particularly plausible next modules after this programme are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{time series / forecasting}, for employability in
+  forecasting-heavy roles;
+\item
+  \textbf{generative modelling / optimal transport / advanced inverse
+  problems}, for research specialisation.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Completion criteria}\label{completion-criteria}
+
+The programme is complete when I can do the following.
+
+\section{Coding}\label{coding}
+
+\begin{itemize}
+\tightlist
+\item
+  manipulate numerical arrays and datasets confidently;
+\item
+  use NumPy and pandas fluently;
+\item
+  write reasonably clean Python functions and modules;
+\item
+  vectorise numerical computations;
+\item
+  debug numerical code;
+\item
+  write basic tests;
+\item
+  use Git;
+\item
+  use Python environments;
+\item
+  structure a small project;
+\item
+  use scikit-learn, SciPy, CVXPY and PyTorch without treating them as
+  magic;
+\item
+  use JAX transformations for a small differentiable
+  scientific-computing problem;
+\item
+  validate gradients numerically;
+\item
+  package, test and reproduce a small scientific codebase rather than
+  relying only on notebooks.
+\end{itemize}
+
+\section{Data science}\label{data-science}
+
+\begin{itemize}
+\tightlist
+\item
+  clean and explore a dataset;
+\item
+  query and aggregate data with basic SQL;
+\item
+  build preprocessing pipelines;
+\item
+  handle numerical and categorical variables;
+\item
+  construct sensible baselines;
+\item
+  prevent data leakage;
+\item
+  use cross-validation;
+\item
+  tune models without contaminating the test set;
+\item
+  evaluate regression and classification;
+\item
+  assess probability calibration;
+\item
+  quantify uncertainty in empirical comparisons;
+\item
+  interpret models cautiously;
+\item
+  communicate assumptions and limitations.
+\end{itemize}
+
+\section{Statistical learning}\label{statistical-learning-1}
+
+Understand:
+
+\begin{itemize}
+\tightlist
+\item
+  empirical versus population risk;
+\item
+  regression;
+\item
+  classification;
+\item
+  generative versus discriminative models;
+\item
+  GLM idea;
+\item
+  bias and variance;
+\item
+  regularisation;
+\item
+  model selection;
+\item
+  cross-validation;
+\item
+  calibration;
+\item
+  SVMs and kernels;
+\item
+  trees and ensembles;
+\item
+  PCA and clustering;
+\item
+  basic learning theory.
+\end{itemize}
+
+\section{Statistics}\label{statistics}
+
+Be comfortable with:
+
+\begin{itemize}
+\tightlist
+\item
+  sampling variability;
+\item
+  bootstrap;
+\item
+  confidence intervals;
+\item
+  permutation tests;
+\item
+  effect sizes;
+\item
+  multiple-comparison issues conceptually;
+\item
+  uncertainty in model comparisons;
+\item
+  prior, likelihood and posterior;
+\item
+  credible intervals versus confidence intervals;
+\item
+  prior predictive and posterior predictive distributions;
+\item
+  posterior predictive checking;
+\item
+  weakly informative priors conceptually;
+\item
+  partial pooling and shrinkage.
+\end{itemize}
+
+\section{Statistical modelling craft}\label{statistical-modelling-craft}
+
+Be able to ask and answer:
+
+\begin{itemize}
+\tightlist
+\item
+  What is random and what is conditioned on?
+\item
+  What is the data-generating story?
+\item
+  Why is this likelihood appropriate?
+\item
+  Why this link function?
+\item
+  Are the observations plausibly independent?
+\item
+  Is there heteroskedasticity, overdispersion or hierarchical structure?
+\item
+  Are interactions or transformations needed?
+\item
+  What do the residuals indicate?
+\item
+  Does the fitted model reproduce important features of the data?
+\item
+  Is the conclusion sensitive to reasonable modelling choices?
+\item
+  Am I making a predictive, descriptive, explanatory or causal claim?
+\item
+  Would partial pooling be more appropriate than fitting groups
+  independently?
+\end{itemize}
+
+\section{Optimisation}\label{optimisation}
+
+Understand and be able to use:
+
+\begin{itemize}
+\tightlist
+\item
+  gradient descent;
+\item
+  line search;
+\item
+  Newton;
+\item
+  BFGS / L-BFGS;
+\item
+  convexity;
+\item
+  constrained convex optimisation;
+\item
+  duality;
+\item
+  KKT conditions;
+\item
+  projected gradient;
+\item
+  proximal gradient;
+\item
+  stochastic gradient;
+\item
+  SGD;
+\item
+  momentum;
+\item
+  Adam;
+\item
+  SciPy optimisation;
+\item
+  CVXPY.
+\end{itemize}
+
+\section{Probabilistic ML}\label{probabilistic-ml}
+
+Understand:
+
+\begin{itemize}
+\tightlist
+\item
+  likelihood-based modelling;
+\item
+  Bayesian decision ideas;
+\item
+  prior, likelihood and posterior;
+\item
+  prior predictive and posterior predictive distributions;
+\item
+  Bayesian model checking conceptually;
+\item
+  hierarchical / partial-pooling ideas at an introductory level;
+\item
+  latent variables;
+\item
+  Gaussian mixture models;
+\item
+  EM;
+\item
+  Bayesian linear regression;
+\item
+  Gaussian processes;
+\item
+  predictive uncertainty.
+\end{itemize}
+
+\section{Inverse problems × ML}\label{inverse-problems-ml}
+
+Be able to:
+
+\begin{itemize}
+\tightlist
+\item
+  formulate a simple linear inverse problem;
+\item
+  explain instability / ill-conditioning;
+\item
+  use Tikhonov and sparse regularisation;
+\item
+  connect regularisation to Bayesian priors / MAP estimation;
+\item
+  compare reconstruction quality under different noise and
+  regularisation levels;
+\item
+  explain where learned priors, plug-and-play methods and unrolled
+  optimisation enter;
+\item
+  distinguish model-based, hybrid and purely learned reconstruction
+  approaches.
+\end{itemize}
+
+\section{Modern ML}\label{modern-ml}
+
+Understand:
+
+\begin{itemize}
+\tightlist
+\item
+  neural networks;
+\item
+  backpropagation;
+\item
+  automatic differentiation;
+\item
+  training loops;
+\item
+  optimisation and regularisation;
+\item
+  CNNs;
+\item
+  representation learning;
+\item
+  embeddings;
+\item
+  the basic attention operation and why it is useful.
+\end{itemize}
+
+Optional, direction-dependent literacy:
+
+\begin{itemize}
+\tightlist
+\item
+  transformer blocks beyond the basic attention operation;
+\item
+  major modern generative-model families;
+\item
+  the transport / ODE viewpoint behind flow matching.
+\end{itemize}
+
+\section{Scientific-ML project and research
+practice}\label{scientific-ml-project-and-research-practice}
+
+Be able to:
+
+\begin{itemize}
+\tightlist
+\item
+  define a forward model and a defensible data-generating process;
+\item
+  construct strong classical, learned and hybrid baselines;
+\item
+  design leakage-safe splits, robustness tests and ablations;
+\item
+  separate numerical, statistical and modelling error;
+\item
+  make uncertainty claims only when they have been evaluated;
+\item
+  reproduce the main result from a clean environment;
+\item
+  communicate the method, evidence, limitations and failures in code,
+  writing and a short talk;
+\item
+  seek and use technical feedback from the relevant community.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Minimal note system}\label{minimal-note-system}
+
+Do not build an elaborate knowledge-management system.
+
+Use:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Projects/}
+\NormalTok{└── Machine Learning/}
+\NormalTok{    ├── README.md}
+\NormalTok{    ├── ML Roadmap.md}
+\NormalTok{    ├── ML Learning Log.md}
+\NormalTok{    ├── Concepts/}
+\NormalTok{    ├── Papers/}
+\NormalTok{    ├── Exercises/}
+\NormalTok{    └── Projects/}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{README.md} states the long-term purpose, working principles and
+index of the best artifacts. It changes rarely. \texttt{ML\ Roadmap.md}
+controls active priorities. \texttt{ML\ Learning\ Log.md} preserves
+chronological continuity. Code remains in Git repositories; the
+\texttt{Exercises/} and \texttt{Projects/} entries may be links/indexes
+rather than duplicated code.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{ML\ Roadmap.md}}{ML Roadmap.md}}\label{ml-roadmap.md}
+
+This document.
+
+At the top keep only:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\#\# Current}
+
+\NormalTok{Week 4 — Quasi{-}Newton methods}
+
+\FunctionTok{\#\# Next}
+
+\NormalTok{Week 5 — Convexity, constraints, duality and KKT}
+\end{Highlighting}
+\end{Shaded}
+
+Check off weeks as they are completed.
+
+Do not maintain a second planning system.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{ML\ Learning\ Log.md}}{ML Learning Log.md}}\label{ml-learning-log.md}
+
+Use one continuous note.
+
+After each substantial study session write:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\#\# 2026{-}09{-}16}
+
+\FunctionTok{\#\#\# Learned}
+\NormalTok{What I now understand.}
+
+\FunctionTok{\#\#\# Coded}
+\NormalTok{What I actually implemented.}
+
+\FunctionTok{\#\#\# Unclear}
+\NormalTok{One or two things I still do not understand.}
+
+\FunctionTok{\#\#\# Next}
+\NormalTok{The next concrete action.}
+\end{Highlighting}
+\end{Shaded}
+
+Aim for roughly \textbf{5--10 lines}.
+
+The purpose is continuity, not documentation of every minute spent
+studying.
+
+Do not write lecture notes.
+
+\section{Long-term maintenance
+cadence}\label{long-term-maintenance-cadence}
+
+The system should survive beyond the final synthesis unit without
+becoming a second job.
+
+\subsection{After each substantive
+session}\label{after-each-substantive-session}
+
+\begin{itemize}
+\tightlist
+\item
+  append the short Learned / Coded / Unclear / Next checkpoint;
+\item
+  commit working code or record why the experiment failed;
+\item
+  leave one explicit next action so restarting is easy.
+\end{itemize}
+
+\subsection{Weekly --- 10 minutes}\label{weekly-10-minutes}
+
+\begin{itemize}
+\tightlist
+\item
+  update \texttt{Current} and \texttt{Next} in the roadmap;
+\item
+  link the week's main code/output from the log;
+\item
+  remove or defer tasks that are no longer relevant;
+\item
+  check that the next week contains a concrete coding deliverable.
+\end{itemize}
+
+\subsection{Monthly --- 30--60 minutes}\label{monthly-3060-minutes}
+
+\begin{itemize}
+\tightlist
+\item
+  rerun or test one important older artifact;
+\item
+  update dependencies only when useful and record breaking changes;
+\item
+  promote genuinely reusable knowledge to a concept note;
+\item
+  update the project index with status: \texttt{active},
+  \texttt{maintained}, \texttt{finished} or \texttt{archived};
+\item
+  review whether community interaction and light reading are supporting
+  the work rather than displacing it.
+\end{itemize}
+
+\subsection{Quarterly --- 60--90 minutes}\label{quarterly-6090-minutes}
+
+\begin{itemize}
+\tightlist
+\item
+  review evidence produced, not hours planned;
+\item
+  archive stale roadmap items;
+\item
+  choose at most one main technical theme and one project for the next
+  quarter;
+\item
+  check backup/remote status and whether key environments can still be
+  recreated;
+\item
+  write a short retrospective and the next 8--12 weeks only.
+\end{itemize}
+
+Do not rewrite the whole annual plan whenever interests change. Preserve
+it as a record, adjust the active roadmap, and document the reason for
+major changes.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{\texttt{Concepts/}}{Concepts/}}\label{concepts}
+
+Create a concept note only when something is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  important;
+\item
+  difficult;
+\item
+  likely to be useful again.
+\end{enumerate}
+
+Examples:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Bias{-}variance.md}
+\NormalTok{Cross{-}validation.md}
+\NormalTok{Logistic regression.md}
+\NormalTok{BFGS.md}
+\NormalTok{KKT conditions.md}
+\NormalTok{Proximal gradient.md}
+\NormalTok{SVM and kernels.md}
+\NormalTok{Bootstrap.md}
+\NormalTok{Bayesian updating.md}
+\NormalTok{Posterior predictive checks.md}
+\NormalTok{Partial pooling.md}
+\NormalTok{Statistical inference.md}
+\NormalTok{Generalisation.md}
+\NormalTok{PCA.md}
+\NormalTok{EM algorithm.md}
+\NormalTok{Backpropagation.md}
+\NormalTok{Attention.md}
+\NormalTok{Gaussian processes.md}
+\NormalTok{Inverse problems and learned regularisation.md}
+\NormalTok{Flow matching.md}
+\end{Highlighting}
+\end{Shaded}
+
+A concept note should normally contain:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Concept}
+
+\FunctionTok{\#\# Problem}
+
+\NormalTok{What problem does this solve?}
+
+\FunctionTok{\#\# Core idea}
+
+\NormalTok{Explain it in my own words.}
+
+\FunctionTok{\#\# Mathematics}
+
+\NormalTok{Only the essential equations.}
+
+\FunctionTok{\#\# Implementation}
+
+\NormalTok{What does this look like computationally?}
+
+\FunctionTok{\#\# Failure modes}
+
+\NormalTok{When does it go wrong?}
+\end{Highlighting}
+\end{Shaded}
+
+Do not create a concept note for every section of a book.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Code versus notes}\label{code-versus-notes}
+
+Keep code in Git.
+
+Keep understanding in Obsidian.
+
+Do not duplicate everything in both places.
+
+A useful rule:
+
+\begin{quote}
+If the information is primarily ``what did the computer do?'', it
+belongs in the notebook, code, test or README.
+\end{quote}
+
+\begin{quote}
+If the information is primarily ``what do I now understand?'', it
+belongs in Obsidian.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Learning rule}\label{learning-rule}
+
+For each important method:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  read enough to understand the idea;
+\item
+  close the book;
+\item
+  derive the important equations;
+\item
+  solve a few problems;
+\item
+  implement or use it;
+\item
+  experiment with it;
+\item
+  write down what happened.
+\end{enumerate}
+
+The measure of progress is not:
+
+\begin{quote}
+``I read Chapter 6.''
+\end{quote}
+
+It is:
+
+\begin{quote}
+``I can derive the objective, implement or use the method, test it
+properly, explain when it works, and recognise when it fails.''
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{How to read an ML paper}\label{how-to-read-an-ml-paper}
+
+This is a \textbf{reference template}, not a scheduled study week.
+
+Do not begin by reading every line from page 1 to the appendix.
+
+First identify the following.
+
+\section{1. Problem}\label{problem}
+
+What is the paper actually trying to solve?
+
+Can I express the problem mathematically?
+
+\section{2. Object being learned}\label{object-being-learned}
+
+What is the model?
+
+For example,
+
+\[
+f_\theta(x),
+\qquad
+p_\theta(y\mid x),
+\qquad
+p_\theta(x),
+\qquad
+v_\theta(x,t).
+\]
+
+\section{3. Objective}\label{objective}
+
+What quantity is being minimised or maximised?
+
+Write down the central objective:
+
+\[
+\min_\theta L(\theta).
+\]
+
+Understand every important term.
+
+\section{4. Optimisation}\label{optimisation-1}
+
+How is the objective actually optimised?
+
+Identify:
+
+\begin{itemize}
+\tightlist
+\item
+  optimiser;
+\item
+  learning rate;
+\item
+  batch size;
+\item
+  regularisation;
+\item
+  stopping rule;
+\item
+  important hyperparameters.
+\end{itemize}
+
+\section{5. Data}\label{data}
+
+What information does the model see?
+
+Understand:
+
+\begin{itemize}
+\tightlist
+\item
+  training data;
+\item
+  validation data;
+\item
+  test data;
+\item
+  preprocessing;
+\item
+  augmentation;
+\item
+  possible leakage.
+\end{itemize}
+
+\section{6. Evaluation}\label{evaluation}
+
+What metric determines whether the method worked?
+
+Ask whether the metric really measures the claimed improvement.
+
+\section{7. Baselines}\label{baselines}
+
+What simpler or established methods is the paper compared against?
+
+A result is difficult to interpret without a meaningful baseline.
+
+\section{8. Main experiment}\label{main-experiment}
+
+Find the one table or figure containing the central empirical claim.
+
+Understand that before reading every secondary experiment.
+
+\section{9. Contribution}\label{contribution}
+
+Write one sentence:
+
+\begin{quote}
+Before this paper we had X; the paper proposes Y; evidence Z suggests
+that Y improves or explains X in some specified way.
+\end{quote}
+
+If I cannot write this sentence, I probably have not understood the
+paper.
+
+\section{10. Questions}\label{questions}
+
+Record:
+
+\begin{itemize}
+\tightlist
+\item
+  what I do not understand;
+\item
+  assumptions that appear important;
+\item
+  surprising experimental behaviour;
+\item
+  possible alternative explanations;
+\item
+  one modification I would try.
+\end{itemize}
+
+A paper note can use:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\# Paper title}
+
+\FunctionTok{\#\# Problem}
+\FunctionTok{\#\# Main idea}
+\FunctionTok{\#\# Mathematical formulation}
+\FunctionTok{\#\# Objective}
+\FunctionTok{\#\# Optimisation}
+\FunctionTok{\#\# Data}
+\FunctionTok{\#\# Experiments and baselines}
+\FunctionTok{\#\# Main result}
+\FunctionTok{\#\# What I don\textquotesingle{}t understand}
+\FunctionTok{\#\# Questions / possible extensions}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{After the extended
+programme}\label{after-the-extended-programme}
+
+Do \textbf{not} automatically start another broad curriculum.
+
+Choose the next module based on the direction that has become useful.
+
+Possible focused extensions:
+
+\begin{itemize}
+\tightlist
+\item
+  forecasting / time series;
+\item
+  causal inference;
+\item
+  reinforcement learning;
+\item
+  advanced Bayesian modelling;
+\item
+  generative modelling;
+\item
+  optimal transport and ML;
+\item
+  advanced inverse problems + learned models / operator learning;
+\item
+  scientific ML;
+\item
+  ML systems / deployment.
+\end{itemize}
+
+At that point the learning should become problem-driven rather than
+syllabus-driven. If any core or project unit needed extra calendar time,
+that is expected; completion is determined by the evidence and outputs,
+not elapsed weeks.
+
+
+\printbibliography
+
+
+
+\end{document}

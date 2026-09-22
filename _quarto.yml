@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - index.qmd
+    - sections/*.qmd
 
 website:
   title: "Machine Learning Study Notes"
@@ -85,7 +88,7 @@ format:
     include-in-header:
       - text: |
           \usepackage{scrlayer-scrpage}
-          \lohead{Differential Geometry}
+          \lohead{Machine Learning}
           \cohead{}
           \rohead{Dr. Silvio Fanzon -- S.Fanzon@hull.ac.uk}
           \lofoot{}
