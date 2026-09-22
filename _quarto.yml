@@ -92,55 +92,6 @@ format:
     fig-cap-location: bottom
     link-external-icon: false
 
-  
-  pdf:
-    documentclass: scrreprt
-    fontfamily: libertinus
-    fontfamilyoptions:
-      - osf
-      - p
-    fontsize: 10pt
-    template-partials:
-      - latex/before-body.tex
-    geometry:
-      - a5paper
-      - top=12mm
-      - left=3mm
-      - right=3mm
-      - bottom=6mm
-      - headheight=14pt
-      - footskip=13pt
-    link-citations: true
-    link-external-icon: false
-    linkcolor: magenta
-    urlcolor: magenta
-    citecolor: magenta
-    cite-method: biblatex
-    biblatexoptions: maxbibnames=99, style=numeric, giveninits=true, url=true
-    callout-appearance: simple
-    callout-icon: true
-    include-in-header:
-      - text: |
-          \usepackage{scrlayer-scrpage}
-          \lohead{Machine Learning}
-          \cohead{}
-          \rohead{Dr. Silvio Fanzon -- S.Fanzon@hull.ac.uk}
-          \lofoot{}
-          \cofoot{\pagemark}
-          \rofoot{}
-          \setheadsepline{0.5pt}
-          \setfootsepline{0.0pt}
-          \addtokomafont{pageheadfoot}{\color{gray}\textnormal}
-          \setkomafont{pagenumber}{}
-          \ModifyLayer[addvoffset=-.6ex]{scrheadings.foot.above.line}
-          \ModifyLayer[addvoffset=-.6ex]{plain.scrheadings.foot.above.line}
-          \usepackage{fvextra}
-          \usepackage{centernot}
-          \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
-          \setlength{\parindent}{0pt}
-
-  
-
 
 
 crossref:

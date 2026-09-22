@@ -78,21 +78,29 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.Assumption {
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
+}
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Important {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 .Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
-}
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
 }
 .Goal {
   --color1: #f4cce0;
@@ -102,31 +110,19 @@ ul.task-list li input[type="checkbox"] {
   --color1: #bce5de;
   --color2: #21aa93;
 }
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
 }
 .DONE {
   --color1: #cce7b1;
   --color2: #86b754;
 }
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.Theorem {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
 .Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proposition {
+.Conjecture {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -134,7 +130,11 @@ ul.task-list li input[type="checkbox"] {
   --color1: #e7b1b4;
   --color2: #8c3236;
 }
-.Question {
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -142,11 +142,11 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Lemma {
+.Assumption {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Warning {
+.Question {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -512,7 +512,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#lecture-1-course-overview-introduction" id="toc-lecture-1-course-overview-introduction" class="nav-link" data-scroll-target="#lecture-1-course-overview-introduction">Lecture 1: Course Overview &amp; Introduction</a></li>
   </ul></li>
   </ul>
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lecture_01.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
