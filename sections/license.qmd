@@ -2,30 +2,33 @@
 
 ## Reuse {.unnumbered}
 
-This work is licensed under 
+
+::: {.column width="60%"}
+This work is licensed under a 
 [CC-BY-NC-ND 4.0](http://creativecommons.org/licenses/by-nc-nd/4.0/)
+:::
 
 
-
-![](/images/by-nc-nd.png){width=1.3in}
-
+::: {.column width="38%"}
+![](/by-nc-nd.png){width=2.1in}
+:::
 
 
 ## Citation {.unnumbered}
 
 For attribution, please cite this work as:
 
-> Fanzon, Silvio. (2024). *Lecture Notes on Differential Geometry*.  
-[https://www.silviofanzon.com/2024-Differential-Geometry-Notes/](https://www.silviofanzon.com/2024-Differential-Geometry-Notes/)
+> Fanzon, Silvio and Fry, John (2025). *Lecture Slides on Statistical Models*.  
+[https://www.silviofanzon.com/2025-Statistical-Models-Slides/](https://www.silviofanzon.com/2025-Statistical-Models-Slides/)
 
 
 BibTex citation:
 
 
 ```bibtex
-@electronic{Fanzon-Diff-Geom-2024,
-	author = {Fanzon, Silvio},
-	title = {Lecture Notes on Differential Geometry},
-	url = {https://www.silviofanzon.com/2024-Differential-Geometry-Notes/},
-	year = {2024}}
+@electronic{Fanzon-Fry-Statistical-Models-2025,
+	author = {Fanzon, Silvio and Fry, John},
+	title = {Lecture Slides on Statistical Models},
+	url = {https://www.silviofanzon.com/2025-Statistical-Models-Slides/},
+	year = {2025}}
 ```

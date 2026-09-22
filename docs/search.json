@@ -948,5 +948,27 @@
     "crumbs": [
       "Study Plan"
     ]
+  },
+  {
+    "objectID": "sections/eecs189_lec1.html",
+    "href": "sections/eecs189_lec1.html",
+    "title": "1  EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "1.1 Lecture 1: Introduction\nCourse Reference: UC Berkeley EECS 189 (Spring 2026)",
+    "crumbs": [
+      "UC Berkeley EECS 189",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>EECS 189: Introduction to Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "sections/eecs189_lec1.html#lecture-1-introduction",
+    "href": "sections/eecs189_lec1.html#lecture-1-introduction",
+    "title": "1  EECS 189: Introduction to Machine Learning",
+    "section": "",
+    "text": "1.1.1 YouTube Video Notes\nWrite your notes from the first lecture here…\n\nWhat is Machine Learning?\nSupervised vs. Unsupervised Learning\n\n\n\n\n1.1.2 Key Takeaways",
+    "crumbs": [
+      "UC Berkeley EECS 189",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>EECS 189: Introduction to Machine Learning</span>"
+    ]
   }
 ]
