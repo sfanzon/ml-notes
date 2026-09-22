@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Silvio Fanzon">
+<meta name="author" content="Dr Silvio Fanzon">
 <meta name="dcterms.date" content="2026-09-22">
 
 <title>Machine Learning Study Notes</title>
@@ -78,43 +78,27 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
 }
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.Corollary {
+.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
-}
-.Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
 }
 .Conjecture {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Notation {
+.Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
 }
-.Problem {
+.Goal {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -122,27 +106,43 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Theorem {
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Lemma {
   --color1: #f4cce0;
   --color2: #db4d92;
-}
-.Goal {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
 }
 .Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Theorem {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
+}
+.Corollary {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 .Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -413,8 +413,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#navigation-structure" id="toc-navigation-structure" class="nav-link active" data-scroll-target="#navigation-structure">Navigation &amp; Structure</a></li>
-  <li><a href="#working-principles" id="toc-working-principles" class="nav-link" data-scroll-target="#working-principles">Working Principles</a></li>
+  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a></li>
+  <li><a href="#programme-overview" id="toc-programme-overview" class="nav-link" data-scroll-target="#programme-overview">Programme Overview</a></li>
+  <li><a href="#core-references" id="toc-core-references" class="nav-link" data-scroll-target="#core-references">Core References</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -425,7 +426,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Machine Learning Study Notes</h1>
-<p class="subtitle lead">Personal Notes</p>
+<p class="subtitle lead">Personal Notes &amp; Coursework</p>
 </div>
 
 
@@ -435,14 +436,14 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Silvio Fanzon </p>
+             <p><a href="https://www.silviofanzon.com">Dr Silvio Fanzon</a> <a href="mailto:S.Fanzon@gmail.com" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">22 September 2026</p>
+      <p class="date">22 Sep 2026</p>
     </div>
   </div>
   
@@ -454,33 +455,98 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Welcome to my personal Machine Learning, Data Science, Optimisation &amp; Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.</p>
-<hr>
-<section id="navigation-structure" class="level2">
-<h2 class="anchored" data-anchor-id="navigation-structure">Navigation &amp; Structure</h2>
-<p>The repository is organized into modular sections:</p>
-<ul>
-<li><p><a href="./sections/study_plan.html"><strong>Study Plan</strong></a><br>
-The full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.</p></li>
-<li><p><a href="./sections/eecs189_lec1.html"><strong>UC Berkeley EECS 189</strong></a><br>
-Lecture notes, derivations, and summaries from UC Berkeley’s <em>Introduction to Machine Learning</em> (Spring 2026).</p>
-<ul>
-<li><a href="./sections/eecs189_lec1.html">Lecture 1 — Introduction</a></li>
-</ul></li>
-<li><p><a href="./sections/references.html"><strong>References</strong></a><br>
-Consolidated bibliography and literature citations across all modules.</p></li>
-<li><p><a href="./sections/license.html"><strong>License</strong></a><br>
-Usage terms and Creative Commons attribution.</p></li>
-</ul>
-<hr>
+<section id="welcome" class="level1">
+<h1>Welcome</h1>
+<p>These are my personal study notes covering <strong>Machine Learning, Data Science, Optimisation &amp; Scientific ML</strong>. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.</p>
 </section>
-<section id="working-principles" class="level2">
-<h2 class="anchored" data-anchor-id="working-principles">Working Principles</h2>
-<ol type="1">
-<li><strong>Depth in the core</strong>: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.</li>
-<li><strong>Reproducibility</strong>: Pair theory with runnable code, verification tests, and clear diagnostic notes.</li>
-<li><strong>Evidence-based pacing</strong>: Advance through units when conceptual understanding and practical tests are met.</li>
-</ol>
+<section id="programme-overview" class="level1">
+<h1>Programme Overview</h1>
+<p>The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the <a href="./sections/study_plan.html"><strong>Study Plan</strong></a>.</p>
+<table class="table-hover table-striped caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Topics</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 1</strong></td>
+<td style="text-align: left;">Scientific Python, Data &amp; Numerical Optimisation</td>
+<td style="text-align: left;">In progress</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 2</strong></td>
+<td style="text-align: left;">Convex &amp; Structured Optimisation</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 3</strong></td>
+<td style="text-align: left;">Statistical Learning Core</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 4</strong></td>
+<td style="text-align: left;">Bayesian Modelling, Statistical Depth &amp; Unsupervised Learning</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 5</strong></td>
+<td style="text-align: left;">Deep Learning Core</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 6</strong></td>
+<td style="text-align: left;">Probabilistic Prediction &amp; Inverse Problems</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 7</strong></td>
+<td style="text-align: left;">Applied-Mathematics-to-ML Consolidation</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 8</strong></td>
+<td style="text-align: left;">PyTorch in Depth</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 9</strong></td>
+<td style="text-align: left;">JAX &amp; Differentiable Scientific Computing</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 10</strong></td>
+<td style="text-align: left;">Substantial Scientific-ML / Inverse-Problems Project</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 11</strong></td>
+<td style="text-align: left;">Synthesis &amp; Continuation</td>
+<td style="text-align: left;">Upcoming</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="core-references" class="level1">
+<h1>Core References</h1>
+<p><strong>Main Textbooks &amp; Reference Literature:</strong></p>
+<ul>
+<li><strong>ISLP</strong>: James, Witten, Hastie, Tibshirani &amp; Taylor — <em>An Introduction to Statistical Learning with Applications in Python</em></li>
+<li><strong>Statistical Modelling</strong>: Gelman, Hill &amp; Vehtari — <em>Regression and Other Stories</em></li>
+<li><strong>Numerical Optimisation</strong>: Nocedal &amp; Wright — <em>Numerical Optimization</em></li>
+<li><strong>Convex Optimisation</strong>: Boyd &amp; Vandenberghe — <em>Convex Optimization</em></li>
+<li><strong>Deep Learning</strong>: Prince — <em>Understanding Deep Learning</em></li>
+<li><strong>Probabilistic ML</strong>: Murphy — <em>Probabilistic Machine Learning: An Introduction</em></li>
+<li><strong>Inverse Problems</strong>: Mueller &amp; Siltanen — <em>Linear and Nonlinear Inverse Problems with Practical Applications</em></li>
+</ul>
+<p>See also the full <a href="./sections/references.html"><strong>References</strong></a> section and project <a href="./sections/license.html"><strong>License</strong></a>.</p>
 
 
 </section>

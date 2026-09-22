@@ -1,36 +1,50 @@
 ---
 title: "Machine Learning Study Notes"
-subtitle: "Personal Notes"
-author: "Silvio Fanzon"
+subtitle: "Personal Notes & Coursework"
+author:
+  - name: "Dr Silvio Fanzon"
+    url: "https://www.silviofanzon.com"
+    email: "S.Fanzon@gmail.com"
 date: today
-date-format: "D MMMM YYYY"
+date-format: "D MMM YYYY"
 ---
 
-Welcome to my personal Machine Learning, Data Science, Optimisation & Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.
+# Welcome
 
-***
+These are my personal study notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.
 
-## Navigation & Structure
 
-The repository is organized into modular sections:
 
-- [**Study Plan**](sections/study_plan.qmd)  
-  The full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.
+# Programme Overview
 
-- [**UC Berkeley EECS 189**](sections/eecs189_lec1.qmd)  
-  Lecture notes, derivations, and summaries from UC Berkeley's *Introduction to Machine Learning* (Spring 2026).
-  - [Lecture 1 — Introduction](sections/eecs189_lec1.qmd)
+The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the [**Study Plan**](sections/study_plan.qmd).
 
-- [**References**](sections/references.qmd)  
-  Consolidated bibliography and literature citations across all modules.
+| Phase | Topics | Status |
+|:---|:---|:---|
+| **Phase 1** | Scientific Python, Data & Numerical Optimisation | In progress |
+| **Phase 2** | Convex & Structured Optimisation | Upcoming |
+| **Phase 3** | Statistical Learning Core | Upcoming |
+| **Phase 4** | Bayesian Modelling, Statistical Depth & Unsupervised Learning | Upcoming |
+| **Phase 5** | Deep Learning Core | Upcoming |
+| **Phase 6** | Probabilistic Prediction & Inverse Problems | Upcoming |
+| **Phase 7** | Applied-Mathematics-to-ML Consolidation | Upcoming |
+| **Phase 8** | PyTorch in Depth | Upcoming |
+| **Phase 9** | JAX & Differentiable Scientific Computing | Upcoming |
+| **Phase 10** | Substantial Scientific-ML / Inverse-Problems Project | Upcoming |
+| **Phase 11** | Synthesis & Continuation | Upcoming |
 
-- [**License**](sections/license.qmd)  
-  Usage terms and Creative Commons attribution.
+: {.hover .striped}
 
-***
+# Core References
 
-## Working Principles
+**Main Textbooks & Reference Literature:**
 
-1. **Depth in the core**: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.
-2. **Reproducibility**: Pair theory with runnable code, verification tests, and clear diagnostic notes.
-3. **Evidence-based pacing**: Advance through units when conceptual understanding and practical tests are met.
+- **ISLP**: James, Witten, Hastie, Tibshirani & Taylor — *An Introduction to Statistical Learning with Applications in Python*
+- **Statistical Modelling**: Gelman, Hill & Vehtari — *Regression and Other Stories*
+- **Numerical Optimisation**: Nocedal & Wright — *Numerical Optimization*
+- **Convex Optimisation**: Boyd & Vandenberghe — *Convex Optimization*
+- **Deep Learning**: Prince — *Understanding Deep Learning*
+- **Probabilistic ML**: Murphy — *Probabilistic Machine Learning: An Introduction*
+- **Inverse Problems**: Mueller & Siltanen — *Linear and Nonlinear Inverse Problems with Practical Applications*
+
+See also the full [**References**](sections/references.qmd) section and project [**License**](sections/license.qmd).

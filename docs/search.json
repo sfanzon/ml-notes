@@ -987,27 +987,7 @@
     "href": "index.html",
     "title": "Machine Learning Study Notes",
     "section": "",
-    "text": "Welcome to my personal Machine Learning, Data Science, Optimisation & Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.",
-    "crumbs": [
-      "Homepage"
-    ]
-  },
-  {
-    "objectID": "index.html#navigation-structure",
-    "href": "index.html#navigation-structure",
-    "title": "Machine Learning Study Notes",
-    "section": "Navigation & Structure",
-    "text": "Navigation & Structure\nThe repository is organized into modular sections:\n\nStudy Plan\nThe full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.\nUC Berkeley EECS 189\nLecture notes, derivations, and summaries from UC Berkeley’s Introduction to Machine Learning (Spring 2026).\n\nLecture 1 — Introduction\n\nReferences\nConsolidated bibliography and literature citations across all modules.\nLicense\nUsage terms and Creative Commons attribution.",
-    "crumbs": [
-      "Homepage"
-    ]
-  },
-  {
-    "objectID": "index.html#working-principles",
-    "href": "index.html#working-principles",
-    "title": "Machine Learning Study Notes",
-    "section": "Working Principles",
-    "text": "Working Principles\n\nDepth in the core: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.\nReproducibility: Pair theory with runnable code, verification tests, and clear diagnostic notes.\nEvidence-based pacing: Advance through units when conceptual understanding and practical tests are met.",
+    "text": "Welcome\nThese are my personal study notes covering Machine Learning, Data Science, Optimisation & Scientific ML. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.\n\n\nProgramme Overview\nThe curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the Study Plan.\n\n\n\n\n\n\n\n\nPhase\nTopics\nStatus\n\n\n\n\nPhase 1\nScientific Python, Data & Numerical Optimisation\nIn progress\n\n\nPhase 2\nConvex & Structured Optimisation\nUpcoming\n\n\nPhase 3\nStatistical Learning Core\nUpcoming\n\n\nPhase 4\nBayesian Modelling, Statistical Depth & Unsupervised Learning\nUpcoming\n\n\nPhase 5\nDeep Learning Core\nUpcoming\n\n\nPhase 6\nProbabilistic Prediction & Inverse Problems\nUpcoming\n\n\nPhase 7\nApplied-Mathematics-to-ML Consolidation\nUpcoming\n\n\nPhase 8\nPyTorch in Depth\nUpcoming\n\n\nPhase 9\nJAX & Differentiable Scientific Computing\nUpcoming\n\n\nPhase 10\nSubstantial Scientific-ML / Inverse-Problems Project\nUpcoming\n\n\nPhase 11\nSynthesis & Continuation\nUpcoming\n\n\n\n\n\nCore References\nMain Textbooks & Reference Literature:\n\nISLP: James, Witten, Hastie, Tibshirani & Taylor — An Introduction to Statistical Learning with Applications in Python\nStatistical Modelling: Gelman, Hill & Vehtari — Regression and Other Stories\nNumerical Optimisation: Nocedal & Wright — Numerical Optimization\nConvex Optimisation: Boyd & Vandenberghe — Convex Optimization\nDeep Learning: Prince — Understanding Deep Learning\nProbabilistic ML: Murphy — Probabilistic Machine Learning: An Introduction\nInverse Problems: Mueller & Siltanen — Linear and Nonlinear Inverse Problems with Practical Applications\n\nSee also the full References section and project License.",
     "crumbs": [
       "Homepage"
     ]
