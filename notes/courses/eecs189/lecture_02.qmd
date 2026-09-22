@@ -2,11 +2,18 @@
 
 ## Lecture 2
 
-**Course Reference:** [UC Berkeley EECS 189 (Spring 2026)](https://eecs189.org/sp26/)
+**Course Reference:** [UC Berkeley EECS 189 (Spring 2026)](https://eecs189.org/sp26/)  
+**Video Lecture:** [YouTube — EECS 189 Lecture 2](https://www.youtube.com/watch?v=IzfaWKuxThw&list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE)
 
-### YouTube Video Notes
+### Video Notes
 
 *Write your notes from Lecture 2 here...*
+
+- 
+
+### Key Concepts & Derivations
+
+- 
 
 ### Key Takeaways
 

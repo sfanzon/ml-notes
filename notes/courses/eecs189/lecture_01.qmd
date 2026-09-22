@@ -1,18 +1,10 @@
 # EECS 189: Introduction to Machine Learning
 
-## Lecture 1: Introduction
+## Lecture 1: Course Overview & Introduction
 
 **Course Reference:** [UC Berkeley EECS 189 (Spring 2026)](https://eecs189.org/sp26/)
 
-### YouTube Video Notes
-
-*Write your notes from the first lecture here...*
-
-- What is Machine Learning?
-- Supervised vs. Unsupervised Learning
-- 
-
-### Key Takeaways
-
-- 
-
+::: {.callout-note}
+### No Video Available
+Lecture 1 was an introductory/administrative overview and has no recorded video published on the [course website](https://eecs189.org/sp26/).
+:::
