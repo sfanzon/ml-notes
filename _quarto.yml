@@ -128,7 +128,6 @@ custom-numbered-blocks:
       colors: [f4cce0, db4d92]
       boxstyle: foldbox.simple
       collapse: false
-      listin: [mathstuff]
     todos: default  
   
   classes:
@@ -194,7 +193,6 @@ custom-numbered-blocks:
       label: "To do"
       colors: [e7b1b4, 8c3236]
       group: todos
-      listin: [stilltodo]
       
     DONE:
       label: "Done"
