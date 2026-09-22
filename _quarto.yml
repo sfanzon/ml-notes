@@ -5,6 +5,10 @@ project:
     - index.qmd
     - sections/*.qmd
 
+author: "Silvio Fanzon"
+date: today
+date-format: "D MMMM YYYY"
+
 website:
   title: "Machine Learning Study Notes"
   favicon: images/favicon.png

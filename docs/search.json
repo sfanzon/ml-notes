@@ -987,7 +987,7 @@
     "href": "index.html",
     "title": "Machine Learning Study Notes",
     "section": "",
-    "text": "Welcome to my personal Machine Learning, Data Science, Optimisation & Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.\n\n\n\nThe repository is organized into modular sections:\n\nStudy Plan\nThe full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.\nUC Berkeley EECS 189\nLecture notes, derivations, and summaries from UC Berkeley’s Introduction to Machine Learning (Spring 2026).\n\nLecture 1 — Introduction\n\nReferences\nConsolidated bibliography and literature citations across all modules.\nLicense\nUsage terms and Creative Commons attribution.\n\n\n\n\n\n\nDepth in the core: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.\nReproducibility: Pair theory with runnable code, verification tests, and clear diagnostic notes.\nEvidence-based pacing: Advance through units when conceptual understanding and practical tests are met.",
+    "text": "Welcome to my personal Machine Learning, Data Science, Optimisation & Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.",
     "crumbs": [
       "Homepage"
     ]
@@ -996,8 +996,8 @@
     "objectID": "index.html#navigation-structure",
     "href": "index.html#navigation-structure",
     "title": "Machine Learning Study Notes",
-    "section": "",
-    "text": "The repository is organized into modular sections:\n\nStudy Plan\nThe full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.\nUC Berkeley EECS 189\nLecture notes, derivations, and summaries from UC Berkeley’s Introduction to Machine Learning (Spring 2026).\n\nLecture 1 — Introduction\n\nReferences\nConsolidated bibliography and literature citations across all modules.\nLicense\nUsage terms and Creative Commons attribution.",
+    "section": "Navigation & Structure",
+    "text": "Navigation & Structure\nThe repository is organized into modular sections:\n\nStudy Plan\nThe full 12–18 month extended curriculum bridging applied mathematics to machine learning, optimisation, and scientific ML.\nUC Berkeley EECS 189\nLecture notes, derivations, and summaries from UC Berkeley’s Introduction to Machine Learning (Spring 2026).\n\nLecture 1 — Introduction\n\nReferences\nConsolidated bibliography and literature citations across all modules.\nLicense\nUsage terms and Creative Commons attribution.",
     "crumbs": [
       "Homepage"
     ]
@@ -1006,8 +1006,8 @@
     "objectID": "index.html#working-principles",
     "href": "index.html#working-principles",
     "title": "Machine Learning Study Notes",
-    "section": "",
-    "text": "Depth in the core: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.\nReproducibility: Pair theory with runnable code, verification tests, and clear diagnostic notes.\nEvidence-based pacing: Advance through units when conceptual understanding and practical tests are met.",
+    "section": "Working Principles",
+    "text": "Working Principles\n\nDepth in the core: Master statistical and mathematical foundations and build implementations from scratch without treating libraries as black boxes.\nReproducibility: Pair theory with runnable code, verification tests, and clear diagnostic notes.\nEvidence-based pacing: Advance through units when conceptual understanding and practical tests are met.",
     "crumbs": [
       "Homepage"
     ]

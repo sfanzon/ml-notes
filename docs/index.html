@@ -6,6 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Silvio Fanzon">
+<meta name="dcterms.date" content="2026-09-22">
 
 <title>Machine Learning Study Notes</title>
 <style>
@@ -76,15 +78,23 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
+}
 .Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
-.Proposition {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -92,15 +102,19 @@ ul.task-list li input[type="checkbox"] {
   --color1: #bce5de;
   --color2: #21aa93;
 }
-.Lemma {
+.Conjecture {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
-.Question {
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -108,35 +122,7 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
 .Theorem {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
-}
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -144,9 +130,25 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Proposition {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 </style>
 
@@ -411,23 +413,47 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#machine-learning-study-notes" id="toc-machine-learning-study-notes" class="nav-link active" data-scroll-target="#machine-learning-study-notes">Machine Learning Study Notes</a>
-  <ul class="collapse">
-  <li><a href="#navigation-structure" id="toc-navigation-structure" class="nav-link" data-scroll-target="#navigation-structure">Navigation &amp; Structure</a></li>
+  <li><a href="#navigation-structure" id="toc-navigation-structure" class="nav-link active" data-scroll-target="#navigation-structure">Navigation &amp; Structure</a></li>
   <li><a href="#working-principles" id="toc-working-principles" class="nav-link" data-scroll-target="#working-principles">Working Principles</a></li>
-  </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Machine Learning Study Notes</h1>
+<p class="subtitle lead">Personal Notes</p>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Silvio Fanzon </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">22 September 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
 
 
-<section id="machine-learning-study-notes" class="level1 unnumbered">
-<h1 class="unnumbered">Machine Learning Study Notes</h1>
+</header>
+
+
 <p>Welcome to my personal Machine Learning, Data Science, Optimisation &amp; Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.</p>
 <hr>
 <section id="navigation-structure" class="level2">
@@ -457,7 +483,6 @@ Usage terms and Creative Commons attribution.</p></li>
 </ol>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

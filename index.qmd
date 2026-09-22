@@ -1,4 +1,10 @@
-# Machine Learning Study Notes {.unnumbered}
+---
+title: "Machine Learning Study Notes"
+subtitle: "Personal Notes"
+author: "Silvio Fanzon"
+date: today
+date-format: "D MMMM YYYY"
+---
 
 Welcome to my personal Machine Learning, Data Science, Optimisation & Scientific ML study notes. This site serves as a self-contained digital notebook and reference library tracking coursework, mathematical foundations, code implementations, and project milestones.
 
