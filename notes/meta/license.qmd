@@ -2,33 +2,29 @@
 
 ## Reuse {.unnumbered}
 
-
 ::: {.column width="60%"}
 This work is licensed under a 
-[CC-BY-NC-ND 4.0](http://creativecommons.org/licenses/by-nc-nd/4.0/)
+[CC-BY-NC-ND 4.0](http://creativecommons.org/licenses/by-nc-nd/4.0/) (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License).
 :::
-
 
 ::: {.column width="38%"}
-![](/by-nc-nd.png){width=2.1in}
+![](../../images/by-nc-nd.png){width=2.1in}
 :::
-
 
 ## Citation {.unnumbered}
 
 For attribution, please cite this work as:
 
-> Fanzon, Silvio and Fry, John (2025). *Lecture Slides on Statistical Models*.  
-[https://www.silviofanzon.com/2025-Statistical-Models-Slides/](https://www.silviofanzon.com/2025-Statistical-Models-Slides/)
+> Fanzon, Silvio (2026). *Machine Learning Study Notes*.  
+[https://github.com/sfanzon/study-ml](https://github.com/sfanzon/study-ml)
 
-
-BibTex citation:
-
+BibTeX citation:
 
 ```bibtex
-@electronic{Fanzon-Fry-Statistical-Models-2025,
-	author = {Fanzon, Silvio and Fry, John},
-	title = {Lecture Slides on Statistical Models},
-	url = {https://www.silviofanzon.com/2025-Statistical-Models-Slides/},
-	year = {2025}}
+@electronic{Fanzon-ML-Notes-2026,
+  author = {Fanzon, Silvio},
+  title  = {Machine Learning Study Notes},
+  url    = {https://github.com/sfanzon/study-ml},
+  year   = {2026}
+}
 ```
