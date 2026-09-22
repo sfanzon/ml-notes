@@ -25,7 +25,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -82,23 +102,31 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f1f1f2;
   --color2: #c0c0c1;
 }
-.Problem {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Conjecture {
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
 }
 .Remark {
   --color1: #bce5de;
   --color2: #21aa93;
 }
 .Goal {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -110,19 +138,15 @@ ul.task-list li input[type="checkbox"] {
   --color1: #cce7b1;
   --color2: #86b754;
 }
-.Lemma {
+.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proposition {
-  --color1: #f4cce0;
-  --color2: #db4d92;
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
-}
-.Theorem {
+.Question {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -134,19 +158,15 @@ ul.task-list li input[type="checkbox"] {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Question {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
 .Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Conjecture {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -415,7 +435,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a></li>
   <li><a href="#programme-overview" id="toc-programme-overview" class="nav-link" data-scroll-target="#programme-overview">Programme Overview</a></li>
-  <li><a href="#core-references" id="toc-core-references" class="nav-link" data-scroll-target="#core-references">Core References</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -534,24 +554,46 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="core-references" class="level1">
-<h1>Core References</h1>
-<p><strong>Main Textbooks &amp; Reference Literature:</strong></p>
+<section id="references" class="level1">
+<h1>References</h1>
+<p><strong>Main Textbooks</strong>: These study notes are largely guided by the following core references:</p>
 <ul>
-<li><strong>ISLP</strong>: James, Witten, Hastie, Tibshirani &amp; Taylor — <em>An Introduction to Statistical Learning with Applications in Python</em></li>
-<li><strong>Statistical Modelling</strong>: Gelman, Hill &amp; Vehtari — <em>Regression and Other Stories</em></li>
-<li><strong>Numerical Optimisation</strong>: Nocedal &amp; Wright — <em>Numerical Optimization</em></li>
-<li><strong>Convex Optimisation</strong>: Boyd &amp; Vandenberghe — <em>Convex Optimization</em></li>
-<li><strong>Deep Learning</strong>: Prince — <em>Understanding Deep Learning</em></li>
-<li><strong>Probabilistic ML</strong>: Murphy — <em>Probabilistic Machine Learning: An Introduction</em></li>
-<li><strong>Inverse Problems</strong>: Mueller &amp; Siltanen — <em>Linear and Nonlinear Inverse Problems with Practical Applications</em></li>
+<li><strong>Statistical Learning (ISLP)</strong>: James, Witten, Hastie, Tibshirani, and Taylor <span class="citation" data-cites="james2023islp">[<a href="#ref-james2023islp" role="doc-biblioref">1</a>]</span></li>
+<li><strong>Statistical Modelling &amp; Inference</strong>: Gelman, Hill, and Vehtari <span class="citation" data-cites="gelman2020regression">[<a href="#ref-gelman2020regression" role="doc-biblioref">2</a>]</span></li>
+<li><strong>Numerical Optimisation</strong>: Nocedal and Wright <span class="citation" data-cites="nocedal2006numerical">[<a href="#ref-nocedal2006numerical" role="doc-biblioref">3</a>]</span></li>
+<li><strong>Convex Optimisation</strong>: Boyd and Vandenberghe <span class="citation" data-cites="boyd2004convex">[<a href="#ref-boyd2004convex" role="doc-biblioref">4</a>]</span></li>
+<li><strong>Deep Learning (UDL)</strong>: Prince <span class="citation" data-cites="prince2023udl">[<a href="#ref-prince2023udl" role="doc-biblioref">5</a>]</span></li>
+<li><strong>Probabilistic Machine Learning</strong>: Murphy <span class="citation" data-cites="murphy2022probml">[<a href="#ref-murphy2022probml" role="doc-biblioref">6</a>]</span></li>
+<li><strong>Inverse Problems</strong>: Mueller and Siltanen <span class="citation" data-cites="mueller2012inverse">[<a href="#ref-mueller2012inverse" role="doc-biblioref">7</a>]</span></li>
 </ul>
-<p>See also the full <a href="./sections/references.html"><strong>References</strong></a> section and project <a href="./sections/license.html"><strong>License</strong></a>.</p>
+
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-james2023islp" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor, An introduction to statistical learning: With applications in python, Springer, 2023. https://doi.org/<a href="https://doi.org/10.1007/978-3-031-38747-0">10.1007/978-3-031-38747-0</a>.</div>
+</div>
+<div id="ref-gelman2020regression" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Gelman, J. Hill, A. Vehtari, Regression and other stories, Cambridge University Press, 2020. https://doi.org/<a href="https://doi.org/10.1017/9781139161879">10.1017/9781139161879</a>.</div>
+</div>
+<div id="ref-nocedal2006numerical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. Nocedal, S.J. Wright, Numerical optimization, Second, Springer, 2006. https://doi.org/<a href="https://doi.org/10.1007/978-0-387-40065-5">10.1007/978-0-387-40065-5</a>.</div>
+</div>
+<div id="ref-boyd2004convex" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">S. Boyd, L. Vandenberghe, Convex optimization, Cambridge University Press, 2004. https://doi.org/<a href="https://doi.org/10.1017/CBO9780511804441">10.1017/CBO9780511804441</a>.</div>
+</div>
+<div id="ref-prince2023udl" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">S.J.D. Prince, Understanding deep learning, MIT Press, 2023.</div>
+</div>
+<div id="ref-murphy2022probml" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K.P. Murphy, Probabilistic machine learning: An introduction, MIT Press, 2022.</div>
+</div>
+<div id="ref-mueller2012inverse" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">J.L. Mueller, S. Siltanen, Linear and nonlinear inverse problems with practical applications, SIAM, 2012.</div>
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

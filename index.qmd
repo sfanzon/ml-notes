@@ -35,16 +35,14 @@ The curriculum is structured into 11 progressive phases. Detailed week-by-week u
 
 : {.hover .striped}
 
-# Core References
+# References
 
-**Main Textbooks & Reference Literature:**
+**Main Textbooks**: These study notes are largely guided by the following core references:
 
-- **ISLP**: James, Witten, Hastie, Tibshirani & Taylor — *An Introduction to Statistical Learning with Applications in Python*
-- **Statistical Modelling**: Gelman, Hill & Vehtari — *Regression and Other Stories*
-- **Numerical Optimisation**: Nocedal & Wright — *Numerical Optimization*
-- **Convex Optimisation**: Boyd & Vandenberghe — *Convex Optimization*
-- **Deep Learning**: Prince — *Understanding Deep Learning*
-- **Probabilistic ML**: Murphy — *Probabilistic Machine Learning: An Introduction*
-- **Inverse Problems**: Mueller & Siltanen — *Linear and Nonlinear Inverse Problems with Practical Applications*
-
-See also the full [**References**](sections/references.qmd) section and project [**License**](sections/license.qmd).
+- **Statistical Learning (ISLP)**: James, Witten, Hastie, Tibshirani, and Taylor [@james2023islp]
+- **Statistical Modelling & Inference**: Gelman, Hill, and Vehtari [@gelman2020regression]
+- **Numerical Optimisation**: Nocedal and Wright [@nocedal2006numerical]
+- **Convex Optimisation**: Boyd and Vandenberghe [@boyd2004convex]
+- **Deep Learning (UDL)**: Prince [@prince2023udl]
+- **Probabilistic Machine Learning**: Murphy [@murphy2022probml]
+- **Inverse Problems**: Mueller and Siltanen [@mueller2012inverse]
