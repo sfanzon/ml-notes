@@ -3,7 +3,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - sections/*.qmd
+    - notes/**/*.qmd
 
 author: "Silvio Fanzon"
 date: today
@@ -18,7 +18,7 @@ website:
   page-footer:
     center: 
       - text: "License"
-        href: sections/license.qmd
+        href: notes/meta/license.qmd
   navbar:
     search: true
     pinned: false
@@ -30,17 +30,21 @@ website:
     contents:
       - href: index.qmd
         text: Homepage
-      - href: sections/study_plan.qmd
+      - href: notes/study_plan.qmd
         text: Study Plan
-      - section: "UC Berkeley EECS 189"
+      - section: "Courses"
         contents:
-          - href: sections/eecs189_lec1.qmd
-            text: Lecture 1
+          - section: "UC Berkeley EECS 189"
+            contents:
+              - href: notes/courses/eecs189/lecture_01.qmd
+                text: Lecture 1
+              - href: notes/courses/eecs189/lecture_02.qmd
+                text: Lecture 2
       - section: "Reference"
         contents:
-          - href: sections/references.qmd
+          - href: notes/meta/references.qmd
             text: References
-          - href: sections/license.qmd
+          - href: notes/meta/license.qmd
             text: License
 
 bibliography: references.bib

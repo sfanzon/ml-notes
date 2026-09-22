@@ -1,0 +1,13 @@
+# EECS 189: Introduction to Machine Learning
+
+## Lecture 2
+
+**Course Reference:** [UC Berkeley EECS 189 (Spring 2026)](https://eecs189.org/sp26/)
+
+### YouTube Video Notes
+
+*Write your notes from Lecture 2 here...*
+
+### Key Takeaways
+
+- 

@@ -98,23 +98,7 @@ div.csl-indent {
   }
 }</script>
 <style>
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.Goal {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
-}
-.Assumption {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Theorem {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -122,35 +106,27 @@ div.csl-indent {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
+.Proposition {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
 .Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
-}
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
 }
 .TODO {
   --color1: #e7b1b4;
   --color2: #8c3236;
 }
-.Question {
+.Goal {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Assumption {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Warning {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -158,15 +134,39 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proposition {
+.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
+}
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Corollary {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
 }
 .Lemma {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Problem {
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -379,45 +379,62 @@ div.csl-indent {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sections/study_plan.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/study_plan.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Study Plan</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">UC Berkeley EECS 189</span></a>
+ <span class="menu-text">Courses</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">UC Berkeley EECS 189</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sections/eecs189_lec1.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/courses/eecs189/lecture_01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Lecture 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes/courses/eecs189/lecture_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lecture 2</span></a>
   </div>
 </li>
       </ul>
   </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
  <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sections/references.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/meta/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sections/license.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/meta/license.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">License</span></a>
   </div>
 </li>
@@ -492,19 +509,19 @@ div.csl-indent {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./sections/study_plan.html"><strong>Study Plan</strong></a></td>
+<td style="text-align: left;"><a href="./notes/study_plan.html"><strong>Study Plan</strong></a></td>
 <td style="text-align: left;">Comprehensive 11-phase curriculum covering applied math, optimization, DL &amp; scientific ML</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./sections/eecs189_lec1.html"><strong>UC Berkeley EECS 189</strong></a></td>
+<td style="text-align: left;"><a href="./notes/courses/eecs189/lecture_01.html"><strong>UC Berkeley EECS 189</strong></a></td>
 <td style="text-align: left;">Course notes for <em>Introduction to Machine Learning</em> (Spring 2026)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./sections/references.html"><strong>References</strong></a></td>
+<td style="text-align: left;"><a href="./notes/meta/references.html"><strong>References</strong></a></td>
 <td style="text-align: left;">Consolidated bibliography and literature index</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./sections/license.html"><strong>License</strong></a></td>
+<td style="text-align: left;"><a href="./notes/meta/license.html"><strong>License</strong></a></td>
 <td style="text-align: left;">Creative Commons Attribution-NonCommercial-NoDerivatives terms</td>
 </tr>
 </tbody>
@@ -512,7 +529,7 @@ div.csl-indent {
 </section>
 <section id="programme-overview" class="level1">
 <h1>Programme Overview</h1>
-<p>The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the <a href="./sections/study_plan.html"><strong>Study Plan</strong></a>.</p>
+<p>The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the <a href="./notes/study_plan.html"><strong>Study Plan</strong></a>.</p>
 <table class="table-hover table-striped caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1047,7 +1064,7 @@ div.csl-indent {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link active" href="./sections/license.html" aria-current="page">
+    <a class="nav-link active" href="./notes/meta/license.html" aria-current="page">
 <p>License</p>
 </a>
   </li>  

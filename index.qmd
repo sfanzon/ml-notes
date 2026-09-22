@@ -19,10 +19,10 @@ Quick access to the main sections of this site:
 
 | Section | Description |
 |:---|:---|
-| [**Study Plan**](sections/study_plan.qmd) | Comprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML |
-| [**UC Berkeley EECS 189**](sections/eecs189_lec1.qmd) | Course notes for *Introduction to Machine Learning* (Spring 2026) |
-| [**References**](sections/references.qmd) | Consolidated bibliography and literature index |
-| [**License**](sections/license.qmd) | Creative Commons Attribution-NonCommercial-NoDerivatives terms |
+| [**Study Plan**](notes/study_plan.qmd) | Comprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML |
+| [**UC Berkeley EECS 189**](notes/courses/eecs189/lecture_01.qmd) | Course notes for *Introduction to Machine Learning* (Spring 2026) |
+| [**References**](notes/meta/references.qmd) | Consolidated bibliography and literature index |
+| [**License**](notes/meta/license.qmd) | Creative Commons Attribution-NonCommercial-NoDerivatives terms |
 
 : {.hover .striped}
 
@@ -30,7 +30,7 @@ Quick access to the main sections of this site:
 
 # Programme Overview
 
-The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the [**Study Plan**](sections/study_plan.qmd).
+The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the [**Study Plan**](notes/study_plan.qmd).
 
 | Phase | Topics | Status |
 |:---|:---|:---|
