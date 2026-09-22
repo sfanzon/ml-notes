@@ -1,3 +1,16 @@
 /.quarto/
-
 **/*.quarto_ipynb
+
+# LaTeX intermediate build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.run.xml
+*.tex
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

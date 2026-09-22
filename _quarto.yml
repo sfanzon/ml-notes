@@ -25,6 +25,8 @@ website:
     search: false
     contents:
       - href: index.qmd
+        text: Homepage
+      - href: sections/study_plan.qmd
         text: Study Plan
       - section: "UC Berkeley EECS 189"
         contents:
