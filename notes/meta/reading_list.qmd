@@ -1,6 +1,6 @@
 # Reading List {.unnumbered}
 
-This document aggregates all textbooks, monographs, reference works, lecture notes, courses, and reading recommendations specified across the study plan and repository materials.
+This document aggregates all textbooks, monographs, reference works, lecture notes, courses, and documentation specified across the [**Study Plan**](../study_plan.qmd), the [**Coding Plan**](../coding_plan.qmd), and the project bibliography. Formal citation keys and entries are maintained in [references.bib](../../references.bib) and the [References page](references.qmd).
 
 ---
 
@@ -121,6 +121,18 @@ Connecting mathematical analysis, regularisation theory, Bayesian estimation, an
 
 ## 5. Practical Machine Learning & Software Systems
 
+* **Think Python: How to Think Like a Computer Scientist (3rd ed.)**
+  * **Author:** Allen Downey
+  * **Publication:** Green Tea Press / O'Reilly Media (2024)
+  * **Website:** [allendowney.github.io/ThinkPython](https://allendowney.github.io/ThinkPython/)
+  * **Role:** Primary text for learning core Python from first principles. Prescribed as the foundation for Stage 1 of the [Coding Plan](../coding_plan.qmd#stage-1--python-fundamentals).
+
+* **Deep Learning with PyTorch (2nd ed.)**
+  * **Authors:** Eli Stevens, Luca Antiga, Thomas Viehmann
+  * **Publication:** Manning Publications (2024)
+  * **Website:** [manning.com/books/deep-learning-with-pytorch-second-edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition)
+  * **Role:** Primary textbook for tensor computing, automatic differentiation, neural architectures, and training mechanics. Prescribed for Stage 4 of the [Coding Plan](../coding_plan.qmd#stage-4--deep-learning--tensor-computing-with-pytorch).
+
 * **Machine Learning with PyTorch and Scikit-Learn**
   * **Authors:** Sebastian Raschka, Yuxi (Hayden) Liu, Vahid Mirjalili
   * **Publication:** Packt Publishing (2022)
@@ -237,7 +249,7 @@ Selective audio/visual and lecture companions used to reinforce the weekly codin
 
 * **University of Helsinki — Python Programming MOOC**
   * **Materials:** [programming-26.mooc.fi](https://programming-26.mooc.fi/)
-  * **Role:** Core programming foundations (control flow, data structures, classes, file handling, independent problem solving).
+  * **Role:** Optional in-depth exercise bank for basic programming practice.
 
 * **MIT 6.034 — Artificial Intelligence**
   * **Instructor:** Patrick Winston
@@ -254,15 +266,15 @@ Selective audio/visual and lecture companions used to reinforce the weekly codin
 
 Interactive tools, developer guides, and official library documentations referenced continuously throughout practical implementation:
 
-* **Scientific Python Lectures:** [lectures.scientific-python.org](https://lectures.scientific-python.org/) (NumPy, SciPy, Matplotlib, performance, debugging).
-* **Scientific Python Development Guide:** [learn.scientific-python.org/development](https://learn.scientific-python.org/development/) (Packaging, virtual environments, Git hygiene, `pytest`, benchmarking).
-* **SQLBolt:** [sqlbolt.com](https://sqlbolt.com/) (Interactive SQL tutorial: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, subqueries).
-* **DuckDB Python Documentation:** [duckdb.org/docs/stable/clients/python/overview](https://duckdb.org/docs/stable/clients/python/overview) (Analytical SQL on local tabular datasets).
-* **scikit-learn User Guide:** [scikit-learn.org/stable/user_guide.html](https://scikit-learn.org/stable/user_guide.html).
-* **PyTorch Official Beginner Series & Tutorials:** [docs.pytorch.org/tutorials](https://docs.pytorch.org/tutorials/).
-* **CVXPY Documentation:** [cvxpy.org](https://www.cvxpy.org/) (Convex optimisation modelling).
-* **SciPy `optimize` Documentation:** [docs.scipy.org/doc/scipy/reference/optimize.html](https://docs.scipy.org/doc/scipy/reference/optimize.html).
+* **Scientific Python Lectures:** [lectures.scientific-python.org](https://lectures.scientific-python.org/) (NumPy, SciPy, Matplotlib, performance, debugging). Core resource for Stage 2 of the [Coding Plan](../coding_plan.qmd#stage-2--scientific-python) and Weeks 1–6 of the [Study Plan](../study_plan.qmd).
+* **SQLBolt:** [sqlbolt.com](https://sqlbolt.com/) (Interactive SQL tutorial: `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, subqueries). Core resource for Stage 3 of the [Coding Plan](../coding_plan.qmd#stage-3--sql--relational-data).
+* **DuckDB Python Documentation:** [duckdb.org/docs/stable/clients/python/overview](https://duckdb.org/docs/stable/clients/python/overview) (Analytical SQL on local tabular datasets). Core analytical querying tool for Stage 3 of the [Coding Plan](../coding_plan.qmd#stage-3--sql--relational-data).
+* **PyTorch Official Beginner Series & Tutorials:** [docs.pytorch.org/tutorials](https://docs.pytorch.org/tutorials/). Online implementation companion for Stage 4 of the [Coding Plan](../coding_plan.qmd#stage-4--deep-learning--tensor-computing-with-pytorch) and Weeks 18–20 / Units 29–33 of the [Study Plan](../study_plan.qmd).
+* **Scientific Python Development Guide:** [learn.scientific-python.org/development](https://learn.scientific-python.org/development/) (Packaging, virtual environments, Git hygiene, `pytest`, benchmarking). Reference for software engineering hygiene.
+* **scikit-learn User Guide:** [scikit-learn.org/stable/user_guide.html](https://scikit-learn.org/stable/user_guide.html). Continuous companion alongside ISLP (Weeks 8–13).
+* **CVXPY Documentation:** [cvxpy.org](https://www.cvxpy.org/) (Convex optimisation modelling). Referenced throughout Phase 2.
+* **SciPy `optimize` Documentation:** [docs.scipy.org/doc/scipy/reference/optimize.html](https://docs.scipy.org/doc/scipy/reference/optimize.html). Referenced throughout numerical optimisation units.
 * **NumPy Documentation & Quickstart:** [numpy.org/doc](https://numpy.org/doc/).
 * **pandas Documentation & Getting Started:** [pandas.pydata.org/docs](https://pandas.pydata.org/docs/).
 * **matplotlib Documentation:** [matplotlib.org/stable](https://matplotlib.org/stable/).
-* **JAX Documentation:** [jax.readthedocs.io](https://jax.readthedocs.io/) (`grad`, `vmap`, `jit`, and differentiable scientific programming).
+* **JAX Documentation:** [jax.readthedocs.io](https://jax.readthedocs.io/) (`grad`, `vmap`, `jit`, and differentiable scientific programming). Referenced in Phase 9.

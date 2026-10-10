@@ -1,121 +1,92 @@
 # Coding Plan {.unnumbered}
 
-**Goal:** Become proficient in Python, SQL, and professional scientific software development, with emphasis on scientific computing, optimisation, and machine learning.
+**Goal:** Become proficient in Python, SQL, and professional scientific software development, bridging an applied mathematics background into numerical optimisation, scientific computing, and deep learning.
 
 **Time budget:** 4–5 hours/week  
-**Structure:** Work by module, not by week.
+**Structure:** Work by stage, not by week (~80–110 total hours; roughly 4–6 months).
 
 ---
 
-## Module 1 — Python
+## Learning Sequence Overview
 
-**Core resource:** [University of Helsinki Python Programming MOOC](https://programming-26.mooc.fi/)  
-
-Focus on:
-
-- [ ] Functions, control flow, and data structures
-- [ ] File handling and exceptions
-- [ ] Modules and packages
-- [ ] Classes and object-oriented programming
-- [ ] Independent programming exercises
-
-**Milestone:** Write a small Python program from scratch without AI assistance.
+| Stage | Focus & Core Resource | Estimated Time |
+| :--- | :--- | :--- |
+| **1. Python Fundamentals** | [*Think Python*, 3rd ed.](https://allendowney.github.io/ThinkPython/) (Allen Downey) | 25–35 hours |
+| **2. Scientific Python** | [*Scientific Python Lectures*](https://lectures.scientific-python.org/) (Selected chapters) | 20–25 hours |
+| **3. SQL & Data Querying** | [*SQLBolt*](https://sqlbolt.com/) + [*DuckDB*](https://duckdb.org/docs/stable/clients/python/overview) | 10–15 hours |
+| **4. Deep Learning & Tensors** | [*Deep Learning with PyTorch*, 2nd ed.](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) (Stevens, Antiga, Viehmann) | 25–35 hours |
 
 ---
 
-## Module 2 — Scientific Python
+## Stage 1 — Python Fundamentals
 
-**Core resource:** [Scientific Python Lectures](https://lectures.scientific-python.org/)  
+**Core resource:** [*Think Python*, 3rd edition](https://allendowney.github.io/ThinkPython/) — Allen Downey (free online)
 
-Focus on:
+Written specifically for analytical thinkers. Covers syntax, functions, call stacks, data structures, and basic object-oriented design without cognitive clutter or busywork.
 
-- [ ] NumPy arrays, vectorisation, and broadcasting
-- [ ] Linear algebra and sparse matrices
-- [ ] SciPy optimisation and numerical methods
-- [ ] Matplotlib
-- [ ] pandas
-- [ ] Moving useful code out of notebooks into reusable modules
+**Focus chapters:**
+- [ ] Chapters 1–11: Variables, expressions, functions, conditionals, iteration, strings, lists, dictionaries, tuples
+- [ ] Chapters 13–16: Data structure selection, classes, objects, methods, and files
 
-**Milestone:** Implement a numerical algorithm such as gradient descent, ISTA, or FISTA and produce convergence plots.
+**Milestone:** Write a small, modular Python program from scratch without AI assistance, explaining every line of execution and data structure choice.
 
 ---
 
-## Module 3 — SQL
+## Stage 2 — Scientific Python
 
-**Core resource:** [SQLBolt](https://sqlbolt.com/)  
+**Core resource:** [*Scientific Python Lectures*](https://lectures.scientific-python.org/)  
 
-Learn:
+A self-contained resource written specifically for scientists and mathematicians. Covers array programming, plotting, and numerical algorithms.
+
+**Study these chapters in order:**
+1. [**Python language refresher**](https://lectures.scientific-python.org/intro/language/python_language.html) — Quick review of functions, control flow, and classes in a scientific context.
+2. [**NumPy**](https://lectures.scientific-python.org/intro/numpy/index.html) — Array creation, slicing, indexing, broadcasting rules, vectorisation, and linear algebra.
+3. [**Matplotlib**](https://lectures.scientific-python.org/intro/matplotlib/index.html) — Plotting mathematical curves, 2D fields, convergence rates, and distributions.
+4. [**SciPy**](https://lectures.scientific-python.org/intro/scipy/index.html) — Numerical algorithms. Prioritise:
+   - `scipy.optimize` (unconstrained & constrained minimisation, least squares)
+   - `scipy.linalg` (matrix decompositions, conditioning, solve)
+   - `scipy.integrate` (quadrature & ODE integration)
+   - `scipy.sparse` (sparse matrices and linear operators)
+
+**Milestone:** Implement a numerical optimisation algorithm from scratch in pure NumPy (e.g. gradient descent with Armijo backtracking line search), test it on ill-conditioned quadratics and the Rosenbrock function, produce convergence plots, and benchmark against `scipy.optimize.minimize`.
+
+---
+
+## Stage 3 — SQL & Relational Data
+
+**Core resources:**  
+- [*SQLBolt*](https://sqlbolt.com/) (interactive browser tutorial)  
+- [*DuckDB Python Documentation*](https://duckdb.org/docs/stable/clients/python/overview) (fast analytical in-process SQL)
+
+Learn relational data manipulation to query tabular datasets without relying solely on manual loops or heavy database servers:
 
 - [ ] `SELECT`, `WHERE`, `ORDER BY`
-- [ ] `JOIN`
-- [ ] `GROUP BY`, aggregation, `HAVING`
-- [ ] Subqueries
-- [ ] CTEs
-- [ ] Window functions
+- [ ] Multi-table `JOIN`
+- [ ] `GROUP BY`, aggregation functions, `HAVING`
+- [ ] Subqueries and Common Table Expressions (CTEs)
+- [ ] Basic window functions
+- [ ] Interfacing DuckDB with Python (querying CSV/Parquet files directly into NumPy arrays or pandas DataFrames)
 
-Then use **DuckDB** from Python on real CSV/Parquet data:  
-[DuckDB Python Documentation](https://duckdb.org/docs/stable/clients/python/overview)
-
-**Milestone:** Query and analyse a real dataset using SQL, then pass the result into Python for modelling or visualisation.
+**Milestone:** Query an external CSV/Parquet dataset using SQL in DuckDB, aggregate the data, and pass the clean numerical result directly into Python for mathematical modelling or visualization.
 
 ---
 
-## Module 4 — Software Development
+## Stage 4 — Deep Learning & Tensor Computing with PyTorch
 
-**Core resource:** [Scientific Python Development Guide](https://learn.scientific-python.org/development/)  
+**Core resource:** [*Deep Learning with PyTorch*, 2nd edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)  
+**Online companion:** [Official PyTorch Tutorials](https://docs.pytorch.org/tutorials/beginner/intro.html)
 
-Learn these while developing actual code:
+With Python, NumPy, and basic SQL mastered, translate your mathematical foundation into deep learning and differentiable computing:
 
-- [ ] Git and GitHub
-- [ ] Terminal/Bash basics
-- [ ] Virtual environments and dependencies
-- [ ] `pytest`
-- [ ] Debugging
-- [ ] Profiling
-- [ ] Packaging
-- [ ] Documentation
-- [ ] Basic continuous integration
-
-**Milestone:** Produce a tested, documented Python package that can be installed and run by someone else.
-
----
-
-## Module 5 — Deep Learning & Tensor Computing with PyTorch
-
-**Core resource:** [Official PyTorch Beginner Series & Tutorials](https://docs.pytorch.org/tutorials/beginner/intro.html)  
-**Optional companion:** Raschka, Liu & Mirjalili — *Machine Learning with PyTorch and Scikit-Learn*
-
-Focus on:
-
-- [ ] Tensor operations, strides, memory layout, and device placement (`cpu` / `mps` / `cuda`)
-- [ ] Automatic differentiation with `torch.autograd` (computational graph, `.backward()`, `.detach()`)
+- [ ] Tensor mechanics: storage, strides, views vs copies, and device placement (`cpu` / `mps` / `cuda`)
+- [ ] Automatic differentiation (`torch.autograd`): computational graph mechanics, `.backward()`, `.detach()`, graph retention
 - [ ] Custom `torch.nn.Module` architectures, parameters, and buffers
-- [ ] Data handling with `torch.utils.data.Dataset` and `DataLoader`
-- [ ] Writing explicit training and validation loops with metric tracking and checkpointing
-- [ ] Seed hygiene, determinism, and defensive shape checking (`assert` / dimensions)
-- [ ] Verifying autograd gradients against finite-difference calculations
+- [ ] Data pipelining with `torch.utils.data.Dataset` and `DataLoader`
+- [ ] Writing explicit training and validation loops with loss tracking and checkpointing
+- [ ] Seed hygiene, determinism, and defensive shape checking (`assert` on dimensions)
+- [ ] Validating autograd gradients against finite-difference calculations
 
-**Milestone:** Write a custom dataset, neural model, and complete training loop from a blank file without AI assistance, successfully training on synthetic or benchmark data.
-
----
-
-## Module 6 — Integrated Capstone Project
-
-Build **one substantial project**, rather than many small portfolio projects.
-
-A good choice is a scientific ML, numerical optimisation, or inverse problem project that bridges the full stack:
-
-- [ ] Obtain, simulate, or generate data
-- [ ] Store/query data with SQL where appropriate
-- [ ] Implement the core numerical solver or model (NumPy/SciPy or PyTorch) yourself from first principles
-- [ ] Compare against established libraries or classical baselines
-- [ ] Add defensive tests (`pytest`) and shape assertions
-- [ ] Add reproducible experiments with seed hygiene and structured configuration
-- [ ] Document installation, API, and usage
-- [ ] Publish the repository on GitHub with clean Git hygiene
-- [ ] Write a concise project page for your website
-
-**Milestone:** Another technically competent person can clone the repository, reproduce the experiments from scratch, and understand the design.
+**Milestone:** Build a custom dataset, neural model architecture, and complete training loop from a blank file without AI assistance, training and evaluating on synthetic or benchmark data.
 
 ---
 
@@ -123,26 +94,26 @@ A good choice is a scientific ML, numerical optimisation, or inverse problem pro
 
 For each study session:
 
-1. **Learn:** read/watch only what is needed for the current topic.
-2. **Code:** type and modify the examples yourself.
-3. **Build:** apply the idea to your own small problem.
+1. **Learn:** read only the section needed for the current concept.
+2. **Code:** type and modify the examples yourself—never copy-paste.
+3. **Build:** apply the idea to your own small mathematical or computational problem.
 4. **Debug:** diagnose errors yourself before asking AI.
-5. **Review:** use AI for code review, explanations, tests, and alternative approaches.
+5. **Review:** use AI only *after* your first attempt for code review, alternative approaches, and edge-case unit tests.
 
-The main measure of progress is not course completion. It is whether you can independently write, debug, test, and structure unfamiliar code.
+The ultimate measure of progress is **independence**: taking a mathematical algorithm, implementing it in Python, testing it, debugging it, and explaining every part without assistance.
 
 ---
 
 ## Do Not Learn Yet
 
-Unless a project or job specifically requires them, postpone:
+Unless a project specifically requires them, postpone:
 
 - C++
 - Julia
 - JavaScript/TypeScript
 - Docker beyond basic exposure
-- AWS/Azure/GCP certifications
+- Cloud certifications (AWS/Azure/GCP)
 - Kubernetes
-- additional Python courses
+- Additional generic Python courses
 
-Python + SQL + Git + testing + scientific computing + PyTorch is the core.
+Python + Scientific NumPy/SciPy + SQL + PyTorch is the complete core.

@@ -78,35 +78,23 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
 .Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Lemma {
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Conjecture {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Problem {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Theorem {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Goal {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proposition {
+.Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -114,19 +102,11 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f1f1f2;
   --color2: #c0c0c1;
 }
-.Question {
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Warning {
+.Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -134,21 +114,41 @@ ul.task-list li input[type="checkbox"] {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Goal {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proposition {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 .Assumption {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 </style>
 
@@ -578,7 +578,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="reading-list" class="level1 unnumbered">
 <h1 class="unnumbered">Reading List</h1>
-<p>This document aggregates all textbooks, monographs, reference works, lecture notes, courses, and reading recommendations specified across the study plan and repository materials.</p>
+<p>This document aggregates all textbooks, monographs, reference works, lecture notes, courses, and documentation specified across the <a href="../../notes/study_plan.html"><strong>Study Plan</strong></a>, the <a href="../../notes/coding_plan.html"><strong>Coding Plan</strong></a>, and the project bibliography. Formal citation keys and entries are maintained in <a href="../../references.bib">references.bib</a> and the <a href="../../notes/meta/references.html">References page</a>.</p>
 <hr>
 <section id="core-curriculum-spines" class="level2">
 <h2 class="anchored" data-anchor-id="core-curriculum-spines">1. Core Curriculum Spines</h2>
@@ -741,6 +741,20 @@ ul.task-list li input[type="checkbox"] {
 <section id="practical-machine-learning-software-systems" class="level2">
 <h2 class="anchored" data-anchor-id="practical-machine-learning-software-systems">5. Practical Machine Learning &amp; Software Systems</h2>
 <ul>
+<li><strong>Think Python: How to Think Like a Computer Scientist (3rd ed.)</strong>
+<ul>
+<li><strong>Author:</strong> Allen Downey</li>
+<li><strong>Publication:</strong> Green Tea Press / O’Reilly Media (2024)</li>
+<li><strong>Website:</strong> <a href="https://allendowney.github.io/ThinkPython/">allendowney.github.io/ThinkPython</a></li>
+<li><strong>Role:</strong> Primary text for learning core Python from first principles. Prescribed as the foundation for Stage 1 of the <a href="../../notes/coding_plan.html#stage-1--python-fundamentals">Coding Plan</a>.</li>
+</ul></li>
+<li><strong>Deep Learning with PyTorch (2nd ed.)</strong>
+<ul>
+<li><strong>Authors:</strong> Eli Stevens, Luca Antiga, Thomas Viehmann</li>
+<li><strong>Publication:</strong> Manning Publications (2024)</li>
+<li><strong>Website:</strong> <a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition">manning.com/books/deep-learning-with-pytorch-second-edition</a></li>
+<li><strong>Role:</strong> Primary textbook for tensor computing, automatic differentiation, neural architectures, and training mechanics. Prescribed for Stage 4 of the <a href="../../notes/coding_plan.html#stage-4--deep-learning--tensor-computing-with-pytorch">Coding Plan</a>.</li>
+</ul></li>
 <li><strong>Machine Learning with PyTorch and Scikit-Learn</strong>
 <ul>
 <li><strong>Authors:</strong> Sebastian Raschka, Yuxi (Hayden) Liu, Vahid Mirjalili</li>
@@ -881,7 +895,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>University of Helsinki — Python Programming MOOC</strong>
 <ul>
 <li><strong>Materials:</strong> <a href="https://programming-26.mooc.fi/">programming-26.mooc.fi</a></li>
-<li><strong>Role:</strong> Core programming foundations (control flow, data structures, classes, file handling, independent problem solving).</li>
+<li><strong>Role:</strong> Optional in-depth exercise bank for basic programming practice.</li>
 </ul></li>
 <li><strong>MIT 6.034 — Artificial Intelligence</strong>
 <ul>
@@ -901,18 +915,18 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="official-framework-documentation-interactive-guides">9. Official Framework Documentation &amp; Interactive Guides</h2>
 <p>Interactive tools, developer guides, and official library documentations referenced continuously throughout practical implementation:</p>
 <ul>
-<li><strong>Scientific Python Lectures:</strong> <a href="https://lectures.scientific-python.org/">lectures.scientific-python.org</a> (NumPy, SciPy, Matplotlib, performance, debugging).</li>
-<li><strong>Scientific Python Development Guide:</strong> <a href="https://learn.scientific-python.org/development/">learn.scientific-python.org/development</a> (Packaging, virtual environments, Git hygiene, <code>pytest</code>, benchmarking).</li>
-<li><strong>SQLBolt:</strong> <a href="https://sqlbolt.com/">sqlbolt.com</a> (Interactive SQL tutorial: <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, subqueries).</li>
-<li><strong>DuckDB Python Documentation:</strong> <a href="https://duckdb.org/docs/stable/clients/python/overview">duckdb.org/docs/stable/clients/python/overview</a> (Analytical SQL on local tabular datasets).</li>
-<li><strong>scikit-learn User Guide:</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org/stable/user_guide.html</a>.</li>
-<li><strong>PyTorch Official Beginner Series &amp; Tutorials:</strong> <a href="https://docs.pytorch.org/tutorials/">docs.pytorch.org/tutorials</a>.</li>
-<li><strong>CVXPY Documentation:</strong> <a href="https://www.cvxpy.org/">cvxpy.org</a> (Convex optimisation modelling).</li>
-<li><strong>SciPy <code>optimize</code> Documentation:</strong> <a href="https://docs.scipy.org/doc/scipy/reference/optimize.html">docs.scipy.org/doc/scipy/reference/optimize.html</a>.</li>
+<li><strong>Scientific Python Lectures:</strong> <a href="https://lectures.scientific-python.org/">lectures.scientific-python.org</a> (NumPy, SciPy, Matplotlib, performance, debugging). Core resource for Stage 2 of the <a href="../../notes/coding_plan.html#stage-2--scientific-python">Coding Plan</a> and Weeks 1–6 of the <a href="../../notes/study_plan.html">Study Plan</a>.</li>
+<li><strong>SQLBolt:</strong> <a href="https://sqlbolt.com/">sqlbolt.com</a> (Interactive SQL tutorial: <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, subqueries). Core resource for Stage 3 of the <a href="../../notes/coding_plan.html#stage-3--sql--relational-data">Coding Plan</a>.</li>
+<li><strong>DuckDB Python Documentation:</strong> <a href="https://duckdb.org/docs/stable/clients/python/overview">duckdb.org/docs/stable/clients/python/overview</a> (Analytical SQL on local tabular datasets). Core analytical querying tool for Stage 3 of the <a href="../../notes/coding_plan.html#stage-3--sql--relational-data">Coding Plan</a>.</li>
+<li><strong>PyTorch Official Beginner Series &amp; Tutorials:</strong> <a href="https://docs.pytorch.org/tutorials/">docs.pytorch.org/tutorials</a>. Online implementation companion for Stage 4 of the <a href="../../notes/coding_plan.html#stage-4--deep-learning--tensor-computing-with-pytorch">Coding Plan</a> and Weeks 18–20 / Units 29–33 of the <a href="../../notes/study_plan.html">Study Plan</a>.</li>
+<li><strong>Scientific Python Development Guide:</strong> <a href="https://learn.scientific-python.org/development/">learn.scientific-python.org/development</a> (Packaging, virtual environments, Git hygiene, <code>pytest</code>, benchmarking). Reference for software engineering hygiene.</li>
+<li><strong>scikit-learn User Guide:</strong> <a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn.org/stable/user_guide.html</a>. Continuous companion alongside ISLP (Weeks 8–13).</li>
+<li><strong>CVXPY Documentation:</strong> <a href="https://www.cvxpy.org/">cvxpy.org</a> (Convex optimisation modelling). Referenced throughout Phase 2.</li>
+<li><strong>SciPy <code>optimize</code> Documentation:</strong> <a href="https://docs.scipy.org/doc/scipy/reference/optimize.html">docs.scipy.org/doc/scipy/reference/optimize.html</a>. Referenced throughout numerical optimisation units.</li>
 <li><strong>NumPy Documentation &amp; Quickstart:</strong> <a href="https://numpy.org/doc/">numpy.org/doc</a>.</li>
 <li><strong>pandas Documentation &amp; Getting Started:</strong> <a href="https://pandas.pydata.org/docs/">pandas.pydata.org/docs</a>.</li>
 <li><strong>matplotlib Documentation:</strong> <a href="https://matplotlib.org/stable/">matplotlib.org/stable</a>.</li>
-<li><strong>JAX Documentation:</strong> <a href="https://jax.readthedocs.io/">jax.readthedocs.io</a> (<code>grad</code>, <code>vmap</code>, <code>jit</code>, and differentiable scientific programming).</li>
+<li><strong>JAX Documentation:</strong> <a href="https://jax.readthedocs.io/">jax.readthedocs.io</a> (<code>grad</code>, <code>vmap</code>, <code>jit</code>, and differentiable scientific programming). Referenced in Phase 9.</li>
 </ul>
 
 

@@ -78,13 +78,21 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.Question {
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
+}
+.Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
 .Example {
   --color1: #bce5de;
@@ -98,31 +106,23 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f1f1f2;
   --color2: #c0c0c1;
 }
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Important {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
 .Remark {
   --color1: #bce5de;
   --color2: #21aa93;
 }
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.Assumption {
+.Question {
   --color1: #f4cce0;
   --color2: #db4d92;
-}
-.Proposition {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
 }
 .Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -130,23 +130,23 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.Assumption {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 .Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Warning {
+.Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
 .Goal {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Warning {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -521,12 +521,11 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#coding-plan" id="toc-coding-plan" class="nav-link active" data-scroll-target="#coding-plan">Coding Plan</a>
   <ul class="collapse">
-  <li><a href="#module-1-python" id="toc-module-1-python" class="nav-link" data-scroll-target="#module-1-python">Module 1 — Python</a></li>
-  <li><a href="#module-2-scientific-python" id="toc-module-2-scientific-python" class="nav-link" data-scroll-target="#module-2-scientific-python">Module 2 — Scientific Python</a></li>
-  <li><a href="#module-3-sql" id="toc-module-3-sql" class="nav-link" data-scroll-target="#module-3-sql">Module 3 — SQL</a></li>
-  <li><a href="#module-4-software-development" id="toc-module-4-software-development" class="nav-link" data-scroll-target="#module-4-software-development">Module 4 — Software Development</a></li>
-  <li><a href="#module-5-deep-learning-tensor-computing-with-pytorch" id="toc-module-5-deep-learning-tensor-computing-with-pytorch" class="nav-link" data-scroll-target="#module-5-deep-learning-tensor-computing-with-pytorch">Module 5 — Deep Learning &amp; Tensor Computing with PyTorch</a></li>
-  <li><a href="#module-6-integrated-capstone-project" id="toc-module-6-integrated-capstone-project" class="nav-link" data-scroll-target="#module-6-integrated-capstone-project">Module 6 — Integrated Capstone Project</a></li>
+  <li><a href="#learning-sequence-overview" id="toc-learning-sequence-overview" class="nav-link" data-scroll-target="#learning-sequence-overview">Learning Sequence Overview</a></li>
+  <li><a href="#stage-1-python-fundamentals" id="toc-stage-1-python-fundamentals" class="nav-link" data-scroll-target="#stage-1-python-fundamentals">Stage 1 — Python Fundamentals</a></li>
+  <li><a href="#stage-2-scientific-python" id="toc-stage-2-scientific-python" class="nav-link" data-scroll-target="#stage-2-scientific-python">Stage 2 — Scientific Python</a></li>
+  <li><a href="#stage-3-sql-relational-data" id="toc-stage-3-sql-relational-data" class="nav-link" data-scroll-target="#stage-3-sql-relational-data">Stage 3 — SQL &amp; Relational Data</a></li>
+  <li><a href="#stage-4-deep-learning-tensor-computing-with-pytorch" id="toc-stage-4-deep-learning-tensor-computing-with-pytorch" class="nav-link" data-scroll-target="#stage-4-deep-learning-tensor-computing-with-pytorch">Stage 4 — Deep Learning &amp; Tensor Computing with PyTorch</a></li>
   <li><a href="#working-method" id="toc-working-method" class="nav-link" data-scroll-target="#working-method">Working Method</a></li>
   <li><a href="#do-not-learn-yet" id="toc-do-not-learn-yet" class="nav-link" data-scroll-target="#do-not-learn-yet">Do Not Learn Yet</a></li>
   </ul></li>
@@ -569,135 +568,121 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="coding-plan" class="level1 unnumbered">
 <h1 class="unnumbered">Coding Plan</h1>
-<p><strong>Goal:</strong> Become proficient in Python, SQL, and professional scientific software development, with emphasis on scientific computing, optimisation, and machine learning.</p>
+<p><strong>Goal:</strong> Become proficient in Python, SQL, and professional scientific software development, bridging an applied mathematics background into numerical optimisation, scientific computing, and deep learning.</p>
 <p><strong>Time budget:</strong> 4–5 hours/week<br>
-<strong>Structure:</strong> Work by module, not by week.</p>
+<strong>Structure:</strong> Work by stage, not by week (~80–110 total hours; roughly 4–6 months).</p>
 <hr>
-<section id="module-1-python" class="level2">
-<h2 class="anchored" data-anchor-id="module-1-python">Module 1 — Python</h2>
-<p><strong>Core resource:</strong> <a href="https://programming-26.mooc.fi/">University of Helsinki Python Programming MOOC</a></p>
-<p>Focus on:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Functions, control flow, and data structures</label></li>
-<li><label><input type="checkbox">File handling and exceptions</label></li>
-<li><label><input type="checkbox">Modules and packages</label></li>
-<li><label><input type="checkbox">Classes and object-oriented programming</label></li>
-<li><label><input type="checkbox">Independent programming exercises</label></li>
-</ul>
-<p><strong>Milestone:</strong> Write a small Python program from scratch without AI assistance.</p>
+<section id="learning-sequence-overview" class="level2">
+<h2 class="anchored" data-anchor-id="learning-sequence-overview">Learning Sequence Overview</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Focus &amp; Core Resource</th>
+<th style="text-align: left;">Estimated Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Python Fundamentals</strong></td>
+<td style="text-align: left;"><a href="https://allendowney.github.io/ThinkPython/"><em>Think Python</em>, 3rd ed.</a> (Allen Downey)</td>
+<td style="text-align: left;">25–35 hours</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Scientific Python</strong></td>
+<td style="text-align: left;"><a href="https://lectures.scientific-python.org/"><em>Scientific Python Lectures</em></a> (Selected chapters)</td>
+<td style="text-align: left;">20–25 hours</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. SQL &amp; Data Querying</strong></td>
+<td style="text-align: left;"><a href="https://sqlbolt.com/"><em>SQLBolt</em></a> + <a href="https://duckdb.org/docs/stable/clients/python/overview"><em>DuckDB</em></a></td>
+<td style="text-align: left;">10–15 hours</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Deep Learning &amp; Tensors</strong></td>
+<td style="text-align: left;"><a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition"><em>Deep Learning with PyTorch</em>, 2nd ed.</a> (Stevens, Antiga, Viehmann)</td>
+<td style="text-align: left;">25–35 hours</td>
+</tr>
+</tbody>
+</table>
 <hr>
 </section>
-<section id="module-2-scientific-python" class="level2">
-<h2 class="anchored" data-anchor-id="module-2-scientific-python">Module 2 — Scientific Python</h2>
-<p><strong>Core resource:</strong> <a href="https://lectures.scientific-python.org/">Scientific Python Lectures</a></p>
-<p>Focus on:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">NumPy arrays, vectorisation, and broadcasting</label></li>
-<li><label><input type="checkbox">Linear algebra and sparse matrices</label></li>
-<li><label><input type="checkbox">SciPy optimisation and numerical methods</label></li>
-<li><label><input type="checkbox">Matplotlib</label></li>
-<li><label><input type="checkbox">pandas</label></li>
-<li><label><input type="checkbox">Moving useful code out of notebooks into reusable modules</label></li>
-</ul>
-<p><strong>Milestone:</strong> Implement a numerical algorithm such as gradient descent, ISTA, or FISTA and produce convergence plots.</p>
+<section id="stage-1-python-fundamentals" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-python-fundamentals">Stage 1 — Python Fundamentals</h2>
+<p><strong>Core resource:</strong> <a href="https://allendowney.github.io/ThinkPython/"><em>Think Python</em>, 3rd edition</a> — Allen Downey (free online)</p>
+<p>Written specifically for analytical thinkers. Covers syntax, functions, call stacks, data structures, and basic object-oriented design without cognitive clutter or busywork.</p>
+<p><strong>Focus chapters:</strong> - [ ] Chapters 1–11: Variables, expressions, functions, conditionals, iteration, strings, lists, dictionaries, tuples - [ ] Chapters 13–16: Data structure selection, classes, objects, methods, and files</p>
+<p><strong>Milestone:</strong> Write a small, modular Python program from scratch without AI assistance, explaining every line of execution and data structure choice.</p>
 <hr>
 </section>
-<section id="module-3-sql" class="level2">
-<h2 class="anchored" data-anchor-id="module-3-sql">Module 3 — SQL</h2>
-<p><strong>Core resource:</strong> <a href="https://sqlbolt.com/">SQLBolt</a></p>
-<p>Learn:</p>
+<section id="stage-2-scientific-python" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-scientific-python">Stage 2 — Scientific Python</h2>
+<p><strong>Core resource:</strong> <a href="https://lectures.scientific-python.org/"><em>Scientific Python Lectures</em></a></p>
+<p>A self-contained resource written specifically for scientists and mathematicians. Covers array programming, plotting, and numerical algorithms.</p>
+<p><strong>Study these chapters in order:</strong> 1. <a href="https://lectures.scientific-python.org/intro/language/python_language.html"><strong>Python language refresher</strong></a> — Quick review of functions, control flow, and classes in a scientific context. 2. <a href="https://lectures.scientific-python.org/intro/numpy/index.html"><strong>NumPy</strong></a> — Array creation, slicing, indexing, broadcasting rules, vectorisation, and linear algebra. 3. <a href="https://lectures.scientific-python.org/intro/matplotlib/index.html"><strong>Matplotlib</strong></a> — Plotting mathematical curves, 2D fields, convergence rates, and distributions. 4. <a href="https://lectures.scientific-python.org/intro/scipy/index.html"><strong>SciPy</strong></a> — Numerical algorithms. Prioritise: - <code>scipy.optimize</code> (unconstrained &amp; constrained minimisation, least squares) - <code>scipy.linalg</code> (matrix decompositions, conditioning, solve) - <code>scipy.integrate</code> (quadrature &amp; ODE integration) - <code>scipy.sparse</code> (sparse matrices and linear operators)</p>
+<p><strong>Milestone:</strong> Implement a numerical optimisation algorithm from scratch in pure NumPy (e.g.&nbsp;gradient descent with Armijo backtracking line search), test it on ill-conditioned quadratics and the Rosenbrock function, produce convergence plots, and benchmark against <code>scipy.optimize.minimize</code>.</p>
+<hr>
+</section>
+<section id="stage-3-sql-relational-data" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-sql-relational-data">Stage 3 — SQL &amp; Relational Data</h2>
+<p><strong>Core resources:</strong><br>
+- <a href="https://sqlbolt.com/"><em>SQLBolt</em></a> (interactive browser tutorial)<br>
+- <a href="https://duckdb.org/docs/stable/clients/python/overview"><em>DuckDB Python Documentation</em></a> (fast analytical in-process SQL)</p>
+<p>Learn relational data manipulation to query tabular datasets without relying solely on manual loops or heavy database servers:</p>
 <ul class="task-list">
 <li><label><input type="checkbox"><code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code></label></li>
-<li><label><input type="checkbox"><code>JOIN</code></label></li>
-<li><label><input type="checkbox"><code>GROUP BY</code>, aggregation, <code>HAVING</code></label></li>
-<li><label><input type="checkbox">Subqueries</label></li>
-<li><label><input type="checkbox">CTEs</label></li>
-<li><label><input type="checkbox">Window functions</label></li>
+<li><label><input type="checkbox">Multi-table <code>JOIN</code></label></li>
+<li><label><input type="checkbox"><code>GROUP BY</code>, aggregation functions, <code>HAVING</code></label></li>
+<li><label><input type="checkbox">Subqueries and Common Table Expressions (CTEs)</label></li>
+<li><label><input type="checkbox">Basic window functions</label></li>
+<li><label><input type="checkbox">Interfacing DuckDB with Python (querying CSV/Parquet files directly into NumPy arrays or pandas DataFrames)</label></li>
 </ul>
-<p>Then use <strong>DuckDB</strong> from Python on real CSV/Parquet data:<br>
-<a href="https://duckdb.org/docs/stable/clients/python/overview">DuckDB Python Documentation</a></p>
-<p><strong>Milestone:</strong> Query and analyse a real dataset using SQL, then pass the result into Python for modelling or visualisation.</p>
+<p><strong>Milestone:</strong> Query an external CSV/Parquet dataset using SQL in DuckDB, aggregate the data, and pass the clean numerical result directly into Python for mathematical modelling or visualization.</p>
 <hr>
 </section>
-<section id="module-4-software-development" class="level2">
-<h2 class="anchored" data-anchor-id="module-4-software-development">Module 4 — Software Development</h2>
-<p><strong>Core resource:</strong> <a href="https://learn.scientific-python.org/development/">Scientific Python Development Guide</a></p>
-<p>Learn these while developing actual code:</p>
+<section id="stage-4-deep-learning-tensor-computing-with-pytorch" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-deep-learning-tensor-computing-with-pytorch">Stage 4 — Deep Learning &amp; Tensor Computing with PyTorch</h2>
+<p><strong>Core resource:</strong> <a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition"><em>Deep Learning with PyTorch</em>, 2nd edition</a> — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)<br>
+<strong>Online companion:</strong> <a href="https://docs.pytorch.org/tutorials/beginner/intro.html">Official PyTorch Tutorials</a></p>
+<p>With Python, NumPy, and basic SQL mastered, translate your mathematical foundation into deep learning and differentiable computing:</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Git and GitHub</label></li>
-<li><label><input type="checkbox">Terminal/Bash basics</label></li>
-<li><label><input type="checkbox">Virtual environments and dependencies</label></li>
-<li><label><input type="checkbox"><code>pytest</code></label></li>
-<li><label><input type="checkbox">Debugging</label></li>
-<li><label><input type="checkbox">Profiling</label></li>
-<li><label><input type="checkbox">Packaging</label></li>
-<li><label><input type="checkbox">Documentation</label></li>
-<li><label><input type="checkbox">Basic continuous integration</label></li>
-</ul>
-<p><strong>Milestone:</strong> Produce a tested, documented Python package that can be installed and run by someone else.</p>
-<hr>
-</section>
-<section id="module-5-deep-learning-tensor-computing-with-pytorch" class="level2">
-<h2 class="anchored" data-anchor-id="module-5-deep-learning-tensor-computing-with-pytorch">Module 5 — Deep Learning &amp; Tensor Computing with PyTorch</h2>
-<p><strong>Core resource:</strong> <a href="https://docs.pytorch.org/tutorials/beginner/intro.html">Official PyTorch Beginner Series &amp; Tutorials</a><br>
-<strong>Optional companion:</strong> Raschka, Liu &amp; Mirjalili — <em>Machine Learning with PyTorch and Scikit-Learn</em></p>
-<p>Focus on:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Tensor operations, strides, memory layout, and device placement (<code>cpu</code> / <code>mps</code> / <code>cuda</code>)</label></li>
-<li><label><input type="checkbox">Automatic differentiation with <code>torch.autograd</code> (computational graph, <code>.backward()</code>, <code>.detach()</code>)</label></li>
+<li><label><input type="checkbox">Tensor mechanics: storage, strides, views vs copies, and device placement (<code>cpu</code> / <code>mps</code> / <code>cuda</code>)</label></li>
+<li><label><input type="checkbox">Automatic differentiation (<code>torch.autograd</code>): computational graph mechanics, <code>.backward()</code>, <code>.detach()</code>, graph retention</label></li>
 <li><label><input type="checkbox">Custom <code>torch.nn.Module</code> architectures, parameters, and buffers</label></li>
-<li><label><input type="checkbox">Data handling with <code>torch.utils.data.Dataset</code> and <code>DataLoader</code></label></li>
-<li><label><input type="checkbox">Writing explicit training and validation loops with metric tracking and checkpointing</label></li>
-<li><label><input type="checkbox">Seed hygiene, determinism, and defensive shape checking (<code>assert</code> / dimensions)</label></li>
-<li><label><input type="checkbox">Verifying autograd gradients against finite-difference calculations</label></li>
+<li><label><input type="checkbox">Data pipelining with <code>torch.utils.data.Dataset</code> and <code>DataLoader</code></label></li>
+<li><label><input type="checkbox">Writing explicit training and validation loops with loss tracking and checkpointing</label></li>
+<li><label><input type="checkbox">Seed hygiene, determinism, and defensive shape checking (<code>assert</code> on dimensions)</label></li>
+<li><label><input type="checkbox">Validating autograd gradients against finite-difference calculations</label></li>
 </ul>
-<p><strong>Milestone:</strong> Write a custom dataset, neural model, and complete training loop from a blank file without AI assistance, successfully training on synthetic or benchmark data.</p>
-<hr>
-</section>
-<section id="module-6-integrated-capstone-project" class="level2">
-<h2 class="anchored" data-anchor-id="module-6-integrated-capstone-project">Module 6 — Integrated Capstone Project</h2>
-<p>Build <strong>one substantial project</strong>, rather than many small portfolio projects.</p>
-<p>A good choice is a scientific ML, numerical optimisation, or inverse problem project that bridges the full stack:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Obtain, simulate, or generate data</label></li>
-<li><label><input type="checkbox">Store/query data with SQL where appropriate</label></li>
-<li><label><input type="checkbox">Implement the core numerical solver or model (NumPy/SciPy or PyTorch) yourself from first principles</label></li>
-<li><label><input type="checkbox">Compare against established libraries or classical baselines</label></li>
-<li><label><input type="checkbox">Add defensive tests (<code>pytest</code>) and shape assertions</label></li>
-<li><label><input type="checkbox">Add reproducible experiments with seed hygiene and structured configuration</label></li>
-<li><label><input type="checkbox">Document installation, API, and usage</label></li>
-<li><label><input type="checkbox">Publish the repository on GitHub with clean Git hygiene</label></li>
-<li><label><input type="checkbox">Write a concise project page for your website</label></li>
-</ul>
-<p><strong>Milestone:</strong> Another technically competent person can clone the repository, reproduce the experiments from scratch, and understand the design.</p>
+<p><strong>Milestone:</strong> Build a custom dataset, neural model architecture, and complete training loop from a blank file without AI assistance, training and evaluating on synthetic or benchmark data.</p>
 <hr>
 </section>
 <section id="working-method" class="level2">
 <h2 class="anchored" data-anchor-id="working-method">Working Method</h2>
 <p>For each study session:</p>
 <ol type="1">
-<li><strong>Learn:</strong> read/watch only what is needed for the current topic.</li>
-<li><strong>Code:</strong> type and modify the examples yourself.</li>
-<li><strong>Build:</strong> apply the idea to your own small problem.</li>
+<li><strong>Learn:</strong> read only the section needed for the current concept.</li>
+<li><strong>Code:</strong> type and modify the examples yourself—never copy-paste.</li>
+<li><strong>Build:</strong> apply the idea to your own small mathematical or computational problem.</li>
 <li><strong>Debug:</strong> diagnose errors yourself before asking AI.</li>
-<li><strong>Review:</strong> use AI for code review, explanations, tests, and alternative approaches.</li>
+<li><strong>Review:</strong> use AI only <em>after</em> your first attempt for code review, alternative approaches, and edge-case unit tests.</li>
 </ol>
-<p>The main measure of progress is not course completion. It is whether you can independently write, debug, test, and structure unfamiliar code.</p>
+<p>The ultimate measure of progress is <strong>independence</strong>: taking a mathematical algorithm, implementing it in Python, testing it, debugging it, and explaining every part without assistance.</p>
 <hr>
 </section>
 <section id="do-not-learn-yet" class="level2">
 <h2 class="anchored" data-anchor-id="do-not-learn-yet">Do Not Learn Yet</h2>
-<p>Unless a project or job specifically requires them, postpone:</p>
+<p>Unless a project specifically requires them, postpone:</p>
 <ul>
 <li>C++</li>
 <li>Julia</li>
 <li>JavaScript/TypeScript</li>
 <li>Docker beyond basic exposure</li>
-<li>AWS/Azure/GCP certifications</li>
+<li>Cloud certifications (AWS/Azure/GCP)</li>
 <li>Kubernetes</li>
-<li>additional Python courses</li>
+<li>Additional generic Python courses</li>
 </ul>
-<p>Python + SQL + Git + testing + scientific computing + PyTorch is the core.</p>
+<p>Python + Scientific NumPy/SciPy + SQL + PyTorch is the complete core.</p>
 
 
 </section>
