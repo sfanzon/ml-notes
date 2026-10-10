@@ -32,6 +32,8 @@ website:
         text: Homepage
       - href: notes/study_plan.qmd
         text: Study Plan
+      - href: notes/coding_plan.qmd
+        text: Coding Plan
       - section: "Courses"
         contents:
           - section: "UC Berkeley EECS 189"
@@ -66,6 +68,8 @@ website:
             text: "11 - Synthesis"
       - section: "Reference"
         contents:
+          - href: notes/meta/reading_list.qmd
+            text: Reading List
           - href: notes/meta/references.qmd
             text: References
           - href: notes/meta/license.qmd

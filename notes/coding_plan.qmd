@@ -1,4 +1,4 @@
-# Learning to Code — Study Plan
+# Coding Plan {.unnumbered}
 
 **Goal:** Become proficient in Python, SQL, and professional scientific software development, with emphasis on scientific computing, optimisation, and machine learning.
 
@@ -9,8 +9,7 @@
 
 ## Module 1 — Python
 
-**Core resource:** University of Helsinki Python Programming MOOC  
-https://programming-26.mooc.fi/
+**Core resource:** [University of Helsinki Python Programming MOOC](https://programming-26.mooc.fi/)  
 
 Focus on:
 
@@ -26,8 +25,7 @@ Focus on:
 
 ## Module 2 — Scientific Python
 
-**Core resource:** Scientific Python Lectures  
-https://lectures.scientific-python.org/
+**Core resource:** [Scientific Python Lectures](https://lectures.scientific-python.org/)  
 
 Focus on:
 
@@ -44,8 +42,7 @@ Focus on:
 
 ## Module 3 — SQL
 
-**Core resource:** SQLBolt  
-https://sqlbolt.com/
+**Core resource:** [SQLBolt](https://sqlbolt.com/)  
 
 Learn:
 
@@ -57,7 +54,7 @@ Learn:
 - [ ] Window functions
 
 Then use **DuckDB** from Python on real CSV/Parquet data:  
-https://duckdb.org/docs/stable/clients/python/overview
+[DuckDB Python Documentation](https://duckdb.org/docs/stable/clients/python/overview)
 
 **Milestone:** Query and analyse a real dataset using SQL, then pass the result into Python for modelling or visualisation.
 
@@ -65,8 +62,7 @@ https://duckdb.org/docs/stable/clients/python/overview
 
 ## Module 4 — Software Development
 
-**Core resource:** Scientific Python Development Guide  
-https://learn.scientific-python.org/development/
+**Core resource:** [Scientific Python Development Guide](https://learn.scientific-python.org/development/)  
 
 Learn these while developing actual code:
 
@@ -84,28 +80,46 @@ Learn these while developing actual code:
 
 ---
 
-## Module 5 — Integrated Project
+## Module 5 — Deep Learning & Tensor Computing with PyTorch
 
-Build **one substantial project**, rather than many small portfolio projects.
+**Core resource:** [Official PyTorch Beginner Series & Tutorials](https://docs.pytorch.org/tutorials/beginner/intro.html)  
+**Optional companion:** Raschka, Liu & Mirjalili — *Machine Learning with PyTorch and Scikit-Learn*
 
-A good choice is a scientific/optimisation or forecasting project that uses the full stack:
+Focus on:
 
-- [ ] Obtain or generate data
-- [ ] Store/query data with SQL where appropriate
-- [ ] Perform numerical work in NumPy/SciPy
-- [ ] Implement the main model or algorithm yourself
-- [ ] Compare against established libraries
-- [ ] Add tests
-- [ ] Add reproducible experiments
-- [ ] Document installation and usage
-- [ ] Publish the repository on GitHub
-- [ ] Write a concise project page for your website
+- [ ] Tensor operations, strides, memory layout, and device placement (`cpu` / `mps` / `cuda`)
+- [ ] Automatic differentiation with `torch.autograd` (computational graph, `.backward()`, `.detach()`)
+- [ ] Custom `torch.nn.Module` architectures, parameters, and buffers
+- [ ] Data handling with `torch.utils.data.Dataset` and `DataLoader`
+- [ ] Writing explicit training and validation loops with metric tracking and checkpointing
+- [ ] Seed hygiene, determinism, and defensive shape checking (`assert` / dimensions)
+- [ ] Verifying autograd gradients against finite-difference calculations
 
-**Milestone:** Another technically competent person can clone the repository, reproduce the experiments, and understand the design.
+**Milestone:** Write a custom dataset, neural model, and complete training loop from a blank file without AI assistance, successfully training on synthetic or benchmark data.
 
 ---
 
-# Working Method
+## Module 6 — Integrated Capstone Project
+
+Build **one substantial project**, rather than many small portfolio projects.
+
+A good choice is a scientific ML, numerical optimisation, or inverse problem project that bridges the full stack:
+
+- [ ] Obtain, simulate, or generate data
+- [ ] Store/query data with SQL where appropriate
+- [ ] Implement the core numerical solver or model (NumPy/SciPy or PyTorch) yourself from first principles
+- [ ] Compare against established libraries or classical baselines
+- [ ] Add defensive tests (`pytest`) and shape assertions
+- [ ] Add reproducible experiments with seed hygiene and structured configuration
+- [ ] Document installation, API, and usage
+- [ ] Publish the repository on GitHub with clean Git hygiene
+- [ ] Write a concise project page for your website
+
+**Milestone:** Another technically competent person can clone the repository, reproduce the experiments from scratch, and understand the design.
+
+---
+
+## Working Method
 
 For each study session:
 
@@ -119,7 +133,7 @@ The main measure of progress is not course completion. It is whether you can ind
 
 ---
 
-# Do Not Learn Yet
+## Do Not Learn Yet
 
 Unless a project or job specifically requires them, postpone:
 
@@ -131,4 +145,4 @@ Unless a project or job specifically requires them, postpone:
 - Kubernetes
 - additional Python courses
 
-Python + SQL + Git + testing + scientific computing is the core.
+Python + SQL + Git + testing + scientific computing + PyTorch is the core.

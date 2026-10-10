@@ -20,6 +20,8 @@ Quick access to the main sections of this site:
 | Section | Description |
 |:---|:---|
 | [**Study Plan**](notes/study_plan.qmd) | Comprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML |
+| [**Coding Plan**](notes/coding_plan.qmd) | Python, SQL, scientific software development & project milestones |
+| [**Reading List**](notes/meta/reading_list.qmd) | Complete curriculum reading recommendations, textbooks & references |
 | [**UC Berkeley EECS 189**](notes/courses/eecs189/lecture_01.qmd) | Course notes for *Introduction to Machine Learning* (Spring 2026) |
 | [**References**](notes/meta/references.qmd) | Consolidated bibliography and literature index |
 | [**License**](notes/meta/license.qmd) | Creative Commons Attribution-NonCommercial-NoDerivatives terms |
