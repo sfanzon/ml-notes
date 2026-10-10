@@ -78,27 +78,23 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
-}
 .Notation {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
 }
 .Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
 }
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
+.Problem {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
-.Theorem {
+.Question {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -106,35 +102,11 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f1f1f2;
   --color2: #c0c0c1;
 }
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
-}
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
+.Example {
   --color1: #bce5de;
   --color2: #21aa93;
 }
-.Question {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Assumption {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Problem {
+.Goal {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -142,13 +114,41 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Goal {
+.Conjecture {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
+}
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
 .Warning {
   --color1: #f4cce0;
   --color2: #db4d92;
+}
+.Assumption {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Lemma {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Corollary {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Important {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
 }
 </style>
 
@@ -600,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>4. Deep Learning &amp; Tensors</strong></td>
-<td style="text-align: left;"><a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition"><em>Deep Learning with PyTorch</em>, 2nd ed.</a> (Stevens, Antiga, Viehmann)</td>
+<td style="text-align: left;"><a href="https://pytorchstepbystep.com/"><em>Deep Learning with PyTorch Step-by-Step, Vol. I: Fundamentals</em></a> (Daniel Voigt Godoy)</td>
 <td style="text-align: left;">25–35 hours</td>
 </tr>
 </tbody>
@@ -642,18 +642,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="stage-4-deep-learning-tensor-computing-with-pytorch" class="level2">
 <h2 class="anchored" data-anchor-id="stage-4-deep-learning-tensor-computing-with-pytorch">Stage 4 — Deep Learning &amp; Tensor Computing with PyTorch</h2>
-<p><strong>Core resource:</strong> <a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition"><em>Deep Learning with PyTorch</em>, 2nd edition</a> — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)<br>
+<p><strong>Core resource:</strong> <a href="https://pytorchstepbystep.com/"><em>Deep Learning with PyTorch Step-by-Step, Volume I: Fundamentals</em></a> — Daniel Voigt Godoy<br>
+<strong>Advanced follow-up / Reference:</strong> <a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition"><em>Deep Learning with PyTorch</em>, 2nd edition</a> — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)<br>
 <strong>Online companion:</strong> <a href="https://docs.pytorch.org/tutorials/beginner/intro.html">Official PyTorch Tutorials</a></p>
-<p>With Python, NumPy, and basic SQL mastered, translate your mathematical foundation into deep learning and differentiable computing:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Tensor mechanics: storage, strides, views vs copies, and device placement (<code>cpu</code> / <code>mps</code> / <code>cuda</code>)</label></li>
-<li><label><input type="checkbox">Automatic differentiation (<code>torch.autograd</code>): computational graph mechanics, <code>.backward()</code>, <code>.detach()</code>, graph retention</label></li>
-<li><label><input type="checkbox">Custom <code>torch.nn.Module</code> architectures, parameters, and buffers</label></li>
-<li><label><input type="checkbox">Data pipelining with <code>torch.utils.data.Dataset</code> and <code>DataLoader</code></label></li>
-<li><label><input type="checkbox">Writing explicit training and validation loops with loss tracking and checkpointing</label></li>
-<li><label><input type="checkbox">Seed hygiene, determinism, and defensive shape checking (<code>assert</code> on dimensions)</label></li>
-<li><label><input type="checkbox">Validating autograd gradients against finite-difference calculations</label></li>
-</ul>
+<p>Why Godoy’s <em>Volume I</em> is the ideal first PyTorch text: - <strong>Systematic &amp; Contained:</strong> Starts with a simple regression problem and builds up the complete training pipeline across ~276 pages without overwhelming you with unrelated architectures. - <strong>Explains the implementation:</strong> Develops automatic differentiation, gradient descent, neural layers, and training loops step by step. - <strong>PyTorch 2.x updated:</strong> Includes executable Jupyter notebooks and modern best practices.</p>
+<p>Key topics to master: - [ ] Tensor mechanics: storage, strides, views vs copies, and device placement (<code>cpu</code> / <code>mps</code> / <code>cuda</code>) - [ ] Automatic differentiation (<code>torch.autograd</code>): computational graph mechanics, <code>.backward()</code>, <code>.detach()</code>, graph retention - [ ] Custom <code>torch.nn.Module</code> architectures, parameters, and buffers - [ ] Data pipelining with <code>torch.utils.data.Dataset</code> and <code>DataLoader</code> - [ ] Writing explicit training and validation loops with loss tracking and checkpointing - [ ] Seed hygiene, determinism, and defensive shape checking (<code>assert</code> on dimensions) - [ ] Validating autograd gradients against finite-difference calculations</p>
 <p><strong>Milestone:</strong> Build a custom dataset, neural model architecture, and complete training loop from a blank file without AI assistance, training and evaluating on synthetic or benchmark data.</p>
 <hr>
 </section>

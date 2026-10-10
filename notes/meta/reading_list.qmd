@@ -127,11 +127,17 @@ Connecting mathematical analysis, regularisation theory, Bayesian estimation, an
   * **Website:** [allendowney.github.io/ThinkPython](https://allendowney.github.io/ThinkPython/)
   * **Role:** Primary text for learning core Python from first principles. Prescribed as the foundation for Stage 1 of the [Coding Plan](../coding_plan.qmd#stage-1--python-fundamentals).
 
+* **Deep Learning with PyTorch Step-by-Step, Volume I: Fundamentals**
+  * **Author:** Daniel Voigt Godoy
+  * **Publication:** Self-published / Leanpub (Updated for PyTorch 2.x)
+  * **Website:** [pytorchstepbystep.com](https://pytorchstepbystep.com/)
+  * **Role:** Primary text for learning PyTorch from first principles. Starts from linear regression and incrementally develops autograd, custom modules, datasets, and training loops across ~276 contained pages. Prescribed for Stage 4 of the [Coding Plan](../coding_plan.qmd#stage-4--deep-learning--tensor-computing-with-pytorch).
+
 * **Deep Learning with PyTorch (2nd ed.)**
   * **Authors:** Eli Stevens, Luca Antiga, Thomas Viehmann
   * **Publication:** Manning Publications (2024)
   * **Website:** [manning.com/books/deep-learning-with-pytorch-second-edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition)
-  * **Role:** Primary textbook for tensor computing, automatic differentiation, neural architectures, and training mechanics. Prescribed for Stage 4 of the [Coding Plan](../coding_plan.qmd#stage-4--deep-learning--tensor-computing-with-pytorch).
+  * **Role:** Comprehensive reference and advanced follow-up for tensor internals, storage, and scientific applications (e.g. medical imaging) once core programming fluency is established.
 
 * **Machine Learning with PyTorch and Scikit-Learn**
   * **Authors:** Sebastian Raschka, Yuxi (Hayden) Liu, Vahid Mirjalili

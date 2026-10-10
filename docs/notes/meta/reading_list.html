@@ -78,19 +78,19 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-.Important {
-  --color1: #f4cce0;
-  --color2: #db4d92;
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
 .DONE {
   --color1: #cce7b1;
   --color2: #86b754;
 }
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
-.Conjecture {
+.Goal {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -98,11 +98,11 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
+.Conjecture {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
-.Theorem {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -110,31 +110,27 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
 .Example {
   --color1: #bce5de;
   --color2: #21aa93;
+}
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
 .Remark {
   --color1: #bce5de;
   --color2: #21aa93;
 }
-.Goal {
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Question {
-  --color1: #f4cce0;
-  --color2: #db4d92;
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
 }
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Proposition {
+.Lemma {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -142,11 +138,15 @@ ul.task-list li input[type="checkbox"] {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
-.Lemma {
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -748,12 +748,19 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Website:</strong> <a href="https://allendowney.github.io/ThinkPython/">allendowney.github.io/ThinkPython</a></li>
 <li><strong>Role:</strong> Primary text for learning core Python from first principles. Prescribed as the foundation for Stage 1 of the <a href="../../notes/coding_plan.html#stage-1--python-fundamentals">Coding Plan</a>.</li>
 </ul></li>
+<li><strong>Deep Learning with PyTorch Step-by-Step, Volume I: Fundamentals</strong>
+<ul>
+<li><strong>Author:</strong> Daniel Voigt Godoy</li>
+<li><strong>Publication:</strong> Self-published / Leanpub (Updated for PyTorch 2.x)</li>
+<li><strong>Website:</strong> <a href="https://pytorchstepbystep.com/">pytorchstepbystep.com</a></li>
+<li><strong>Role:</strong> Primary text for learning PyTorch from first principles. Starts from linear regression and incrementally develops autograd, custom modules, datasets, and training loops across ~276 contained pages. Prescribed for Stage 4 of the <a href="../../notes/coding_plan.html#stage-4--deep-learning--tensor-computing-with-pytorch">Coding Plan</a>.</li>
+</ul></li>
 <li><strong>Deep Learning with PyTorch (2nd ed.)</strong>
 <ul>
 <li><strong>Authors:</strong> Eli Stevens, Luca Antiga, Thomas Viehmann</li>
 <li><strong>Publication:</strong> Manning Publications (2024)</li>
 <li><strong>Website:</strong> <a href="https://www.manning.com/books/deep-learning-with-pytorch-second-edition">manning.com/books/deep-learning-with-pytorch-second-edition</a></li>
-<li><strong>Role:</strong> Primary textbook for tensor computing, automatic differentiation, neural architectures, and training mechanics. Prescribed for Stage 4 of the <a href="../../notes/coding_plan.html#stage-4--deep-learning--tensor-computing-with-pytorch">Coding Plan</a>.</li>
+<li><strong>Role:</strong> Comprehensive reference and advanced follow-up for tensor internals, storage, and scientific applications (e.g.&nbsp;medical imaging) once core programming fluency is established.</li>
 </ul></li>
 <li><strong>Machine Learning with PyTorch and Scikit-Learn</strong>
 <ul>

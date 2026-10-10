@@ -14,7 +14,7 @@
 | **1. Python Fundamentals** | [*Think Python*, 3rd ed.](https://allendowney.github.io/ThinkPython/) (Allen Downey) | 25–35 hours |
 | **2. Scientific Python** | [*Scientific Python Lectures*](https://lectures.scientific-python.org/) (Selected chapters) | 20–25 hours |
 | **3. SQL & Data Querying** | [*SQLBolt*](https://sqlbolt.com/) + [*DuckDB*](https://duckdb.org/docs/stable/clients/python/overview) | 10–15 hours |
-| **4. Deep Learning & Tensors** | [*Deep Learning with PyTorch*, 2nd ed.](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) (Stevens, Antiga, Viehmann) | 25–35 hours |
+| **4. Deep Learning & Tensors** | [*Deep Learning with PyTorch Step-by-Step, Vol. I: Fundamentals*](https://pytorchstepbystep.com/) (Daniel Voigt Godoy) | 25–35 hours |
 
 ---
 
@@ -73,11 +73,16 @@ Learn relational data manipulation to query tabular datasets without relying sol
 
 ## Stage 4 — Deep Learning & Tensor Computing with PyTorch
 
-**Core resource:** [*Deep Learning with PyTorch*, 2nd edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)  
+**Core resource:** [*Deep Learning with PyTorch Step-by-Step, Volume I: Fundamentals*](https://pytorchstepbystep.com/) — Daniel Voigt Godoy  
+**Advanced follow-up / Reference:** [*Deep Learning with PyTorch*, 2nd edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) — Eli Stevens, Luca Antiga, Thomas Viehmann (Manning)  
 **Online companion:** [Official PyTorch Tutorials](https://docs.pytorch.org/tutorials/beginner/intro.html)
 
-With Python, NumPy, and basic SQL mastered, translate your mathematical foundation into deep learning and differentiable computing:
+Why Godoy's *Volume I* is the ideal first PyTorch text:
+- **Systematic & Contained:** Starts with a simple regression problem and builds up the complete training pipeline across ~276 pages without overwhelming you with unrelated architectures.
+- **Explains the implementation:** Develops automatic differentiation, gradient descent, neural layers, and training loops step by step.
+- **PyTorch 2.x updated:** Includes executable Jupyter notebooks and modern best practices.
 
+Key topics to master:
 - [ ] Tensor mechanics: storage, strides, views vs copies, and device placement (`cpu` / `mps` / `cuda`)
 - [ ] Automatic differentiation (`torch.autograd`): computational graph mechanics, `.backward()`, `.detach()`, graph retention
 - [ ] Custom `torch.nn.Module` architectures, parameters, and buffers
