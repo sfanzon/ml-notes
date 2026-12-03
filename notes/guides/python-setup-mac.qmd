@@ -1,0 +1,750 @@
+---
+title: "Python Setup for Machine Learning on MacOS"
+format:
+  html:
+    number-sections: true
+    number-depth: 2
+---
+
+
+# Install Miniconda
+
+Miniconda is a lightweight installer that includes Python and Conda, a tool for installing packages and managing separate environments for different projects.
+
+Download Miniconda from the [official installation page](https://www.anaconda.com/docs/getting-started/miniconda/install).
+
+Select the **macOS Apple Silicon (ARM64)** graphical installer (`.pkg`) and follow the installation instructions.
+
+Restart Terminal and verify the installation:
+
+```bash
+conda --version
+```
+
+Disable automatic activation of the base environment:
+
+```bash
+conda config --set auto_activate_base false
+```
+
+If Conda activation does not work, initialise Conda for the macOS Zsh shell:
+
+```bash
+conda init zsh
+```
+
+Then restart Terminal.
+
+# Create the ML environment
+
+The `base` environment contains Conda itself and its dependencies. Installing scientific computing and machine learning packages into `base` can introduce dependency conflicts and make Conda more difficult to maintain.
+
+A separate environment allows you to choose the Python version, install and update packages independently of Conda itself, and recreate the environment if dependencies become incompatible.
+
+Create an environment named `ml` with Python 3.13:
+
+```bash
+conda create -n ml python=3.13
+```
+
+Activate the environment:
+
+```bash
+conda activate ml
+```
+
+The terminal prompt should now start with `(ml)`.
+
+Check the Python version and location:
+
+```bash
+python --version
+which python
+```
+
+Deactivate the environment with:
+
+```bash
+conda deactivate
+```
+
+An environment can be activated from any directory. Python scripts and notebooks do not need to be stored inside the environment directory.
+
+# List all Conda environments
+
+List all available Conda environments:
+
+```bash
+conda env list
+```
+
+Alternatively, use the equivalent command:
+
+```bash
+conda info --envs
+```
+
+Example output (installation paths may differ):
+
+```text
+# conda environments:
+#
+base          /opt/anaconda3
+ml         *  /opt/anaconda3/envs/ml
+```
+
+The `*` indicates the currently active environment. In this example, `ml` is active.
+
+# Install packages
+
+Activate the environment:
+
+```bash
+conda activate ml
+```
+
+Install the main scientific computing and machine learning packages:
+
+```bash
+conda install numpy scipy pandas sympy \
+matplotlib seaborn scikit-learn statsmodels \
+cvxpy jupyterlab notebook ipython ipykernel \
+h5py tqdm pillow openpyxl pip graphviz
+```
+
+| Package | Purpose |
+|---|---|
+| `numpy` | Numerical computing and arrays |
+| `scipy` | Scientific computing and optimisation |
+| `pandas` | Data manipulation and analysis |
+| `sympy` | Symbolic mathematics |
+| `matplotlib` | Plotting and visualisation |
+| `seaborn` | Statistical visualisation |
+| `scikit-learn` | Classical machine learning |
+| `statsmodels` | Statistical modelling and inference |
+| `cvxpy` | Convex optimisation |
+| `ipython` | Enhanced interactive Python console |
+| `ipykernel` | Python kernel for Jupyter |
+| `notebook` | Jupyter Notebook |
+| `jupyterlab` | JupyterLab interface |
+| `h5py` | Scientific data storage |
+| `tqdm` | Progress bars |
+| `pillow` | Image processing |
+| `openpyxl` | Reading and writing Excel files |
+| `graphviz` | Graph visualisation |
+| `pip` | Python package installer |
+
+## PyTorch
+
+Install PyTorch and related packages using `pip`:
+
+```bash
+python -m pip install torch torchvision torchaudio torchviz
+```
+
+| Package | Purpose |
+|---|---|
+| `torch` | Deep learning and automatic differentiation |
+| `torchvision` | Computer vision |
+| `torchaudio` | Audio processing |
+| `torchviz` | Computational graph visualisation |
+
+It is possible to use `pip` inside a Conda environment without creating another environment.
+
+As a general rule, install Conda packages first and pip packages afterwards.
+
+## Verify the installation
+
+Start Python:
+
+```bash
+python
+```
+
+Execute the following commands:
+
+```python
+import numpy
+import scipy
+import pandas
+import sklearn
+import torch
+import cvxpy
+
+print(torch.__version__)
+print(torch.backends.mps.is_available())
+```
+
+The final command checks whether PyTorch can access the Apple GPU through Metal Performance Shaders (MPS).
+
+Exit Python:
+
+```python
+exit()
+```
+
+# Ways to run Python
+
+Python can be executed in several ways.
+
+| Method | Description |
+|---|---|
+| Python REPL | Standard interactive Python console |
+| IPython | Enhanced interactive Python console |
+| Python script | Execution of a `.py` file |
+| Jupyter Notebook | Interactive computational notebook |
+| JupyterLab | Notebook-based development environment |
+| VS Code | General-purpose code editor |
+| Quarto | Reproducible computational documents |
+
+All these tools can use the same Conda environment.
+
+## Standard Python console
+
+Activate the environment and start Python:
+
+```bash
+conda activate ml
+python
+```
+
+The prompt `>>>` indicates that Python is ready to accept commands.
+
+For example:
+
+```python
+import numpy as np
+
+x = np.arange(10)
+print(x)
+```
+
+Variables remain available throughout the session.
+
+Exit with:
+
+```python
+exit()
+```
+
+This interactive console is known as a **REPL** (Read–Evaluate–Print Loop).
+
+## IPython
+
+[IPython](https://ipython.org) is an enhanced interactive Python console, particularly useful for scientific computing and experimentation.
+
+Start IPython:
+
+```bash
+conda activate ml
+ipython
+```
+
+IPython provides:
+
+- Tab completion.
+- Syntax highlighting.
+- Command history.
+- Improved error messages.
+- Object inspection.
+- Special commands for interactive computing.
+
+For example:
+
+```python
+import numpy as np
+
+x = np.arange(10)
+x.mean()
+```
+
+Display the documentation of a function:
+
+```python
+np.mean?
+```
+
+Inspect the source code of a function, when available:
+
+```python
+np.mean??
+```
+
+Measure execution time:
+
+```python
+%timeit np.sum(x)
+```
+
+List variables in the current session:
+
+```python
+%whos
+```
+
+Execute a Python script within the current session:
+
+```python
+%run example.py
+```
+
+Clear all user-defined variables:
+
+```python
+%reset
+```
+
+Exit IPython:
+
+```python
+exit()
+```
+
+Commands beginning with `%` are called **magic commands**. They are specific to IPython and IPython-based Jupyter kernels rather than the Python language itself.
+
+::: {.callout-note}
+IPython should not be confused with **PyPI**, the Python Package Index. PyPI is an online repository of Python packages from which `pip` normally downloads packages.
+:::
+
+## Python scripts
+
+Python programs can be saved in files with the `.py` extension.
+
+For example, create a file named `example.py`:
+
+```python
+import numpy as np
+
+x = np.arange(10)
+
+print(x)
+print(x.mean())
+```
+
+In Terminal, navigate to the directory containing the file:
+
+```bash
+cd ~/Documents
+```
+
+Activate the environment and execute the script:
+
+```bash
+conda activate ml
+python example.py
+```
+
+Unlike an interactive console, the Python process normally terminates after the script has finished executing.
+
+## Jupyter
+
+### Register the ML environment
+
+Register the Conda environment as a Jupyter kernel:
+
+```bash
+conda activate ml
+
+python -m ipykernel install --user --name ml \
+--display-name "Python (ML)"
+```
+
+List the available Jupyter kernels:
+
+```bash
+jupyter kernelspec list
+```
+
+A **kernel** is the process responsible for executing the code contained in a notebook.
+
+The notebook interface and the kernel are separate. Consequently, Jupyter can provide access to multiple Python environments.
+
+### Jupyter Notebook
+
+[Jupyter Notebook](https://jupyter.org) is an interactive environment combining executable code, Markdown, mathematical notation, plots and computational results.
+
+Navigate to the desired working directory:
+
+```bash
+cd ~/Documents
+```
+
+Activate the environment and launch Jupyter Notebook:
+
+```bash
+conda activate ml
+jupyter notebook
+```
+
+The interface should open in the web browser.
+
+Create a new notebook and select the kernel `Python (ML)`.
+
+Jupyter notebooks use the `.ipynb` file extension.
+
+A notebook consists of cells, which may contain:
+
+- Python code.
+- Markdown text.
+- LaTeX mathematics.
+
+For example, a code cell may contain:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2*np.pi, 100)
+
+plt.plot(x, np.sin(x))
+plt.show()
+```
+
+Useful keyboard shortcuts:
+
+| Shortcut | Action |
+|---|---|
+| `Shift+Enter` | Execute cell and move to next |
+| `Ctrl+Enter` | Execute current cell |
+| `Esc` | Enter command mode |
+| `Enter` | Enter edit mode |
+| `A` | Insert cell above in command mode |
+| `B` | Insert cell below in command mode |
+| `M` | Convert to Markdown in command mode |
+| `Y` | Convert to code in command mode |
+| `DD` | Delete cell in command mode |
+
+To stop the Jupyter server, return to Terminal and press `Ctrl+C`.
+
+## JupyterLab
+
+JupyterLab provides a more comprehensive interface than Jupyter Notebook, including a file browser, multiple notebooks, terminals and text editors.
+
+Launch JupyterLab:
+
+```bash
+conda activate ml
+jupyter lab
+```
+
+JupyterLab and Jupyter Notebook use the same `.ipynb` file format and can use the same kernels.
+
+## Visual Studio Code
+
+### Install extensions
+
+Install [Visual Studio Code](https://code.visualstudio.com).
+
+From the Extensions panel, install:
+
+- Python (Microsoft).
+- Pylance (Microsoft).
+- Jupyter (Microsoft).
+- Quarto.
+
+### Select the Python interpreter
+
+Open the desired project folder in VS Code.
+
+Open the Command Palette:
+
+```text
+Cmd+Shift+P
+```
+
+Search for:
+
+```text
+Python: Select Interpreter
+```
+
+Select the Python interpreter belonging to the `ml` Conda environment.
+
+Open a new integrated terminal and verify:
+
+```bash
+which python
+python --version
+```
+
+If necessary, activate the environment manually:
+
+```bash
+conda activate ml
+```
+
+### Run Python scripts
+
+Open or create a `.py` file.
+
+Execute the entire script by clicking the Run Python File button in the upper-right corner of the editor.
+
+Alternatively, execute it from the integrated terminal:
+
+```bash
+python example.py
+```
+
+To execute individual lines or selected blocks of code, select the code and press:
+
+```text
+Shift+Enter
+```
+
+The code is sent to an interactive Python session.
+
+### Use IPython inside VS Code
+
+Open the integrated terminal and run:
+
+```bash
+conda activate ml
+ipython
+```
+
+This provides an interactive scientific computing console directly inside VS Code, similar in spirit to the R console in RStudio.
+
+### Use the Python Interactive Window
+
+Python scripts can also be divided into executable cells using the marker `# %%`.
+
+For example:
+
+```python
+# %%
+import numpy as np
+import matplotlib.pyplot as plt
+
+# %%
+x = np.linspace(0, 2*np.pi, 100)
+y = np.sin(x)
+
+# %%
+plt.plot(x, y)
+plt.show()
+```
+
+VS Code displays a **Run Cell** option above each cell.
+
+Executing a cell opens the Python Interactive Window, where numerical output and plots are displayed.
+
+This approach combines the advantages of Python scripts with interactive notebook-style execution.
+
+### Use Jupyter notebooks in VS Code
+
+Open or create a file with the `.ipynb` extension.
+
+Click **Select Kernel** in the upper-right corner of the notebook and select `Python (ML)`.
+
+Cells can then be executed directly inside VS Code without manually launching Jupyter Notebook or JupyterLab in a browser.
+
+The notebook kernel and the selected Python interpreter are separate settings. Ensure that both point to the intended environment.
+
+## Quarto
+
+### Configure Quarto
+
+Install [Quarto](https://quarto.org) and the Quarto extension for VS Code.
+
+Verify the installation:
+
+```bash
+quarto --version
+```
+
+Check Python and Jupyter support:
+
+```bash
+conda activate ml
+quarto check jupyter
+```
+
+### Create a Quarto document
+
+Create a file named `example.qmd` with these contents:
+
+````
+---
+title: "Example"
+format: html
+---
+
+```{{python}}
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 100)
+plt.plot(x, np.sin(x))
+plt.show()
+```
+````
+
+The `{python}` code block runs when Quarto renders the document. Quarto selects an available Python kernel, which needs NumPy and Matplotlib installed. If you registered the `ml` kernel earlier and want to select it explicitly, add `jupyter: ml` to the YAML header. A code block fenced with plain `python` displays the code without running it.
+
+### Render and preview
+
+In VS Code, individual executable cells can be run using the controls displayed above each cell.
+
+In Terminal, activate the environment you want Quarto to use. If you followed this guide, run `conda activate ml`. Then render the document:
+
+```bash
+quarto render example.qmd
+```
+
+To preview the document and refresh it as you edit:
+
+```bash
+quarto preview example.qmd
+```
+
+# Package and environment management
+
+## Conda versus pip
+
+Conda manages:
+
+- Python versions.
+- Virtual environments.
+- Python packages.
+- Non-Python dependencies.
+
+Pip installs Python packages, normally from [PyPI](https://pypi.org).
+
+To install a package with Conda:
+
+```bash
+conda install package
+```
+
+To install a package with pip:
+
+```bash
+python -m pip install package
+```
+
+Using `python -m pip` ensures that pip runs through the currently selected Python interpreter.
+
+## Check and update Python
+
+Check the [official Python downloads page](https://www.python.org/downloads/) for the latest stable release. To see which version you have and what Conda would install in your `ml` environment, run:
+
+```bash
+conda activate ml
+python --version
+conda update python --dry-run
+```
+
+The dry run shows the proposed changes without applying them. To update to the newest Python version compatible with the environment, run:
+
+```bash
+conda update python
+```
+
+This can move you to a newer Python series. Review the proposed package changes before confirming. To preview an update within the Python 3.13 series, run:
+
+```bash
+conda install "python=3.13" --dry-run
+```
+
+To apply the 3.13 update, run `conda install "python=3.13"`. See [Conda’s Python update guide](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-python.html#updating-python) for details.
+
+## Export an environment
+
+Export the environment configuration to a YAML file:
+
+```bash
+conda env export > environment.yml
+```
+
+Recreate the environment using:
+
+```bash
+conda env create -f environment.yml
+```
+
+This is useful for reproducing computational projects on another compatible machine.
+
+## Remove an environment
+
+Deactivate the environment:
+
+```bash
+conda deactivate
+```
+
+Remove it:
+
+```bash
+conda env remove -n ml
+```
+
+This deletes the environment and its installed packages.
+
+# Cheat sheet
+
+## Conda commands
+
+| Operation | Command |
+|---|---|
+| Create environment | `conda create -n ml python=3.13` |
+| Activate environment | `conda activate ml` |
+| Deactivate environment | `conda deactivate` |
+| List environments | `conda env list` |
+| List environments (alternative) | `conda info --envs` |
+| List installed packages | `conda list` |
+| Install package | `conda install package` |
+| Remove package | `conda remove package` |
+| Update package | `conda update package` |
+| Update Python | `conda update python` |
+| Preview a Python update | `conda update python --dry-run` |
+| Preview a Python 3.13 patch update | `conda install "python=3.13" --dry-run` |
+| Update all Conda packages | `conda update --all` |
+| Search for package | `conda search package` |
+| Export environment | `conda env export > environment.yml` |
+| Recreate environment | `conda env create -f environment.yml` |
+| Delete environment | `conda env remove -n ml` |
+
+## Python and Jupyter commands
+
+| Operation | Command |
+|---|---|
+| Python console | `python` |
+| Enhanced Python console | `ipython` |
+| Execute Python script | `python example.py` |
+| Python version | `python --version` |
+| Locate Python interpreter | `which python` |
+| Install package from PyPI | `python -m pip install package` |
+| List pip packages | `python -m pip list` |
+| Check pip dependencies | `python -m pip check` |
+| Launch Jupyter Notebook | `jupyter notebook` |
+| Launch JupyterLab | `jupyter lab` |
+| List Jupyter kernels | `jupyter kernelspec list` |
+| Check Quarto | `quarto check jupyter` |
+| Render Quarto document | `quarto render example.qmd` |
+| Preview Quarto document | `quarto preview example.qmd` |
+
+# Recommended workflow
+
+Use a single Conda environment named `ml` for studying scientific computing, optimisation, statistics and machine learning.
+
+Use:
+
+- **IPython** for quick experiments and exploring Python functions.
+- **Python scripts** for reusable computational implementations.
+- **Quarto** for study notes, mathematics, numerical experiments and research documentation.
+- **Jupyter notebooks** when working with existing course or textbook materials.
+- **VS Code** as the main editor for all these activities.
+
+Additional packages can be installed in the same environment as required.
+
+There is no need to create a separate environment for every project.
+
+# References
+
+- [Conda documentation](https://docs.conda.io)
+- [Python documentation](https://docs.python.org/3/)
+- [IPython documentation](https://ipython.readthedocs.io)
+- [Jupyter documentation](https://docs.jupyter.org)
+- [PyTorch documentation](https://docs.pytorch.org)
+- [VS Code Python documentation](https://code.visualstudio.com/docs/languages/python)
+- [Quarto Python documentation](https://quarto.org/docs/computations/python)

@@ -1,0 +1,142 @@
+# Coding Plan {.unnumbered}
+
+**Goal:** Attain computational literacy and practical machine learning competence, bridging an applied mathematics background directly into scientific computing, statistical learning, and deep learning.
+
+**Time budget:** 4–5 hours/week  
+**Structure:** Work by stage, not by week.
+
+---
+
+## Curriculum Overview
+
+| Stage | Focus & Core Resource | Goal |
+| :--- | :--- | :--- |
+| **1. Python + Numerical Computing** | [**Kong, Siauw & Bayen**](https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/Index.html) (*Python Programming and Numerical Methods*, UC Berkeley) | Computational proficiency |
+| **2. SQL & Relational Data** | [*SQLBolt*](https://sqlbolt.com/) + [*DuckDB*](https://duckdb.org/docs/stable/clients/python/overview) | Tabular data extraction & querying |
+| **3. Statistical Machine Learning** | [**James, Witten, Hastie, Tibshirani & Taylor**](https://www.statlearning.com/) (*An Introduction to Statistical Learning with Applications in Python - ISLP*) | Practical statistical ML |
+| **4. Deep Learning & Tensors** | [**Daniel Voigt Godoy**](https://pytorchstepbystep.com/) (*Deep Learning with PyTorch Step-by-Step, Vol. I: Fundamentals*) | Neural networks and autograd |
+
+---
+
+## Stage 1 — Python Programming & Numerical Methods
+
+**Core resource:** [**Python Programming and Numerical Methods: A Guide for Engineers and Scientists**](https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/Index.html) — Qingkai Kong, Timmy Siauw, Alexandre Bayen (UC Berkeley, free online)
+
+Assumes no previous programming background and combines Python syntax directly with numerical computing. You do not need a second education in numerical analysis or graduate ODEs—you need working computational literacy.
+
+### Part I — Python Programming
+Master the computational language without getting bogged down in generic software engineering:
+- [ ] Variables, data types, and operators
+- [ ] Branching statements and loops
+- [ ] Functions, scoping, and modular design
+- [ ] Data structures (lists, tuples, dictionaries, sets)
+- [ ] NumPy arrays, slicing, indexing, and vectorisation
+- [ ] Plotting with Matplotlib
+- [ ] Basic classes and object-oriented design
+- [ ] Reading/writing files and error handling
+- [ ] Floating-point representation, round-off error, and algorithmic complexity ($O(n)$)
+
+### Part II — Numerical Methods
+For each method: understand the basic algorithm, implement a simple version yourself, learn which NumPy/SciPy function performs it, and understand its main numerical limitations:
+- [ ] **Linear Algebra:** Matrix operations, Gaussian elimination, LU decomposition, condition numbers (`scipy.linalg.solve`, `np.linalg.cond`)
+- [ ] **Least Squares Regression:** QR decomposition, normal equations, polynomial fitting (`np.linalg.lstsq`)
+- [ ] **Root Finding:** Bisection, Newton-Raphson, secant method (`scipy.optimize.root_scalar`)
+- [ ] **Numerical Differentiation:** Finite difference approximations, numerical errors
+- [ ] **Numerical Integration:** Trapezoidal rule, Simpson's rule, Gauss quadrature (`scipy.integrate.quad`)
+- [ ] **Ordinary Differential Equations (ODEs):** Euler's method, Runge-Kutta (RK4), stability, stiffness basics (`scipy.integrate.solve_ivp`)
+- [ ] **Fourier Transforms:** Discrete Fourier Transform (DFT), Fast Fourier Transform (`scipy.fft`)
+
+**Milestone:** Take a numerical algorithm (e.g. gradient descent with line search, or an iterative least-squares solver), implement it in Python, test it on ill-conditioned data, and benchmark it against SciPy.
+
+---
+
+## Stage 2 — SQL & Relational Data
+
+**Core resources:**  
+- [*SQLBolt*](https://sqlbolt.com/) (interactive browser tutorial)  
+- [*DuckDB Python Documentation*](https://duckdb.org/docs/stable/clients/python/overview) (fast analytical in-process SQL)
+
+Learn relational data manipulation to query tabular datasets without relying on manual loops or heavy database servers:
+
+- [ ] `SELECT`, `WHERE`, `ORDER BY`
+- [ ] Multi-table `JOIN`
+- [ ] `GROUP BY`, aggregation functions, `HAVING`
+- [ ] Subqueries and Common Table Expressions (CTEs)
+- [ ] Window functions
+- [ ] Interfacing DuckDB with Python (querying CSV/Parquet files directly into NumPy arrays or pandas DataFrames)
+
+**Milestone:** Query an external CSV/Parquet dataset using SQL in DuckDB, aggregate the data, and pass the clean numerical result directly into Python for mathematical modelling or visualization.
+
+---
+
+## Stage 3 — Statistical Machine Learning
+
+**Core resource:** [**An Introduction to Statistical Learning: with Applications in Python (ISLP)**](https://www.statlearning.com/) — Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (Springer)  
+**Implementation companion:** [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+
+Bridge numerical computing into practical statistical learning:
+
+- [ ] Linear and polynomial regression, bias-variance tradeoff
+- [ ] Classification: logistic regression, LDA, QDA
+- [ ] Resampling methods: cross-validation and bootstrap
+- [ ] Linear model selection and regularisation (Ridge, Lasso)
+- [ ] Tree-based methods, bagging, random forests, boosting
+- [ ] Unsupervised learning: PCA and clustering (k-means, hierarchical)
+- [ ] Leakage-safe pipelines and model evaluation
+
+**Milestone:** Build a complete, leakage-safe scikit-learn pipeline on a real tabular dataset, evaluating model calibration, cross-validation performance, and regularisation paths.
+
+---
+
+## Stage 4 — Deep Learning & Tensor Computing with PyTorch
+
+**Core resource:** [**Deep Learning with PyTorch Step-by-Step, Volume I: Fundamentals**](https://pytorchstepbystep.com/) — Daniel Voigt Godoy  
+**Advanced follow-up / Reference:** [*Deep Learning with PyTorch*, 2nd edition](https://www.manning.com/books/deep-learning-with-pytorch-second-edition) — Stevens, Antiga, Viehmann (Manning)  
+**Online companion:** [Official PyTorch Tutorials](https://docs.pytorch.org/tutorials/beginner/intro.html)
+
+Why Godoy's *Volume I* is the ideal first PyTorch text:
+- **Systematic & Contained:** Starts with a simple regression problem and builds up the complete training pipeline across ~276 pages without overwhelming you with unrelated architectures.
+- **Explains the implementation:** Develops automatic differentiation, gradient descent, neural layers, and training loops step by step.
+- **PyTorch 2.x updated:** Includes executable Jupyter notebooks and modern best practices.
+
+Key topics to master:
+- [ ] Tensor mechanics: storage, strides, views vs copies, and device placement (`cpu` / `mps` / `cuda`)
+- [ ] Automatic differentiation (`torch.autograd`): computational graph mechanics, `.backward()`, `.detach()`, graph retention
+- [ ] Custom `torch.nn.Module` architectures, parameters, and buffers
+- [ ] Data pipelining with `torch.utils.data.Dataset` and `DataLoader`
+- [ ] Writing explicit training and validation loops with loss tracking and checkpointing
+- [ ] Seed hygiene, determinism, and defensive shape checking (`assert` on dimensions)
+- [ ] Validating autograd gradients against finite-difference calculations
+
+**Milestone:** Build a custom dataset, neural model architecture, and complete training loop from a blank file without AI assistance, training and evaluating on synthetic or benchmark data.
+
+---
+
+## Working Method
+
+For each study session:
+
+1. **Learn:** read only the section needed for the current concept.
+2. **Code:** type and modify the examples yourself—never copy-paste.
+3. **Build:** apply the idea to your own small mathematical or computational problem.
+4. **Debug:** diagnose errors yourself before asking AI.
+5. **Review:** use AI only *after* your first attempt for code review, alternative approaches, and edge-case unit tests.
+
+The ultimate measure of progress is **independence**: taking an algorithm, implementing it in Python, testing it, debugging it, and explaining every part without assistance.
+
+---
+
+## Do Not Learn Yet
+
+Unless a project specifically requires them, postpone:
+
+- C++
+- Julia
+- JavaScript/TypeScript
+- Docker beyond basic exposure
+- Cloud certifications (AWS/Azure/GCP)
+- Kubernetes
+- Advanced finite element or PDE solvers
+- Additional generic Python courses
+
+Python + Numerical Computing + SQL + Statistical ML + PyTorch is the complete core.

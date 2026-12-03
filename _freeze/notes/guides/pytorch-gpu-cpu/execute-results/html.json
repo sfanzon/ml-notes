@@ -1,0 +1,12 @@
+{
+  "hash": "ea84d8ee1300fc2c616f0bad51fe9409",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"PyTorch: CPU and GPU execution\"\nformat:\n  html:\n    number-sections: true\n    number-depth: 2\n---\n\n# Introduction\n\nPyTorch supports different computational devices:\n\n- `cpu`: standard CPU execution.\n- `cuda`: NVIDIA GPU acceleration.\n- `mps`: Apple Silicon GPU acceleration (Metal Performance Shaders).\n\n# Automatic device selection\n\n::: {#98138de1 .cell execution_count=2}\n``` {.python .cell-code}\nimport torch\n\nif torch.cuda.is_available():\n    device = torch.device(\"cuda\")\nelif torch.backends.mps.is_available():\n    device = torch.device(\"mps\")\nelse:\n    device = torch.device(\"cpu\")\n\nprint(f\"Using device: {device}\")\n```\n\n::: {.cell-output .cell-output-stdout}\n```\nUsing device: mps\n```\n:::\n:::\n\n\nThis allows the same code to run locally on a Mac or remotely\non an NVIDIA GPU.\n\n# Manual device selection\n\n```python\ndevice = torch.device(\"cpu\")\ndevice = torch.device(\"mps\")\ndevice = torch.device(\"cuda\")\n```\n\nChoose one of the above, depending on the available hardware.\n\n# Moving tensors and models to a device\n\nCreate a tensor directly on the selected device:\n\n```python\nx = torch.randn(100, 10, device=device)\n```\n\nMove existing tensors to the selected device:\n\n```python\nx = x.to(device)\ny = y.to(device)\n```\n\nMove a neural network to the selected device:\n\n```python\nmodel = model.to(device)\n```\n\nMove the model before constructing the optimiser.\nThe model and its input tensors must be on the same device.\n\n# Converting tensors to NumPy\n\nNumPy operates on CPU memory. To convert a PyTorch tensor\nto a NumPy array:\n\n```python\nx_numpy = x.detach().cpu().numpy()\n```\n\n# Remarks\n\n- CUDA requires a compatible NVIDIA GPU.\n- Apple Silicon supports MPS but not CUDA.\n- MPS does not support all PyTorch operations or float64 tensors.\n- For CUDA-specific experiments, use Google Colab or a remote\n  GPU server such as RunPod.\n- For substantial model training, use standalone Python scripts\n  and reserve Quarto for experimentation, documentation and\n  analysis of results.\n\n",
+    "supporting": [
+      "pytorch-gpu-cpu_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

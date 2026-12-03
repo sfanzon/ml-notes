@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Dr Silvio Fanzon">
-<meta name="dcterms.date" content="2026-10-10">
 
 <title>Machine Learning Study Notes</title>
 <style>
@@ -24,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -62,14 +96,14 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-6b6957c917596b414ec0b78690761e87.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0dd2dc6e4f410d3bd6f3357bc79d47d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-31c3e0aa36634b26038431f4568381ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0dd2dc6e4f410d3bd6f3357bc79d47d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8973cab3c5dec58ae3e80563d19dbde3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-936c42731a1d6308e39e0e047eda0f16.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8973cab3c5dec58ae3e80563d19dbde3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/foldbox/foldbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -98,13 +132,41 @@ div.csl-indent {
   }
 }</script>
 <style>
-.Important {
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Notation {
+.Definition {
   --color1: #c6e6ed;
   --color2: #1995ad;
+}
+.Conjecture {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
+}
+.Question {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Corollary {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Example {
+  --color1: #bce5de;
+  --color2: #21aa93;
 }
 .Remark {
   --color1: #bce5de;
@@ -114,11 +176,7 @@ div.csl-indent {
   --color1: #cce7b1;
   --color2: #86b754;
 }
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
-}
-.Goal {
+.Assumption {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -126,39 +184,11 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Conjecture {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
-}
-.Corollary {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Assumption {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Question {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Example {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
 .Problem {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Warning {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Theorem {
+.Goal {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -166,9 +196,13 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Definition {
+.Notation {
   --color1: #c6e6ed;
   --color2: #1995ad;
+}
+.Important {
+  --color1: #f4cce0;
+  --color2: #db4d92;
 }
 </style>
 
@@ -379,13 +413,13 @@ div.csl-indent {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notes/study_plan.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/plans/study_plan.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Study Plan</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notes/coding_plan.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/plans/coding_plan.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Coding Plan</span></a>
   </div>
 </li>
@@ -426,7 +460,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Phases</span></a>
+ <span class="menu-text">Reference</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -434,96 +468,19 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notes/01_scientific_python/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 - Scientific Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/02_convex_optimization/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 - Convex Optimisation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/03_statistical_learning/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 - Statistical Learning</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/04_bayesian_modelling/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 - Bayesian Modelling</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/05_deep_learning/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 - Deep Learning</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/06_probabilistic_inverse_problems/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 - Inverse Problems</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/07_consolidation/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 - Consolidation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/08_pytorch/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8 - PyTorch in Depth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/09_jax/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9 - JAX &amp; SciML</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/10_capstone_project/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Capstone Project</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/11_synthesis/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Synthesis</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./notes/meta/reading_list.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/plans/reading_list.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Reading List</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notes/meta/references.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/misc/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./notes/meta/license.html" class="sidebar-item-text sidebar-link">
+  <a href="./notes/misc/license.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">License</span></a>
   </div>
 </li>
@@ -539,21 +496,26 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a></li>
-  <li><a href="#navigation" id="toc-navigation" class="nav-link" data-scroll-target="#navigation">Navigation</a></li>
-  <li><a href="#programme-overview" id="toc-programme-overview" class="nav-link" data-scroll-target="#programme-overview">Programme Overview</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#navigation" id="toc-navigation" class="nav-link" data-scroll-target="#navigation">Navigation</a>
+  <ul class="collapse">
+  <li><a href="#books" id="toc-books" class="nav-link" data-scroll-target="#books">Books</a></li>
+  <li><a href="#courses" id="toc-courses" class="nav-link" data-scroll-target="#courses">Courses</a></li>
+  <li><a href="#guides" id="toc-guides" class="nav-link" data-scroll-target="#guides">Guides</a></li>
+  <li><a href="#plans" id="toc-plans" class="nav-link" data-scroll-target="#plans">Plans</a></li>
+  <li><a href="#misc" id="toc-misc" class="nav-link" data-scroll-target="#misc">Misc</a></li>
+  </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Machine Learning Study Notes</h1>
-<p class="subtitle lead">Personal Notes &amp; Coursework</p>
 </div>
 
 
@@ -570,7 +532,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">10 Oct 2026</p>
+      <p class="date">3 Dec 2026</p>
     </div>
   </div>
   
@@ -582,129 +544,170 @@ div.csl-indent {
 </header>
 
 
-<section id="welcome" class="level1">
-<h1>Welcome</h1>
-<p>These are my personal study notes covering <strong>Machine Learning, Data Science, Optimisation &amp; Scientific ML</strong>. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.</p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>My personal study notes covering <strong>Machine Learning, Data Science, Optimisation &amp; Scientific ML</strong>.</p>
 </section>
-<section id="navigation" class="level1">
+<section id="navigation" class="level1 page-columns page-full">
 <h1>Navigation</h1>
-<p>Quick access to the main sections of this site:</p>
-<table class="table-hover table-striped caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Section</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/study_plan.html"><strong>Study Plan</strong></a></td>
-<td style="text-align: left;">Comprehensive 11-phase curriculum covering applied math, optimization, DL &amp; scientific ML</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/coding_plan.html"><strong>Coding Plan</strong></a></td>
-<td style="text-align: left;">Python, SQL, scientific software development &amp; project milestones</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/meta/reading_list.html"><strong>Reading List</strong></a></td>
-<td style="text-align: left;">Complete curriculum reading recommendations, textbooks &amp; references</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/courses/eecs189/lecture_01.html"><strong>UC Berkeley EECS 189</strong></a></td>
-<td style="text-align: left;">Course notes for <em>Introduction to Machine Learning</em> (Spring 2026)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/meta/references.html"><strong>References</strong></a></td>
-<td style="text-align: left;">Consolidated bibliography and literature index</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/meta/license.html"><strong>License</strong></a></td>
-<td style="text-align: left;">Creative Commons Attribution-NonCommercial-NoDerivatives terms</td>
-</tr>
-</tbody>
-</table>
+<div id="1f5f1a90" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate synthetic data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">100</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Mean:"</span>, np.mean(y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean: 2.0</code></pre>
+</div>
+</div>
+<div id="ba180d7b" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> mode <span class="kw">in</span> [<span class="st">"light"</span>, <span class="st">"dark"</span>]:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> plt.style.context(<span class="ss">f"theme/plot-</span><span class="sc">{</span>mode<span class="sc">}</span><span class="ss">.mplstyle"</span>):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            ax.plot(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                x,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                np.sin(x <span class="op">+</span> k <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">4</span>),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                label<span class="op">=</span><span class="ss">f"Curve </span><span class="sc">{</span>k <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="st">"Colour palette test"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">"y"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        ax.legend(ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        plt.tight_layout()</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        plt.show()</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        plt.close(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>findfont: Failed to find font weight medium for Helvetica, now using 400.
+/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_73430/1445713693.py:22: UserWarning: The figure layout has changed to tight
+  plt.tight_layout()</code></pre>
+</div>
+<div class="cell-output cell-output-display light-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-3-output-2.png" width="944" height="524" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-3-output-4.png" width="944" height="524" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="fig-accuracy" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="cecc8869" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_73430/948068139.py:36: UserWarning: The figure layout has changed to tight
+  plt.tight_layout()</code></pre>
+</div>
+<div class="cell-output cell-output-display light-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-2.png" width="945" height="404" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-4.png" width="945" height="404" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Comparison of classification accuracy across four methods.
+</figcaption>
+</figure>
+</div>
+<div id="fig-periodic" class="editorial-figure column-page quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-periodic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="3460b14e" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
+<div class="cell-output cell-output-display light-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" width="1213" height="553" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-2.png" width="1213" height="553" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-periodic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Comparison of seven sinusoidal functions.
+</figcaption>
+</figure>
+</div>
+<section id="books" class="level2">
+<h2 class="anchored" data-anchor-id="books">Books</h2>
+<ul>
+<li><a href="./notes/books/godoy/index.html"><strong>Godoy — Deep Learning with PyTorch Step-by-Step</strong></a>. Chapter notes and code reproductions.</li>
+</ul>
 </section>
-<section id="programme-overview" class="level1">
-<h1>Programme Overview</h1>
-<p>The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the <a href="./notes/study_plan.html"><strong>Study Plan</strong></a>.</p>
-<table class="table-hover table-striped caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Phase</th>
-<th style="text-align: left;">Topics</th>
-<th style="text-align: left;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/01_scientific_python/index.html"><strong>Phase 1</strong></a></td>
-<td style="text-align: left;">Scientific Python, Data &amp; Numerical Optimisation</td>
-<td style="text-align: left;">In progress</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/02_convex_optimization/index.html"><strong>Phase 2</strong></a></td>
-<td style="text-align: left;">Convex &amp; Structured Optimisation</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/03_statistical_learning/index.html"><strong>Phase 3</strong></a></td>
-<td style="text-align: left;">Statistical Learning Core</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/04_bayesian_modelling/index.html"><strong>Phase 4</strong></a></td>
-<td style="text-align: left;">Bayesian Modelling, Statistical Depth &amp; Unsupervised Learning</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/05_deep_learning/index.html"><strong>Phase 5</strong></a></td>
-<td style="text-align: left;">Deep Learning Core</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/06_probabilistic_inverse_problems/index.html"><strong>Phase 6</strong></a></td>
-<td style="text-align: left;">Probabilistic Prediction &amp; Inverse Problems</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/07_consolidation/index.html"><strong>Phase 7</strong></a></td>
-<td style="text-align: left;">Applied-Mathematics-to-ML Consolidation</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/08_pytorch/index.html"><strong>Phase 8</strong></a></td>
-<td style="text-align: left;">PyTorch in Depth</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/09_jax/index.html"><strong>Phase 9</strong></a></td>
-<td style="text-align: left;">JAX &amp; Differentiable Scientific Computing</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./notes/10_capstone_project/index.html"><strong>Phase 10</strong></a></td>
-<td style="text-align: left;">Substantial Scientific-ML / Inverse-Problems Project</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./notes/11_synthesis/index.html"><strong>Phase 11</strong></a></td>
-<td style="text-align: left;">Synthesis &amp; Continuation</td>
-<td style="text-align: left;">Upcoming</td>
-</tr>
-</tbody>
-</table>
+<section id="courses" class="level2">
+<h2 class="anchored" data-anchor-id="courses">Courses</h2>
+<ul>
+<li><a href="./notes/courses/eecs189/index.html"><strong>UC Berkeley EECS 189</strong></a>. <em>Introduction to Machine Learning</em> (Spring 2026).</li>
+</ul>
+</section>
+<section id="guides" class="level2">
+<h2 class="anchored" data-anchor-id="guides">Guides</h2>
+<ul>
+<li><a href="./notes/guides/python-setup-mac.html"><strong>Python Setup for Machine Learning on macOS</strong></a></li>
+<li><a href="./notes/guides/jupyter-to-qmd.html"><strong>Converting Jupyter notebooks to Quarto</strong></a></li>
+<li><a href="./notes/guides/pytorch-gpu-cpu.html"><strong>PyTorch: CPU and GPU execution</strong></a></li>
+</ul>
+</section>
+<section id="plans" class="level2">
+<h2 class="anchored" data-anchor-id="plans">Plans</h2>
+<ul>
+<li><a href="./notes/plans/study_plan.html"><strong>Study Plan</strong></a>. The 11-phase curriculum in applied mathematics, optimisation, deep learning, and scientific ML.</li>
+<li><a href="./notes/plans/coding_plan.html"><strong>Coding Plan</strong></a>. Python, SQL, scientific software development, and project milestones.</li>
+<li><a href="./notes/plans/reading_list.html"><strong>Reading List</strong></a>. Textbooks and other resources for the curriculum.</li>
+</ul>
+</section>
+<section id="misc" class="level2">
+<h2 class="anchored" data-anchor-id="misc">Misc</h2>
+<ul>
+<li><a href="./notes/misc/references.html"><strong>References</strong></a>. Consolidated bibliography and literature index.</li>
+<li><a href="./notes/misc/license.html"><strong>License</strong></a>. Creative Commons Attribution-NonCommercial-NoDerivatives terms.</li>
+</ul>
+</section>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
-<p><strong>Main Textbooks</strong>: These study notes are largely guided by the following core references:</p>
+<p><strong>Main Textbooks</strong>: These study notes focus on the following reading list:</p>
 <ul>
 <li><strong>Statistical Learning (ISLP)</strong>: James, Witten, Hastie, Tibshirani, and Taylor <span class="citation" data-cites="james2023islp">[<a href="#ref-james2023islp" role="doc-biblioref">1</a>]</span></li>
 <li><strong>Statistical Modelling &amp; Inference</strong>: Gelman, Hill, and Vehtari <span class="citation" data-cites="gelman2020regression">[<a href="#ref-gelman2020regression" role="doc-biblioref">2</a>]</span></li>
 <li><strong>Numerical Optimisation</strong>: Nocedal and Wright <span class="citation" data-cites="nocedal2006numerical">[<a href="#ref-nocedal2006numerical" role="doc-biblioref">3</a>]</span></li>
 <li><strong>Convex Optimisation</strong>: Boyd and Vandenberghe <span class="citation" data-cites="boyd2004convex">[<a href="#ref-boyd2004convex" role="doc-biblioref">4</a>]</span></li>
-<li><strong>Deep Learning (UDL)</strong>: Prince <span class="citation" data-cites="prince2023udl">[<a href="#ref-prince2023udl" role="doc-biblioref">5</a>]</span></li>
-<li><strong>Probabilistic Machine Learning</strong>: Murphy <span class="citation" data-cites="murphy2022probml">[<a href="#ref-murphy2022probml" role="doc-biblioref">6</a>]</span></li>
-<li><strong>Inverse Problems</strong>: Mueller and Siltanen <span class="citation" data-cites="mueller2012inverse">[<a href="#ref-mueller2012inverse" role="doc-biblioref">7</a>]</span></li>
+<li><strong>Deep Learning (UDL)</strong>: Prince <span class="citation" data-cites="prince2023udl">[<a href="#ref-prince2023udl" role="doc-biblioref">5</a>]</span> and Voigt Godoy <span class="citation" data-cites="godoy2024pytorch">[<a href="#ref-godoy2024pytorch" role="doc-biblioref">6</a>]</span></li>
+<li><strong>Probabilistic Machine Learning</strong>: Murphy <span class="citation" data-cites="murphy2022probml">[<a href="#ref-murphy2022probml" role="doc-biblioref">7</a>]</span></li>
+<li><strong>Inverse Problems</strong>: Mueller and Siltanen <span class="citation" data-cites="mueller2012inverse">[<a href="#ref-mueller2012inverse" role="doc-biblioref">8</a>]</span></li>
 </ul>
 
 
@@ -727,11 +730,14 @@ div.csl-indent {
 <div id="ref-prince2023udl" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div><div class="csl-right-inline">S.J.D. Prince, Understanding deep learning, MIT Press, 2023.</div>
 </div>
+<div id="ref-godoy2024pytorch" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">D. Voigt Godoy, Deep learning with <span>PyTorch</span> step-by-step: A beginner’s guide, Version 1.2, 2024. <a href="https://leanpub.com/pytorch/">https://leanpub.com/pytorch/</a>.</div>
+</div>
 <div id="ref-murphy2022probml" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K.P. Murphy, Probabilistic machine learning: An introduction, MIT Press, 2022.</div>
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">K.P. Murphy, Probabilistic machine learning: An introduction, MIT Press, 2022.</div>
 </div>
 <div id="ref-mueller2012inverse" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div><div class="csl-right-inline">J.L. Mueller, S. Siltanen, Linear and nonlinear inverse problems with practical applications, SIAM, 2012.</div>
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">J.L. Mueller, S. Siltanen, Linear and nonlinear inverse problems with practical applications, SIAM, 2012.</div>
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1156,7 +1162,7 @@ div.csl-indent {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link active" href="./notes/meta/license.html" aria-current="page">
+    <a class="nav-link active" href="./notes/misc/license.html" aria-current="page">
 <p>License</p>
 </a>
   </li>  

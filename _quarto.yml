@@ -18,7 +18,7 @@ website:
   page-footer:
     center: 
       - text: "License"
-        href: notes/meta/license.qmd
+        href: notes/misc/license.qmd
   navbar:
     search: true
     pinned: false
@@ -30,9 +30,9 @@ website:
     contents:
       - href: index.qmd
         text: Homepage
-      - href: notes/study_plan.qmd
+      - href: notes/plans/study_plan.qmd
         text: Study Plan
-      - href: notes/coding_plan.qmd
+      - href: notes/plans/coding_plan.qmd
         text: Coding Plan
       - section: "Courses"
         contents:
@@ -42,37 +42,13 @@ website:
                 text: Lecture 1
               - href: notes/courses/eecs189/lecture_02.qmd
                 text: Lecture 2
-      - section: "Phases"
-        contents:
-          - href: notes/01_scientific_python/index.qmd
-            text: "1 - Scientific Python"
-          - href: notes/02_convex_optimization/index.qmd
-            text: "2 - Convex Optimisation"
-          - href: notes/03_statistical_learning/index.qmd
-            text: "3 - Statistical Learning"
-          - href: notes/04_bayesian_modelling/index.qmd
-            text: "4 - Bayesian Modelling"
-          - href: notes/05_deep_learning/index.qmd
-            text: "5 - Deep Learning"
-          - href: notes/06_probabilistic_inverse_problems/index.qmd
-            text: "6 - Inverse Problems"
-          - href: notes/07_consolidation/index.qmd
-            text: "7 - Consolidation"
-          - href: notes/08_pytorch/index.qmd
-            text: "8 - PyTorch in Depth"
-          - href: notes/09_jax/index.qmd
-            text: "9 - JAX & SciML"
-          - href: notes/10_capstone_project/index.qmd
-            text: "10 - Capstone Project"
-          - href: notes/11_synthesis/index.qmd
-            text: "11 - Synthesis"
       - section: "Reference"
         contents:
-          - href: notes/meta/reading_list.qmd
+          - href: notes/plans/reading_list.qmd
             text: Reading List
-          - href: notes/meta/references.qmd
+          - href: notes/misc/references.qmd
             text: References
-          - href: notes/meta/license.qmd
+          - href: notes/misc/license.qmd
             text: License
 
 bibliography: references.bib
@@ -89,9 +65,23 @@ format:
     code-overflow: wrap
     execute:
       freeze: auto
+      cache: true
+    syntax-highlighting: github
     theme:
-      light: [flatly, theme-custom-light.scss]
-      dark: [darkly, theme-custom-dark.scss]
+      light:
+        - flatly
+        - theme/typography.scss
+        - theme/custom-light.scss
+        - theme/palette.scss
+      dark:
+        - darkly
+        - theme/typography.scss
+        - theme/custom-dark.scss
+        - theme/palette.scss
+    grid:
+      body-width: 720px
+      sidebar-width: 230px
+      margin-width: 200px
     fig-align: center
     fig-cap-location: bottom
     link-external-icon: false

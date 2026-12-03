@@ -1,0 +1,40 @@
+---
+title: "Deep Learning with PyTorch Step-by-Step"
+subtitle: "Daniel Voigt Godoy · Version 1.2"
+---
+
+
+# Note
+
+My notes and code reproductions for the book [@godoy2024pytorch]
+
+- [Book website](https://pytorchstepbystep.com/)
+- [Author’s notebooks](https://github.com/dvgodoy/PyTorchStepByStep#revised-for-pytorch-2x)
+
+
+## Chapters
+
+### Part I — Fundamentals
+
+- [Chapter 1 — A Simple Regression Problem](chapter-01.qmd)
+- Chapter 2 — Rethinking the Training Loop
+- Chapter 2.1 — Going Classy
+- Chapter 3 — A Simple Classification Problem
+
+### Part II — Computer Vision
+
+- Chapter 4 — Image classification
+- Chapter 5 — Convolutions
+- Chapter 6 — Rock, paper, scissors
+- Chapter 7 — Transfer learning
+- Extra chapter — Vanishing and exploding gradients
+
+### Part III — Sequences
+
+- Chapter 8 — Sequence models
+- Chapter 9 — Sequence-to-sequence models
+- Chapter 10 — Transformers
+
+### Part IV — Natural Language Processing
+
+- Chapter 11 — Word embeddings and language models

@@ -1,5 +1,0 @@
-# Phase 7 — Applied-Mathematics-to-ML Consolidation
-
-Phase 7 consolidates mathematical theory into tested numerical and ML software modules, creating a reusable implementation bank.
-
-See detailed reading lists and milestones in the [Study Plan](../study_plan.qmd).

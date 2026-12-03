@@ -1,0 +1,9 @@
+---
+title: "UC Berkeley EECS 189"
+subtitle: "Introduction to Machine Learning · Spring 2026"
+---
+
+## Lecture notes
+
+- [Lecture 1 — Course Overview & Introduction](lecture_01.qmd)
+- [Lecture 2 — Data Tools](lecture_02.qmd)

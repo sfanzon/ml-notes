@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+
+$body-bg: #171716;
+$body-color: #F0EEE8;
+$headings-color: #F0EEE8;
+
+$navbar-bg: #111110;
+$navbar-fg: #F0EEE8;
+
+$sidebar-bg: #171716;
+$sidebar-fg: #F0EEE8;
+
+$primary: #D97757;
+$link-color: #D97757;
+$link-hover-color: #E5A087;
+
+$code-block-bg: #34332F;
+$code-bg: #24231F;
+$code-color: #F0EEE8;
+
+$border-color: #393833;
+$text-muted: #AAA79F;
+
+/*-- code highlights --*/
+
+// Syntax highlighting
+$syntax-foreground: $palette-dark-text;
+$syntax-keyword: $palette-red-light;
+$syntax-string: $palette-green-light;
+$syntax-comment: $palette-mid-gray;
+
+
+$figure-bg: $code-bg;

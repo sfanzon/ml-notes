@@ -1,0 +1,87 @@
+---
+title: "PyTorch: CPU and GPU execution"
+format:
+  html:
+    number-sections: true
+    number-depth: 2
+---
+
+# Introduction
+
+PyTorch supports different computational devices:
+
+- `cpu`: standard CPU execution.
+- `cuda`: NVIDIA GPU acceleration.
+- `mps`: Apple Silicon GPU acceleration (Metal Performance Shaders).
+
+# Automatic device selection
+
+```{python}
+import torch
+
+if torch.cuda.is_available():
+    device = torch.device("cuda")
+elif torch.backends.mps.is_available():
+    device = torch.device("mps")
+else:
+    device = torch.device("cpu")
+
+print(f"Using device: {device}")
+```
+
+This allows the same code to run locally on a Mac or remotely
+on an NVIDIA GPU.
+
+# Manual device selection
+
+```python
+device = torch.device("cpu")
+device = torch.device("mps")
+device = torch.device("cuda")
+```
+
+Choose one of the above, depending on the available hardware.
+
+# Moving tensors and models to a device
+
+Create a tensor directly on the selected device:
+
+```python
+x = torch.randn(100, 10, device=device)
+```
+
+Move existing tensors to the selected device:
+
+```python
+x = x.to(device)
+y = y.to(device)
+```
+
+Move a neural network to the selected device:
+
+```python
+model = model.to(device)
+```
+
+Move the model before constructing the optimiser.
+The model and its input tensors must be on the same device.
+
+# Converting tensors to NumPy
+
+NumPy operates on CPU memory. To convert a PyTorch tensor
+to a NumPy array:
+
+```python
+x_numpy = x.detach().cpu().numpy()
+```
+
+# Remarks
+
+- CUDA requires a compatible NVIDIA GPU.
+- Apple Silicon supports MPS but not CUDA.
+- MPS does not support all PyTorch operations or float64 tensors.
+- For CUDA-specific experiments, use Google Colab or a remote
+  GPU server such as RunPod.
+- For substantial model training, use standalone Python scripts
+  and reserve Quarto for experimentation, documentation and
+  analysis of results.

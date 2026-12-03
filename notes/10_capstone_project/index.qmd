@@ -1,5 +1,0 @@
-# Phase 10 — Substantial Scientific-ML / Inverse-Problems Project
-
-Phase 10 is dedicated to designing, implementing, and reporting on one substantial classical-versus-learned inverse problems or scientific-ML project.
-
-See project specification and requirements in the [Study Plan](../study_plan.qmd).

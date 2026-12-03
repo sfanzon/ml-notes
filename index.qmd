@@ -1,6 +1,5 @@
 ---
 title: "Machine Learning Study Notes"
-subtitle: "Personal Notes & Coursework"
 author:
   - name: "Dr Silvio Fanzon"
     url: "https://www.silviofanzon.com"
@@ -9,55 +8,169 @@ date: today
 date-format: "D MMM YYYY"
 ---
 
-# Welcome
+# Introduction
 
-These are my personal study notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**. They serve as a self-contained digital notebook and reference library bridging an applied mathematics background into practical machine learning, deep learning, and inverse problems.
+My personal study notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**.
 
 # Navigation
 
-Quick access to the main sections of this site:
+```{python}
+# Generate synthetic data
+import numpy as np
 
-| Section | Description |
-|:---|:---|
-| [**Study Plan**](notes/study_plan.qmd) | Comprehensive 11-phase curriculum covering applied math, optimization, DL & scientific ML |
-| [**Coding Plan**](notes/coding_plan.qmd) | Python, SQL, scientific software development & project milestones |
-| [**Reading List**](notes/meta/reading_list.qmd) | Complete curriculum reading recommendations, textbooks & references |
-| [**UC Berkeley EECS 189**](notes/courses/eecs189/lecture_01.qmd) | Course notes for *Introduction to Machine Learning* (Spring 2026) |
-| [**References**](notes/meta/references.qmd) | Consolidated bibliography and literature index |
-| [**License**](notes/meta/license.qmd) | Creative Commons Attribution-NonCommercial-NoDerivatives terms |
+x = np.linspace(0, 1, 100)
+y = 1 + 2 * x
 
-: {.hover .striped}
+print("Mean:", np.mean(y))
+```
+
+```{python}
+#| renderings: [light, dark]
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+
+for mode in ["light", "dark"]:
+    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
+        fig, ax = plt.subplots(figsize=(8, 4.5))
+
+        for k in range(7):
+            ax.plot(
+                x,
+                np.sin(x + k * np.pi / 4),
+                label=f"Curve {k + 1}"
+            )
+
+        ax.set_title("Colour palette test")
+        ax.set_xlabel("x")
+        ax.set_ylabel("y")
+        ax.legend(ncol=2)
+
+        plt.tight_layout()
+        plt.show()
+        plt.close(fig)
+```
+
+::: {#fig-accuracy .editorial-figure}
+
+```{python}
+#| renderings: [light, dark]
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+names = ["Method A", "Method B", "Method C", "Method D"]
+values = [42, 68, 85, 74]
+
+for mode in ["light", "dark"]:
+    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
+        fig, ax = plt.subplots(figsize=(8, 3.5))
+
+        colors = ["#B0AEA5"] * 4
+        colors[2] = "#D97757"
+
+        bars = ax.barh(names, values, color=colors, height=0.55)
+
+        ax.bar_label(bars, fmt="%d%%", padding=6)
+        ax.invert_yaxis()
+        ax.set_xlim(0, 105)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+
+        ax.grid(False)
+        ax.grid(axis="x", alpha=0.4)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+
+        ax.set_title(
+            "Method C achieves the highest accuracy",
+            loc="left",
+            pad=18
+        )
+
+        plt.tight_layout()
+        plt.show()
+        plt.close(fig)
+```
+
+Comparison of classification accuracy across four methods.
+
+:::
+
+::: {#fig-periodic .editorial-figure .column-page}
+
+```{python}
+#| renderings: [light, dark]
+#| echo: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+
+for mode in ["light", "dark"]:
+    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
+        fig, ax = plt.subplots(figsize=(10, 4.5))
+
+        for k in range(7):
+            ax.plot(
+                x,
+                np.sin(x + k * np.pi / 4),
+                label=f"Curve {k + 1}"
+            )
+
+        ax.set_xlabel("x")
+        ax.set_ylabel("y")
+        ax.legend(ncol=4)
+
+        plt.show()
+        plt.close(fig)
+```
+
+Comparison of seven sinusoidal functions.
+
+:::
 
 
+## Books
 
-# Programme Overview
+- [**Godoy — Deep Learning with PyTorch Step-by-Step**](notes/books/godoy/index.qmd). Chapter notes and code reproductions.
 
-The curriculum is structured into 11 progressive phases. Detailed week-by-week units, reading lists, derivations, and coding exercises are in the [**Study Plan**](notes/study_plan.qmd).
+## Courses
 
-| Phase | Topics | Status |
-|:---|:---|:---|
-| [**Phase 1**](notes/01_scientific_python/index.qmd) | Scientific Python, Data & Numerical Optimisation | In progress |
-| [**Phase 2**](notes/02_convex_optimization/index.qmd) | Convex & Structured Optimisation | Upcoming |
-| [**Phase 3**](notes/03_statistical_learning/index.qmd) | Statistical Learning Core | Upcoming |
-| [**Phase 4**](notes/04_bayesian_modelling/index.qmd) | Bayesian Modelling, Statistical Depth & Unsupervised Learning | Upcoming |
-| [**Phase 5**](notes/05_deep_learning/index.qmd) | Deep Learning Core | Upcoming |
-| [**Phase 6**](notes/06_probabilistic_inverse_problems/index.qmd) | Probabilistic Prediction & Inverse Problems | Upcoming |
-| [**Phase 7**](notes/07_consolidation/index.qmd) | Applied-Mathematics-to-ML Consolidation | Upcoming |
-| [**Phase 8**](notes/08_pytorch/index.qmd) | PyTorch in Depth | Upcoming |
-| [**Phase 9**](notes/09_jax/index.qmd) | JAX & Differentiable Scientific Computing | Upcoming |
-| [**Phase 10**](notes/10_capstone_project/index.qmd) | Substantial Scientific-ML / Inverse-Problems Project | Upcoming |
-| [**Phase 11**](notes/11_synthesis/index.qmd) | Synthesis & Continuation | Upcoming |
+- [**UC Berkeley EECS 189**](notes/courses/eecs189/index.qmd). *Introduction to Machine Learning* (Spring 2026).
 
-: {.hover .striped}
+## Guides
+
+- [**Python Setup for Machine Learning on macOS**](notes/guides/python-setup-mac.qmd)
+- [**Converting Jupyter notebooks to Quarto**](notes/guides/jupyter-to-qmd.qmd)
+- [**PyTorch: CPU and GPU execution**](notes/guides/pytorch-gpu-cpu.qmd)
+
+## Plans
+
+- [**Study Plan**](notes/plans/study_plan.qmd). The 11-phase curriculum in applied mathematics, optimisation, deep learning, and scientific ML.
+- [**Coding Plan**](notes/plans/coding_plan.qmd). Python, SQL, scientific software development, and project milestones.
+- [**Reading List**](notes/plans/reading_list.qmd). Textbooks and other resources for the curriculum.
+
+## Misc
+
+- [**References**](notes/misc/references.qmd). Consolidated bibliography and literature index.
+- [**License**](notes/misc/license.qmd). Creative Commons Attribution-NonCommercial-NoDerivatives terms.
 
 # References
 
-**Main Textbooks**: These study notes are largely guided by the following core references:
+**Main Textbooks**: These study notes focus on the following reading list:
 
 - **Statistical Learning (ISLP)**: James, Witten, Hastie, Tibshirani, and Taylor [@james2023islp]
 - **Statistical Modelling & Inference**: Gelman, Hill, and Vehtari [@gelman2020regression]
 - **Numerical Optimisation**: Nocedal and Wright [@nocedal2006numerical]
 - **Convex Optimisation**: Boyd and Vandenberghe [@boyd2004convex]
-- **Deep Learning (UDL)**: Prince [@prince2023udl]
+- **Deep Learning (UDL)**: Prince [@prince2023udl] and Voigt Godoy [@godoy2024pytorch]
 - **Probabilistic Machine Learning**: Murphy [@murphy2022probml]
 - **Inverse Problems**: Mueller and Siltanen [@mueller2012inverse]

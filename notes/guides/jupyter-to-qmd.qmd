@@ -1,0 +1,52 @@
+---
+title: "Converting Jupyter notebooks to Quarto"
+format:
+  html:
+    number-sections: true
+    number-depth: 2
+---
+
+
+# Introduction
+
+Quarto provides native conversion between Jupyter notebooks
+(`.ipynb`) and Quarto documents (`.qmd`).
+
+
+To download Google Colab notebooks:
+
+- In Google Colab, select: **File → Download → Download .ipynb**
+
+# Convert Jupyter to Quarto
+
+From the terminal, navigate to the directory containing the notebook and run:
+
+```bash 
+quarto convert notebook.ipynb
+```
+This creates `notebook.qmd`, preserving Markdown, Python code
+cells and LaTeX mathematics.
+
+
+# Convert Quarto to Jupyter
+
+```bash
+quarto convert notebook.qmd
+```
+
+This creates `notebook.ipynb`, which can also be uploaded
+to Google Colab.
+
+# Bulk conversion
+
+Convert all Jupyter notebooks in the current directory:
+
+```bash
+for f in *.ipynb; do
+    quarto convert "$f"
+done
+```
+
+# Documentation
+
+<https://quarto.org/docs/cli/convert.html>
