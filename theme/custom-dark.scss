@@ -1,8 +1,8 @@
 /*-- scss:defaults --*/
 
 $body-bg: $palette-dark-bg;
-$body-color: $palette-dark-text;
-$headings-color: $palette-dark-text;
+$body-color: $palette-dark-body-text;
+$headings-color: $palette-dark-heading-text;
 
 $navbar-bg: $palette-dark-navbar;
 $navbar-fg: $palette-dark-text;
@@ -14,10 +14,11 @@ $primary: $palette-orange;
 $link-color: $palette-orange;
 $link-hover-color: $palette-dark-link-hover;
 
-$code-block-bg: $palette-dark-code;
+$code-block-bg: $palette-dark-output;
 $cell-output-bg: $palette-dark-output;
+$cell-output-color: $palette-dark-body-text;
 $code-bg: $palette-dark-inline-code;
-$code-color: $palette-dark-text;
+$code-color: $palette-dark-code-text;
 
 $border-color: $palette-dark-border;
 $text-muted: $palette-dark-muted;
@@ -25,10 +26,10 @@ $text-muted: $palette-dark-muted;
 /*-- code highlights --*/
 
 // Syntax highlighting
-$syntax-foreground: $palette-dark-text;
-$syntax-keyword: $palette-red-light;
+$syntax-foreground: $palette-dark-code-text;
+$syntax-keyword: $palette-dark-code-keyword;
 $syntax-string: $palette-green-light;
 $syntax-comment: $palette-mid-gray;
 
 
-$figure-bg: $code-bg;
+$figure-bg: $code-block-bg;

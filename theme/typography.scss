@@ -31,6 +31,7 @@ $link-hover-decoration: none;
 
 // Code typography
 $code-font-size: 0.89em;
+$cell-output-color: null !default;
 
 
 /*-- scss:rules --*/
@@ -69,6 +70,7 @@ pre {
 .cell-output-stderr > pre,
 .cell-output-display > pre {
     background-color: $cell-output-bg;
+    color: $cell-output-color;
     padding: 0.65rem 1rem;
 }
 
@@ -130,10 +132,14 @@ pre code.sourceCode span.an {
     margin-block: 2rem;
 }
 
+.editorial-figure img,
+.cell-output-display img.figure-img {
+    background-color: $figure-bg;
+}
+
 .editorial-figure img {
     display: block;
     margin-inline: auto;
-    background-color: $figure-bg;
     padding: 1.5rem;
     border-radius: 10px;
     box-sizing: border-box;
