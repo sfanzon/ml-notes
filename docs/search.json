@@ -1024,7 +1024,7 @@
     "href": "notes/misc/license.html",
     "title": "License",
     "section": "",
-    "text": "This work is licensed under a CC-BY-NC-ND 4.0 (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License).\n\n\n\n\n\n\n\nFor attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Study Notes.\nhttps://github.com/sfanzon/study-ml\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Study Notes},\n  url    = {https://github.com/sfanzon/study-ml},\n  year   = {2026}\n}",
+    "text": "This work is licensed under a CC-BY-NC-ND 4.0 (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License).\n\n\n\n\n\n\n\nFor attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Notes.\nhttps://github.com/sfanzon/ml-notes\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Notes},\n  url    = {https://github.com/sfanzon/ml-notes},\n  year   = {2026}\n}",
     "crumbs": [
       "Reference",
       "License"
@@ -1046,7 +1046,7 @@
     "href": "notes/misc/license.html#citation",
     "title": "License",
     "section": "",
-    "text": "For attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Study Notes.\nhttps://github.com/sfanzon/study-ml\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Study Notes},\n  url    = {https://github.com/sfanzon/study-ml},\n  year   = {2026}\n}",
+    "text": "For attribution, please cite this work as:\n\nFanzon, Silvio (2026). Machine Learning Notes.\nhttps://github.com/sfanzon/ml-notes\n\nBibTeX citation:\n@electronic{Fanzon-ML-Notes-2026,\n  author = {Fanzon, Silvio},\n  title  = {Machine Learning Notes},\n  url    = {https://github.com/sfanzon/ml-notes},\n  year   = {2026}\n}",
     "crumbs": [
       "Reference",
       "License"
@@ -1272,7 +1272,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "",
     "text": "My personal study notes covering Machine Learning, Data Science, Optimisation & Scientific ML.",
     "crumbs": [
@@ -1282,7 +1282,7 @@
   {
     "objectID": "index.html#books",
     "href": "index.html#books",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "Books",
     "text": "Books\n\nGodoy — Deep Learning with PyTorch Step-by-Step. Chapter notes and code reproductions.",
     "crumbs": [
@@ -1292,7 +1292,7 @@
   {
     "objectID": "index.html#courses",
     "href": "index.html#courses",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "Courses",
     "text": "Courses\n\nUC Berkeley EECS 189. Introduction to Machine Learning (Spring 2026).",
     "crumbs": [
@@ -1302,7 +1302,7 @@
   {
     "objectID": "index.html#guides",
     "href": "index.html#guides",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "Guides",
     "text": "Guides\n\nPython Setup for Machine Learning on macOS\nConverting Jupyter notebooks to Quarto\nPyTorch: CPU and GPU execution",
     "crumbs": [
@@ -1312,7 +1312,7 @@
   {
     "objectID": "index.html#plans",
     "href": "index.html#plans",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "Plans",
     "text": "Plans\n\nStudy Plan. The 11-phase curriculum in applied mathematics, optimisation, deep learning, and scientific ML.\nCoding Plan. Python, SQL, scientific software development, and project milestones.\nReading List. Textbooks and other resources for the curriculum.",
     "crumbs": [
@@ -1322,7 +1322,7 @@
   {
     "objectID": "index.html#misc",
     "href": "index.html#misc",
-    "title": "Machine Learning Study Notes",
+    "title": "Machine Learning Notes",
     "section": "Misc",
     "text": "Misc\n\nReferences. Consolidated bibliography and literature index.\nLicense. Creative Commons Attribution-NonCommercial-NoDerivatives terms.",
     "crumbs": [

@@ -15,16 +15,16 @@ This work is licensed under a
 
 For attribution, please cite this work as:
 
-> Fanzon, Silvio (2026). *Machine Learning Study Notes*.  
-[https://github.com/sfanzon/study-ml](https://github.com/sfanzon/study-ml)
+> Fanzon, Silvio (2026). *Machine Learning Notes*.\
+[https://github.com/sfanzon/ml-notes](https://github.com/sfanzon/ml-notes)
 
 BibTeX citation:
 
 ```bibtex
 @electronic{Fanzon-ML-Notes-2026,
   author = {Fanzon, Silvio},
-  title  = {Machine Learning Study Notes},
-  url    = {https://github.com/sfanzon/study-ml},
+  title  = {Machine Learning Notes},
+  url    = {https://github.com/sfanzon/ml-notes},
   year   = {2026}
 }
 ```

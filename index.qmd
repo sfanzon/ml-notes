@@ -1,5 +1,5 @@
 ---
-title: "Machine Learning Study Notes"
+title: "Machine Learning Notes"
 author:
   - name: "Dr Silvio Fanzon"
     url: "https://www.silviofanzon.com"

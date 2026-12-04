@@ -1,4 +1,4 @@
-# Machine Learning Study Notes
+# Machine Learning Notes
 
 A personal, graduate-level study programme to bridge an applied-mathematics background into practical machine learning, optimisation, and scientific ML. 
 

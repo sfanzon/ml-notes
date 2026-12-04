@@ -10,7 +10,7 @@ date: today
 date-format: "D MMMM YYYY"
 
 website:
-  title: "Machine Learning Study Notes"
+  title: "Machine Learning Notes"
   favicon: images/favicon.png
   search:
     location: navbar
