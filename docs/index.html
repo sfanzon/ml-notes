@@ -101,9 +101,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5f5f17f80d627b9f45f18d5902957c21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e190fe6f11fa40c4f3951cfc2b16578a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5f5f17f80d627b9f45f18d5902957c21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-406c01d92f9de09a611fb061d8f08f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-904d668324856d7f8e407fe52a5f1a31.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-406c01d92f9de09a611fb061d8f08f83.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/foldbox/foldbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -132,37 +132,13 @@ div.csl-indent {
   }
 }</script>
 <style>
-.Important {
+.Lemma {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Corollary {
+.Theorem {
   --color1: #f4cce0;
   --color2: #db4d92;
-}
-.Proof {
-  --color1: #f1f1f2;
-  --color2: #c0c0c1;
-}
-.Definition {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
-}
-.TODO {
-  --color1: #e7b1b4;
-  --color2: #8c3236;
-}
-.Problem {
-  --color1: #f4cce0;
-  --color2: #db4d92;
-}
-.Remark {
-  --color1: #bce5de;
-  --color2: #21aa93;
-}
-.DONE {
-  --color1: #cce7b1;
-  --color2: #86b754;
 }
 .Conjecture {
   --color1: #f4cce0;
@@ -172,15 +148,27 @@ div.csl-indent {
   --color1: #bce5de;
   --color2: #21aa93;
 }
+.Notation {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
+}
+.Problem {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
 .Question {
   --color1: #f4cce0;
   --color2: #db4d92;
+}
+.Definition {
+  --color1: #c6e6ed;
+  --color2: #1995ad;
 }
 .Proposition {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Warning {
+.Corollary {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
@@ -188,21 +176,33 @@ div.csl-indent {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
+.DONE {
+  --color1: #cce7b1;
+  --color2: #86b754;
+}
+.Warning {
+  --color1: #f4cce0;
+  --color2: #db4d92;
+}
+.Proof {
+  --color1: #f1f1f2;
+  --color2: #c0c0c1;
+}
 .Goal {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Theorem {
+.Important {
   --color1: #f4cce0;
   --color2: #db4d92;
 }
-.Notation {
-  --color1: #c6e6ed;
-  --color2: #1995ad;
+.TODO {
+  --color1: #e7b1b4;
+  --color2: #8c3236;
 }
-.Lemma {
-  --color1: #f4cce0;
-  --color2: #db4d92;
+.Remark {
+  --color1: #bce5de;
+  --color2: #21aa93;
 }
 </style>
 
@@ -546,11 +546,11 @@ div.csl-indent {
 
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>My personal study notes covering <strong>Machine Learning, Data Science, Optimisation &amp; Scientific ML</strong>.</p>
+<p>My personal notes covering <strong>Machine Learning, Data Science, Optimisation &amp; Scientific ML</strong>.</p>
 </section>
 <section id="navigation" class="level1 page-columns page-full">
 <h1>Navigation</h1>
-<div id="1f5f1a90" class="cell" data-execution_count="2">
+<div id="c6eab835" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate synthetic data</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -562,47 +562,36 @@ div.csl-indent {
 <pre><code>Mean: 2.0</code></pre>
 </div>
 </div>
-<div id="ba180d7b" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> mode <span class="kw">in</span> [<span class="st">"light"</span>, <span class="st">"dark"</span>]:</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> plt.style.context(<span class="ss">f"theme/plot-</span><span class="sc">{</span>mode<span class="sc">}</span><span class="ss">.mplstyle"</span>):</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>):</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            ax.plot(</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                x,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                np.sin(x <span class="op">+</span> k <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">4</span>),</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                label<span class="op">=</span><span class="ss">f"Curve </span><span class="sc">{</span>k <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="st">"Colour palette test"</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">"y"</span>)</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        ax.legend(ncol<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        plt.tight_layout()</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        plt.show()</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        plt.close(fig)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6c363208" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> theme.plotting <span class="im">import</span> render_plot</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_palette_test(ax, _colors):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">7</span>):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        ax.plot(x, np.sin(x <span class="op">+</span> k <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">4</span>), label<span class="op">=</span><span class="ss">f"Curve </span><span class="sc">{</span>k <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Colour palette test"</span>, xlabel<span class="op">=</span><span class="st">"x"</span>, ylabel<span class="op">=</span><span class="st">"y"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    ax.legend(ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    ax.figure.tight_layout()</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>render_plot(draw_palette_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>findfont: Failed to find font weight medium for Helvetica, now using 400.
-/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_73430/1445713693.py:22: UserWarning: The figure layout has changed to tight
-  plt.tight_layout()</code></pre>
+/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_90070/4228181910.py:11: UserWarning: The figure layout has changed to tight
+  ax.figure.tight_layout()</code></pre>
 </div>
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-3-output-2.png" width="944" height="524" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display dark-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-3-output-4.png" width="944" height="524" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-3-output-4.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -610,22 +599,22 @@ div.csl-indent {
 <div id="fig-accuracy" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="cecc8869" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
+<div id="b47700fd" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_73430/948068139.py:36: UserWarning: The figure layout has changed to tight
-  plt.tight_layout()</code></pre>
+<pre><code>/var/folders/_q/671f_wnn3tg3c_krnmhhkypm0000gn/T/ipykernel_90070/3757759579.py:27: UserWarning: The figure layout has changed to tight
+  ax.figure.tight_layout()</code></pre>
 </div>
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-4-output-2.png" width="945" height="404" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-4-output-2.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display dark-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-4-output-4.png" width="945" height="404" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-4-output-4.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -639,18 +628,18 @@ Figure&nbsp;1: Comparison of classification accuracy across four methods.
 <div id="fig-periodic" class="editorial-figure column-page quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-periodic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="3460b14e" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="5">
+<div id="65eecc77" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="5">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" width="1213" height="553" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-5-output-1.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-display dark-content">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-2.png" width="1213" height="553" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>

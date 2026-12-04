@@ -6,11 +6,13 @@ author:
     email: "S.Fanzon@gmail.com"
 date: today
 date-format: "D MMM YYYY"
+
+jupyter: ml
 ---
 
 # Introduction
 
-My personal study notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**.
+My personal notes covering **Machine Learning, Data Science, Optimisation & Scientific ML**.
 
 # Navigation
 
@@ -27,30 +29,19 @@ print("Mean:", np.mean(y))
 ```{python}
 #| renderings: [light, dark]
 
-import numpy as np
-import matplotlib.pyplot as plt
+from theme.plotting import render_plot
 
 x = np.linspace(0, 2 * np.pi, 200)
 
-for mode in ["light", "dark"]:
-    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
-        fig, ax = plt.subplots(figsize=(8, 4.5))
+def draw_palette_test(ax, _colors):
+    for k in range(7):
+        ax.plot(x, np.sin(x + k * np.pi / 4), label=f"Curve {k + 1}")
 
-        for k in range(7):
-            ax.plot(
-                x,
-                np.sin(x + k * np.pi / 4),
-                label=f"Curve {k + 1}"
-            )
+    ax.set(title="Colour palette test", xlabel="x", ylabel="y")
+    ax.legend(ncol=2)
+    ax.figure.tight_layout()
 
-        ax.set_title("Colour palette test")
-        ax.set_xlabel("x")
-        ax.set_ylabel("y")
-        ax.legend(ncol=2)
-
-        plt.tight_layout()
-        plt.show()
-        plt.close(fig)
+render_plot(draw_palette_test)
 ```
 
 ::: {#fig-accuracy .editorial-figure}
@@ -59,44 +50,35 @@ for mode in ["light", "dark"]:
 #| renderings: [light, dark]
 #| echo: false
 
-import numpy as np
-import matplotlib.pyplot as plt
+from theme.plotting import read_palette
 
 names = ["Method A", "Method B", "Method C", "Method D"]
 values = [42, 68, 85, 74]
+palette = read_palette()
+bar_colors = [palette["mid-gray"]] * len(names)
+bar_colors[2] = palette["orange"]
 
-for mode in ["light", "dark"]:
-    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
-        fig, ax = plt.subplots(figsize=(8, 3.5))
+def draw_accuracy(ax, _colors):
+    bars = ax.barh(names, values, color=bar_colors, height=0.55)
 
-        colors = ["#B0AEA5"] * 4
-        colors[2] = "#D97757"
+    ax.bar_label(bars, fmt="%d%%", padding=6)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 105)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
 
-        bars = ax.barh(names, values, color=colors, height=0.55)
+    ax.grid(False)
+    ax.grid(axis="x", alpha=0.4)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
 
-        ax.bar_label(bars, fmt="%d%%", padding=6)
-        ax.invert_yaxis()
-        ax.set_xlim(0, 105)
-        ax.set_xticks([0, 25, 50, 75, 100])
-        ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
 
-        ax.grid(False)
-        ax.grid(axis="x", alpha=0.4)
-        ax.set_axisbelow(True)
-        ax.tick_params(length=0)
+    ax.set_title("Method C achieves the highest accuracy", loc="left", pad=18)
+    ax.figure.tight_layout()
 
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-
-        ax.set_title(
-            "Method C achieves the highest accuracy",
-            loc="left",
-            pad=18
-        )
-
-        plt.tight_layout()
-        plt.show()
-        plt.close(fig)
+render_plot(draw_accuracy, figsize=(8, 3.5))
 ```
 
 Comparison of classification accuracy across four methods.
@@ -109,28 +91,16 @@ Comparison of classification accuracy across four methods.
 #| renderings: [light, dark]
 #| echo: false
 
-import numpy as np
-import matplotlib.pyplot as plt
-
 x = np.linspace(0, 2 * np.pi, 200)
 
-for mode in ["light", "dark"]:
-    with plt.style.context(f"theme/plot-{mode}.mplstyle"):
-        fig, ax = plt.subplots(figsize=(10, 4.5))
+def draw_periodic(ax, _colors):
+    for k in range(7):
+        ax.plot(x, np.sin(x + k * np.pi / 4), label=f"Curve {k + 1}")
 
-        for k in range(7):
-            ax.plot(
-                x,
-                np.sin(x + k * np.pi / 4),
-                label=f"Curve {k + 1}"
-            )
+    ax.set(xlabel="x", ylabel="y")
+    ax.legend(ncol=4)
 
-        ax.set_xlabel("x")
-        ax.set_ylabel("y")
-        ax.legend(ncol=4)
-
-        plt.show()
-        plt.close(fig)
+render_plot(draw_periodic, figsize=(10, 4.5))
 ```
 
 Comparison of seven sinusoidal functions.

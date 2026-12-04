@@ -5,7 +5,7 @@ $body-color: $palette-dark-body-text;
 $headings-color: $palette-dark-heading-text;
 
 $navbar-bg: $palette-dark-navbar;
-$navbar-fg: $palette-dark-text;
+$navbar-fg: $palette-navbar-text;
 
 $sidebar-bg: $palette-dark-bg;
 $sidebar-fg: $palette-dark-text;
@@ -19,6 +19,7 @@ $cell-output-bg: $palette-dark-output;
 $cell-output-color: $palette-dark-body-text;
 $code-bg: $palette-dark-inline-code;
 $code-color: $palette-dark-code-text;
+$breadcrumb-bg: $code-block-bg;
 
 $border-color: $palette-dark-border;
 $text-muted: $palette-dark-muted;
@@ -33,3 +34,15 @@ $syntax-comment: $palette-mid-gray;
 
 
 $figure-bg: $code-block-bg;
+
+/*-- scss:rules --*/
+
+#title-block-header.quarto-title-block.default h1.title {
+    color: $body-color;
+}
+
+.quarto-secondary-nav button.quarto-btn-toggle,
+.quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item,
+.quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item > a {
+    color: $text-muted;
+}

@@ -22,8 +22,6 @@ website:
   navbar:
     search: true
     pinned: false
-    background: black
-    foreground: "#E8E8E8"
   sidebar:
     style: "floating"
     search: false

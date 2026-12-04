@@ -137,6 +137,15 @@ pre code.sourceCode span.an {
     background-color: $figure-bg;
 }
 
+.cell-output-display figure,
+.cell-output-display img {
+    max-width: 100%;
+}
+
+.cell-output-display img {
+    height: auto;
+}
+
 .editorial-figure img {
     display: block;
     margin-inline: auto;
