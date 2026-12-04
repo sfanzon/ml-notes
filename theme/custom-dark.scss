@@ -1,26 +1,26 @@
 /*-- scss:defaults --*/
 
-$body-bg: #171716;
-$body-color: #F0EEE8;
-$headings-color: #F0EEE8;
+$body-bg: $palette-dark-bg;
+$body-color: $palette-dark-text;
+$headings-color: $palette-dark-text;
 
-$navbar-bg: #111110;
-$navbar-fg: #F0EEE8;
+$navbar-bg: $palette-dark-navbar;
+$navbar-fg: $palette-dark-text;
 
-$sidebar-bg: #171716;
-$sidebar-fg: #F0EEE8;
+$sidebar-bg: $palette-dark-bg;
+$sidebar-fg: $palette-dark-text;
 
-$primary: #D97757;
-$link-color: #D97757;
-$link-hover-color: #E5A087;
+$primary: $palette-orange;
+$link-color: $palette-orange;
+$link-hover-color: $palette-dark-link-hover;
 
-$code-block-bg: #34332F;
-$cell-output-bg: #222220;
-$code-bg: #24231F;
-$code-color: #F0EEE8;
+$code-block-bg: $palette-dark-code;
+$cell-output-bg: $palette-dark-output;
+$code-bg: $palette-dark-inline-code;
+$code-color: $palette-dark-text;
 
-$border-color: #393833;
-$text-muted: #AAA79F;
+$border-color: $palette-dark-border;
+$text-muted: $palette-dark-muted;
 
 /*-- code highlights --*/
 
