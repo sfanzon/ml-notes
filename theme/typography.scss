@@ -30,7 +30,7 @@ $link-decoration: none;
 $link-hover-decoration: none;
 
 // Code typography
-$code-font-size: 0.9em;
+$code-font-size: 0.89em;
 
 
 /*-- scss:rules --*/
@@ -38,7 +38,7 @@ $code-font-size: 0.9em;
 // Major headings
 main h1,
 main h2 {
-    margin-top: 1.6rem;
+    margin-top: 1.5rem;
     margin-bottom: 0.7rem;
     letter-spacing: -0.01em;
     border-bottom: none;
@@ -62,6 +62,14 @@ pre {
     font-size: 0.875rem;
     border-radius: 8px;
     line-height: 1.5;
+}
+
+// Plain text from executed cells
+.cell-output-stdout > pre,
+.cell-output-stderr > pre,
+.cell-output-display > pre {
+    background-color: $cell-output-bg;
+    padding: 0.65rem 1rem;
 }
 
 // Space around tables
