@@ -19,15 +19,16 @@ $palette-red: #E5534B;
 $palette-light-link: #B45337;
 $palette-light-link-hover: #943F28;
 $palette-dark-link-hover: #E5A087;
-$palette-navbar-text: #CDC9C0;
+$palette-navbar-text: #BAB7AE;
 $palette-light-code: #F0EEE6;
 $palette-light-border: #D8D5CC;
 $palette-light-muted: #706F69;
+$palette-light-quote-border: #999999;
 
 // Existing dark theme
 $palette-dark-bg: #171716;
-$palette-dark-body-text: #D0CDC4;
-$palette-dark-heading-text: #D8D4CA;
+$palette-dark-body-text: #C7C4BB;
+$palette-dark-heading-text: #B5B1A7;
 $palette-dark-text: #F0EEE8;
 $palette-dark-navbar: #111110;
 $palette-dark-code-text: #C7C3B9;
@@ -36,6 +37,8 @@ $palette-dark-output: #222220;
 $palette-dark-inline-code: #24231F;
 $palette-dark-border: #393833;
 $palette-dark-muted: #AAA79F;
+$palette-dark-quote-border: #555555;
+$palette-dark-quote-text: #BDBDBD;
 
 // Existing shell override and syntax palette
 $palette-shell-blue: #3D6378;

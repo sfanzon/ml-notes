@@ -15,12 +15,7 @@ Ordinary text, **bold text**, *italic text*, [a link to Quarto](https://quarto.o
 and inline code `np.linspace(0, 1, 100)`.
 
 ```{python}
-import os
-import sys
-
 import numpy as np
-
-sys.path.insert(0, os.environ.get("QUARTO_PROJECT_DIR", "."))
 from theme.plotting import render_plot
 
 # Generate synthetic data

@@ -14,10 +14,6 @@ from torchviz import make_dot
 The `render_plot` helper is only needed for these notes, where it produces a transparent SVG for each theme.
 
 ```{python}
-import os
-import sys
-
-sys.path.insert(0, os.environ.get("QUARTO_PROJECT_DIR", "."))
 from theme.plotting import render_plot
 ```
 

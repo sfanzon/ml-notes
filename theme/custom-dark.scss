@@ -1,30 +1,21 @@
 /*-- scss:defaults --*/
 
+// Page background, body text and headings
 $body-bg: $palette-dark-bg;
 $body-color: $palette-dark-body-text;
 $headings-color: $palette-dark-heading-text;
 
-$navbar-bg: $palette-dark-navbar;
-$navbar-fg: $palette-navbar-text;
-
-$sidebar-bg: $palette-dark-bg;
-$sidebar-fg: $palette-dark-text;
-
+// Primary accent and link colours
 $primary: $palette-orange;
 $link-color: $palette-orange;
 $link-hover-color: $palette-dark-link-hover;
 
+// Code blocks, inline code and cell output
 $code-block-bg: $palette-dark-output;
-$cell-output-bg: $palette-dark-output;
-$cell-output-color: $palette-dark-body-text;
 $code-bg: $palette-dark-inline-code;
 $code-color: $palette-dark-code-text;
-$breadcrumb-bg: $code-block-bg;
-
-$border-color: $palette-dark-border;
-$text-muted: $palette-dark-muted;
-
-/*-- code highlights --*/
+$cell-output-bg: $palette-dark-output;
+$cell-output-color: $palette-dark-body-text;
 
 // Syntax highlighting
 $syntax-foreground: $palette-dark-code-text;
@@ -32,15 +23,46 @@ $syntax-keyword: $palette-dark-code-keyword;
 $syntax-string: $palette-green-light;
 $syntax-comment: $palette-mid-gray;
 
-
+// Figure background
 $figure-bg: $code-block-bg;
+
+// Navbar, sidebar and breadcrumbs
+$navbar-bg: $palette-dark-navbar;
+$navbar-fg: $palette-navbar-text;
+$sidebar-bg: $palette-dark-bg;
+$sidebar-fg: $palette-dark-text;
+$breadcrumb-bg: $code-block-bg;
+
+// General borders and secondary text
+$border-color: $palette-dark-border;
+$text-muted: $palette-dark-muted;
+
+// Blockquote bar
+$blockquote-border-color: $palette-dark-quote-border;
+
+// Native callout accents
+$callout-color-note: $palette-blue-light;
+$callout-color-tip: $palette-green-light;
+$callout-color-important: $palette-red-light;
+$callout-color-warning: $palette-ochre-light;
+$callout-color-caution: $palette-orange-light;
+
+// Numbered block accents
+$math-theorem-color: $palette-red-light;
+$math-definition-color: $palette-blue-light;
+$math-proof-color: $palette-dark-muted;
+$math-todo-color: $palette-red-light;
+$math-done-color: $palette-green-light;
 
 /*-- scss:rules --*/
 
-#title-block-header.quarto-title-block.default h1.title {
-    color: $body-color;
+// Keep blockquote text neutral
+blockquote,
+blockquote.blockquote {
+    color: $palette-dark-quote-text;
 }
 
+// Match breadcrumb labels and the sidebar toggle icon
 .quarto-secondary-nav button.quarto-btn-toggle,
 .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item,
 .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb-item > a {
