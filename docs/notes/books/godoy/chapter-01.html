@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-007f6311afb4355d74cc09f14e7bd558.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-c0630b96a81ad2b5c5d88104e85c143c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-007f6311afb4355d74cc09f14e7bd558.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-616b469de07ea086e40663f2fa612670.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-f6f47e3da66bc517b4d074993c1be008.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-616b469de07ea086e40663f2fa612670.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../site_libs/quarto-contrib/foldbox/foldbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -113,27 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>
-.Corollary {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Theorem {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.DONE {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Example {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Conjecture {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Goal {
+.TODO {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -141,7 +121,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Problem {
+.Proof {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.DONE {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -149,27 +133,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Proposition {
+.Theorem {
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Proof {
+.Goal {
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.TODO {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Notation {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Assumption {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Lemma {
+.Corollary {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -177,11 +149,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
+.Assumption {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Conjecture {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Proposition {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
 .Important {
   --color1: #c0c0c0;
   --color2: #808080;
 }
+.Lemma {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Example {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Notation {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
 .Remark {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Problem {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -539,7 +539,7 @@ window.Quarto = {
 </header>
 
 
-<div id="faf0ce57" class="cell" data-execution_count="2">
+<div id="94ac478c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np </span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -549,13 +549,13 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchviz <span class="im">import</span> make_dot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The <code>render_plot</code> helper is only needed for these notes, where it produces a transparent SVG for each theme.</p>
-<div id="8f7212d3" class="cell" data-execution_count="3">
+<div id="1ea643ff" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> theme.plotting <span class="im">import</span> render_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Consider the simple linear regression problem <span class="math display">\[
 y = b + wx + \varepsilon \,.
 \]</span> We generate <span class="math inline">\(N = 100\)</span> synthetic data pairs <span class="math inline">\((x_i, y_i)\)</span> with <span class="math inline">\(b = 1\)</span> and <span class="math inline">\(w = 2\)</span>, and noise <span class="math inline">\(\varepsilon \sim N(0,\sigma^2)\)</span> with <span class="math inline">\(\sigma = 0.1\)</span>. Then plot them, together with the true regression line:</p>
-<div id="7a74c833" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
+<div id="7524ba9d" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>true_b <span class="op">=</span> <span class="dv">1</span> </span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>true_w <span class="op">=</span> <span class="dv">2</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -592,7 +592,7 @@ y = b + wx + \varepsilon \,.
 </div>
 </div>
 <p>Next we split the generated data into train and validations sets:</p>
-<div id="903bc78d" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="5">
+<div id="a5c8a813" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Shuffles the indices</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> np.arange(N)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>np.random.shuffle(idx)</span>

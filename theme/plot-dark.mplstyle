@@ -1,7 +1,7 @@
 # Study notes — dark mode
 # Hex colours omit the hash, as required by the mplstyle parser.
 # Cycle: orange, blue, green, purple, ochre, teal, red.
-axes.prop_cycle: cycler('color', ['E5A087', '84AFD7', 'A4B88A', 'B6A4CF', 'D9BA73', '85C3BC', 'FF7B72'])
+axes.prop_cycle: cycler('color', ['C97B5E', '84AFD7', 'A4B88A', 'B6A4CF', 'D9BA73', '85C3BC', 'FF7B72'])
 
 # Palette
 figure.facecolor: none

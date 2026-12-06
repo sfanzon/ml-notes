@@ -17,11 +17,12 @@ def read_palette():
     return dict(colors)
 
 
-def render_plot(draw, *, figsize=(8, 4.5), nrows=1, ncols=1):
+def render_plot(draw, *, figsize=(8, 4.5), nrows=1, ncols=1, light_colors=None):
     """Call draw(ax, colors) and display a transparent SVG per Quarto theme.
 
     Set `renderings: [light, dark]` on the Quarto cell. The callback runs
     once per theme and receives the axes returned by Matplotlib's subplots.
+    Pass `light_colors` to override named colors in the light-mode callback.
     """
     for mode in ("light", "dark"):
         with plt.style.context(THEME_DIR / f"plot-{mode}.mplstyle"):
@@ -32,6 +33,8 @@ def render_plot(draw, *, figsize=(8, 4.5), nrows=1, ncols=1):
                 muted=plt.rcParams["axes.edgecolor"],
                 grid=plt.rcParams["grid.color"],
             )
+            if mode == "light" and light_colors:
+                colors.update(light_colors)
             fig, ax = plt.subplots(nrows, ncols, figsize=figsize)
             try:
                 draw(ax, colors)

@@ -55,10 +55,10 @@ from theme.plotting import read_palette
 names = ["Method A", "Method B", "Method C", "Method D"]
 values = [42, 68, 85, 74]
 palette = read_palette()
-bar_colors = [palette["mid-gray"]] * len(names)
-bar_colors[2] = palette["orange"]
 
-def draw_accuracy(ax, _colors):
+def draw_accuracy(ax, colors):
+    bar_colors = [palette["mid-gray"]] * len(names)
+    bar_colors[2] = colors["orange"]
     bars = ax.barh(names, values, color=bar_colors, height=0.55)
 
     ax.bar_label(bars, fmt="%d%%", padding=6)
@@ -78,7 +78,7 @@ def draw_accuracy(ax, _colors):
     ax.set_title("Method C achieves the highest accuracy", loc="left", pad=18)
     ax.figure.tight_layout()
 
-render_plot(draw_accuracy, figsize=(8, 3.5))
+render_plot(draw_accuracy, figsize=(8, 3.5), light_colors={"orange": palette["orange"]})
 ```
 
 Comparison of classification accuracy across four methods.
