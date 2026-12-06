@@ -112,31 +112,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>
-.Proposition {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.TODO {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Theorem {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.DONE {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Example {
+.Notation {
   --color1: #c0c0c0;
   --color2: #808080;
 }
 .Lemma {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Conjecture {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -148,15 +128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Proof {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
 .Assumption {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Important {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -164,15 +136,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
+.Problem {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
 .Remark {
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Definition {
+.TODO {
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Notation {
+.Proposition {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -180,7 +156,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Problem {
+.Conjecture {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.DONE {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Important {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Proof {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Theorem {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Definition {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Example {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -548,7 +548,7 @@ window.Quarto = {
 <section id="typography-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="typography-and-code">Typography and code</h2>
 <p>Ordinary text, <strong>bold text</strong>, <em>italic text</em>, <a href="https://quarto.org/">a link to Quarto</a>, and inline code <code>np.linspace(0, 1, 100)</code>.</p>
-<div id="a00b078e" class="cell" data-execution_count="1">
+<div id="40ab950f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> theme.plotting <span class="im">import</span> render_plot</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -724,7 +724,7 @@ f(x) &amp;= \frac12\|Ax-b\|_2^2,\\
 <div id="fig-regression-style" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-regression-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="7616e018" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
+<div id="6571f526" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
@@ -750,7 +750,7 @@ Figure&nbsp;1: Synthetic observations from a linear regression model.
 <div id="fig-cycle-style" class="editorial-figure column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cycle-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="188f11a3" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
+<div id="1bd66657" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
@@ -775,7 +775,7 @@ Figure&nbsp;2: Seven periodic functions using the complete colour cycle.
 <div id="fig-comparison-style" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-comparison-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="23a7b641" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
+<div id="4ebb8681" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
