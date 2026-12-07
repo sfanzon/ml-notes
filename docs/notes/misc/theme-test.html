@@ -112,31 +112,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>
-.Notation {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Lemma {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Goal {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Question {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Assumption {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Warning {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
 .Problem {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Theorem {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Notation {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -148,7 +132,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Proposition {
+.Goal {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Question {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -156,23 +144,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.Conjecture {
+.Lemma {
   --color1: #c0c0c0;
   --color2: #808080;
 }
-.DONE {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Important {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Proof {
-  --color1: #c0c0c0;
-  --color2: #808080;
-}
-.Theorem {
+.Assumption {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -180,7 +156,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   --color1: #c0c0c0;
   --color2: #808080;
 }
+.Conjecture {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Warning {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Proposition {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Important {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
 .Example {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.DONE {
+  --color1: #c0c0c0;
+  --color2: #808080;
+}
+.Proof {
   --color1: #c0c0c0;
   --color2: #808080;
 }
@@ -548,13 +548,12 @@ window.Quarto = {
 <section id="typography-and-code" class="level2">
 <h2 class="anchored" data-anchor-id="typography-and-code">Typography and code</h2>
 <p>Ordinary text, <strong>bold text</strong>, <em>italic text</em>, <a href="https://quarto.org/">a link to Quarto</a>, and inline code <code>np.linspace(0, 1, 100)</code>.</p>
-<div id="40ab950f" class="cell" data-execution_count="1">
+<div id="659bd761" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> theme.plotting <span class="im">import</span> render_plot</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate synthetic data</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of observations:"</span>, x.size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate synthetic data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of observations:"</span>, x.size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Number of observations: 200</code></pre>
 </div>
@@ -724,33 +723,7 @@ f(x) &amp;= \frac12\|Ax-b\|_2^2,\\
 <div id="fig-regression-style" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-regression-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="6571f526" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="2">
-<div class="cell-output cell-output-display light-content">
-<div>
-<figure class="figure">
-<p><img src="theme-test_files/figure-html/cell-3-output-1.svg" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display dark-content">
-<div>
-<figure class="figure">
-<p><img src="theme-test_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regression-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Synthetic observations from a linear regression model.
-</figcaption>
-</figure>
-</div>
-<p>A slightly wider figure uses the body-outset column, not the full page.</p>
-<div id="fig-cycle-style" class="editorial-figure column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-cycle-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="1bd66657" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
+<div id="bd5655a0" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="3">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
@@ -767,15 +740,16 @@ Figure&nbsp;1: Synthetic observations from a linear regression model.
 </div>
 </div>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cycle-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Seven periodic functions using the complete colour cycle.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regression-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Synthetic observations from a linear regression model.
 </figcaption>
 </figure>
 </div>
-<div id="fig-comparison-style" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
+<p>A slightly wider figure uses the body-outset column, not the full page.</p>
+<div id="fig-cycle-style" class="editorial-figure column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-comparison-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="4ebb8681" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
+<div aria-describedby="fig-cycle-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="21d702e7" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="4">
 <div class="cell-output cell-output-display light-content">
 <div>
 <figure class="figure">
@@ -787,6 +761,31 @@ Figure&nbsp;2: Seven periodic functions using the complete colour cycle.
 <div>
 <figure class="figure">
 <p><img src="theme-test_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cycle-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Seven periodic functions using the complete colour cycle.
+</figcaption>
+</figure>
+</div>
+<div id="fig-comparison-style" class="editorial-figure quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-comparison-style-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="22e8e959" class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]" data-execution_count="5">
+<div class="cell-output cell-output-display light-content">
+<div>
+<figure class="figure">
+<p><img src="theme-test_files/figure-html/cell-6-output-1.svg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><img src="theme-test_files/figure-html/cell-6-output-2.svg" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>

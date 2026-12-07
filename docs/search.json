@@ -1404,7 +1404,7 @@
     "href": "notes/misc/theme-test.html#typography-and-code",
     "title": "Theme test",
     "section": "Typography and code",
-    "text": "Typography and code\nOrdinary text, bold text, italic text, a link to Quarto, and inline code np.linspace(0, 1, 100).\n\nimport numpy as np\nfrom theme.plotting import render_plot\n\n# Generate synthetic data\nx = np.linspace(0, 2 * np.pi, 200)\nprint(\"Number of observations:\", x.size)\n\nNumber of observations: 200"
+    "text": "Typography and code\nOrdinary text, bold text, italic text, a link to Quarto, and inline code np.linspace(0, 1, 100).\n\nimport numpy as np\n\n# Generate synthetic data\nx = np.linspace(0, 2 * np.pi, 200)\nprint(\"Number of observations:\", x.size)\n\nNumber of observations: 200"
   },
   {
     "objectID": "notes/misc/theme-test.html#blockquotes",
